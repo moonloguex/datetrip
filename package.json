@@ -1,0 +1,11 @@
+{
+  "name": "datetrip",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.cjs tests/*.mjs",
+    "pretest": "node scripts/build.mjs"
+  }
+}

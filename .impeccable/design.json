@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-11T05:53:23.797402+00:00",
+  "title": "Design System: DateTrip",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f8f7f2",
+        "tonalRamp": [
+          "oklch(15% 0.0067 97.35)",
+          "oklch(26% 0.0067 97.35)",
+          "oklch(38% 0.0067 97.35)",
+          "oklch(49% 0.0067 97.35)",
+          "oklch(61% 0.0067 97.35)",
+          "oklch(72% 0.0067 97.35)",
+          "oklch(84% 0.0067 97.35)",
+          "oklch(95% 0.0067 97.35)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Dark Botanical Ink",
+        "canonical": "#202c25",
+        "tonalRamp": [
+          "oklch(15% 0.0209 159.11)",
+          "oklch(26% 0.0209 159.11)",
+          "oklch(38% 0.0209 159.11)",
+          "oklch(49% 0.0209 159.11)",
+          "oklch(61% 0.0209 159.11)",
+          "oklch(72% 0.0209 159.11)",
+          "oklch(84% 0.0209 159.11)",
+          "oklch(95% 0.0209 159.11)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Forest Green",
+        "canonical": "#234f3f",
+        "tonalRamp": [
+          "oklch(15% 0.0565 167.28)",
+          "oklch(26% 0.0565 167.28)",
+          "oklch(38% 0.0565 167.28)",
+          "oklch(49% 0.0565 167.28)",
+          "oklch(61% 0.0565 167.28)",
+          "oklch(72% 0.0565 167.28)",
+          "oklch(84% 0.0565 167.28)",
+          "oklch(95% 0.0565 167.28)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Green Gray",
+        "canonical": "#667068",
+        "tonalRamp": [
+          "oklch(15% 0.0173 151.51)",
+          "oklch(26% 0.0173 151.51)",
+          "oklch(38% 0.0173 151.51)",
+          "oklch(49% 0.0173 151.51)",
+          "oklch(61% 0.0173 151.51)",
+          "oklch(72% 0.0173 151.51)",
+          "oklch(84% 0.0173 151.51)",
+          "oklch(95% 0.0173 151.51)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Quiet Divider",
+        "canonical": "#dedfd5",
+        "tonalRamp": [
+          "oklch(15% 0.0135 111.29)",
+          "oklch(26% 0.0135 111.29)",
+          "oklch(38% 0.0135 111.29)",
+          "oklch(49% 0.0135 111.29)",
+          "oklch(61% 0.0135 111.29)",
+          "oklch(72% 0.0135 111.29)",
+          "oklch(84% 0.0135 111.29)",
+          "oklch(95% 0.0135 111.29)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Pale Leaf",
+        "canonical": "#e9eddf",
+        "tonalRamp": [
+          "oklch(15% 0.0191 119.76)",
+          "oklch(26% 0.0191 119.76)",
+          "oklch(38% 0.0191 119.76)",
+          "oklch(49% 0.0191 119.76)",
+          "oklch(61% 0.0191 119.76)",
+          "oklch(72% 0.0191 119.76)",
+          "oklch(84% 0.0191 119.76)",
+          "oklch(95% 0.0191 119.76)"
+        ]
+      },
+      "green-hover": {
+        "role": "primary",
+        "displayName": "Deep Forest",
+        "canonical": "#153d2e",
+        "tonalRamp": [
+          "oklch(15% 0.0528 165.66)",
+          "oklch(26% 0.0528 165.66)",
+          "oklch(38% 0.0528 165.66)",
+          "oklch(49% 0.0528 165.66)",
+          "oklch(61% 0.0528 165.66)",
+          "oklch(72% 0.0528 165.66)",
+          "oklch(84% 0.0528 165.66)",
+          "oklch(95% 0.0528 165.66)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Warm Clay Focus",
+        "canonical": "#ad643d",
+        "tonalRamp": [
+          "oklch(15% 0.1085 47.73)",
+          "oklch(26% 0.1085 47.73)",
+          "oklch(38% 0.1085 47.73)",
+          "oklch(49% 0.1085 47.73)",
+          "oklch(61% 0.1085 47.73)",
+          "oklch(72% 0.1085 47.73)",
+          "oklch(84% 0.1085 47.73)",
+          "oklch(95% 0.1085 47.73)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Warm Field White",
+        "canonical": "#fffef9",
+        "tonalRamp": [
+          "oklch(15% 0.0067 97.35)",
+          "oklch(26% 0.0067 97.35)",
+          "oklch(38% 0.0067 97.35)",
+          "oklch(49% 0.0067 97.35)",
+          "oklch(61% 0.0067 97.35)",
+          "oklch(72% 0.0067 97.35)",
+          "oklch(84% 0.0067 97.35)",
+          "oklch(95% 0.0067 97.35)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Action White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Korean Display",
+        "purpose": "Hero headlines with compact tracking."
+      },
+      "headline": {
+        "displayName": "Section Heading",
+        "purpose": "Discovery section hierarchy."
+      },
+      "title": {
+        "displayName": "Course Title",
+        "purpose": "Editorial course cards."
+      },
+      "body": {
+        "displayName": "Reading Text",
+        "purpose": "Default interface copy."
+      },
+      "label": {
+        "displayName": "Control Label",
+        "purpose": "Forms and navigation."
+      }
+    },
+    "shadows": [
+      {
+        "name": "postcard",
+        "value": "0 7px 20px #10231820",
+        "purpose": "Floating suggestion note."
+      },
+      {
+        "name": "bookmark",
+        "value": "0 2px 7px #152e1920",
+        "purpose": "Bookmark against a photograph."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 30px #102a2330",
+        "purpose": "Temporary status feedback."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "background .2s, transform .2s",
+        "purpose": "Button state change and 2px hover lift."
+      },
+      {
+        "name": "image-transition",
+        "value": "transform .5s",
+        "purpose": "Subtle course photo hover scale."
+      },
+      {
+        "name": "toast-transition",
+        "value": "opacity .2s, transform .2s",
+        "purpose": "Temporary feedback entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "700px"
+      },
+      {
+        "name": "medium-max",
+        "value": "1000px"
+      },
+      {
+        "name": "wide-min",
+        "value": "1600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main creation and saving actions.",
+      "html": "<button class=\"ds-primary\">코스 저장하기</button>",
+      "css": ".ds-primary{font-family:Pretendard,sans-serif;font-size:15px;font-weight:650;line-height:1.5;padding:15px 24px;border-radius:7px;cursor:pointer;transition:background .2s,transform .2s;background:var(--green,#234f3f);color:#fff;border:0}.ds-primary:hover{background:#153d2e;transform:translateY(-2px)}.ds-primary:focus-visible{outline:3px solid var(--focus,#ad643d);outline-offset:4px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions alongside a primary action.",
+      "html": "<button class=\"ds-outline\">링크 공유</button>",
+      "css": ".ds-outline{font-family:Pretendard,sans-serif;font-size:15px;font-weight:650;line-height:1.5;padding:15px 24px;border-radius:7px;cursor:pointer;transition:background .2s,transform .2s;background:transparent;color:var(--ink,#202c25);border:1px solid #bdc6b7}.ds-outline:hover{transform:translateY(-2px)}.ds-outline:focus-visible{outline:3px solid var(--focus,#ad643d);outline-offset:4px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labeled course authoring field.",
+      "html": "<label class=\"ds-label\" for=\"ds-title\">코스 이름</label><input class=\"ds-input\" id=\"ds-title\" placeholder=\"예: 천천히 걷는 연남의 오후\">",
+      "css": ".ds-label{font-family:Pretendard,sans-serif;display:block;font-size:14px;font-weight:600;margin-bottom:9px}.ds-input{font-family:Pretendard,sans-serif;border:1px solid #cfd5c7;background:var(--field,#fffef9);border-radius:6px;padding:12px 14px;font-size:14px;color:var(--ink,#202c25);caret-color:var(--green,#234f3f)}.ds-input:focus-visible{outline:3px solid var(--focus,#ad643d);outline-offset:4px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
+    },
+    {
+      "name": "Mood Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Selected filter alongside an available mood.",
+      "html": "<button class=\"ds-chip ds-selected\" aria-pressed=\"true\">전체</button> <button class=\"ds-chip\" aria-pressed=\"false\">가볍게 산책</button>",
+      "css": ".ds-chip{font-family:Pretendard,sans-serif;border:1px solid #d8ddcf;padding:8px 17px;font-size:13px;border-radius:30px;background:transparent;color:var(--ink,#202c25);cursor:pointer}.ds-chip.ds-selected{background:var(--green,#234f3f);color:white;border-color:var(--green,#234f3f)}.ds-chip:hover:not(.ds-selected){background:#e9ecdf}.ds-chip:focus-visible{outline:3px solid var(--focus,#ad643d);outline-offset:4px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Three destinations with a persistent active underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"주 메뉴\"><a class=\"ds-current\" href=\"#\">코스 발견</a><a href=\"#saved\">저장한 코스</a><a href=\"#mine\">나의 코스</a></nav>",
+      "css": ".ds-nav{font-family:Pretendard,sans-serif;display:flex;gap:32px;font-size:14px;font-weight:600;color:var(--ink,#202c25)}.ds-nav a{position:relative;padding:35px 0;color:inherit;text-decoration:none}.ds-current:after{content:\"\";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green,#234f3f)}.ds-nav a:focus-visible{outline:3px solid var(--focus,#ad643d);outline-offset:4px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
+    },
+    {
+      "name": "Course Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat editorial course preview with a quiet metadata divider.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-cover\"><img src=\"/assets/forest.jpg\" alt=\"분위기 참고 사진\"></div><h3><a href=\"#trip/seoul-forest\">초록 사이로 잠깐, 서울숲</a></h3><p>멀리 떠나지 않아도 괜찮은, 우리만의 작은 쉼표.</p><div class=\"ds-route\">서울숲 입구 — 서울숲 산책로 — 주변 카페</div><div class=\"ds-meta\">3개 장소 · 2시간 · 예시 코스</div></article>",
+      "css": ".ds-card{font-family:Pretendard,sans-serif;color:var(--ink,#202c25);max-width:380px}.ds-cover{aspect-ratio:1.58;overflow:hidden;border-radius:9px;background:var(--soft,#e9eddf)}.ds-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.ds-card:hover img{transform:scale(1.035)}.ds-card h3{font-size:20px;line-height:1.5;letter-spacing:-.025em;font-weight:650;margin:14px 0 5px}.ds-card a{color:inherit;text-decoration:none}.ds-card a:focus-visible{outline:3px solid var(--focus,#ad643d);outline-offset:4px}.ds-card p{font-size:13px;color:var(--muted,#667068);margin:0 0 12px}.ds-route{font-size:11px;color:#56614f}.ds-meta{border-top:1px solid var(--line,#dedfd5);padding-top:12px;margin-top:14px;font-size:11px;color:var(--muted,#667068)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
+    },
+    {
+      "name": "Visit Sequence",
+      "kind": "custom",
+      "refersTo": "sequence-marker",
+      "description": "An ordered stop with activity, place, and note.",
+      "html": "<article class=\"ds-stop\"><span class=\"ds-number\">1</span><span class=\"ds-kind\">산책</span><h3>서울숲</h3><p>나무 그늘을 따라 천천히 걸어요.</p><a href=\"https://map.kakao.com/?q=서울숲\">지도에서 장소 검색 ↗</a></article>",
+      "css": ".ds-stop{font-family:Pretendard,sans-serif;position:relative;padding:0 0 28px 46px;color:var(--ink,#202c25)}.ds-number{position:absolute;left:0;top:0;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--green,#234f3f);color:#fff;font-size:12px}.ds-kind{font-size:11px;color:var(--muted,#667068)}.ds-stop h3{font-size:18px;margin:0 0 3px}.ds-stop p{font-size:14px;color:#596456;margin:10px 0}.ds-stop a{font-size:12px;color:var(--green,#234f3f);text-underline-offset:4px}.ds-stop a:focus-visible{outline:3px solid var(--focus,#ad643d);outline-offset:4px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A shared walking journal",
+    "overview": "Warm cream paper and forest green frame a Korean editorial discovery experience. Large atmospheric photographs invite exploration; visible place sequences turn individual locations into a day together. The interface is calm and practical, with restrained borders and limited elevation.\n\nThis document records the implemented system in dist/style.css. The metaphor describes the existing visual direction; it is not a new user-approved identity. Reference photography is explicitly labeled and must not imply that a pictured venue is the named destination.",
+    "keyCharacteristics": [
+      "Cream surfaces and forest green actions.",
+      "Self-hosted Korean typography with generous display scale.",
+      "Photography and ordered places carry the content.",
+      "Flat editorial cards with selective floating controls."
+    ],
+    "rules": [
+      {
+        "name": "The Paper Rule",
+        "body": "Use cream as the shared page surface; reserve forest green for primary actions, selected states, and sequence markers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sequence Rule",
+        "body": "Number places only where the numbers communicate visit order.",
+        "section": "components"
+      },
+      {
+        "name": "The Quiet Depth Rule",
+        "body": "Keep editorial content flat; use soft offset shadows only for floating controls and temporary feedback.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve the distinction between reference photography and actual places.",
+      "Do keep the place order visible with numbered markers.",
+      "Do retain visible keyboard focus and reduced-motion support.",
+      "Do use the existing cream and forest palette for new screens."
+    ],
+    "donts": [
+      "Don't place every content group inside a raised card.",
+      "Don't use atmospheric photographs as verified venue imagery.",
+      "Don't remove labels from icon-only actions."
+    ]
+  }
+}

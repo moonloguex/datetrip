@@ -1,0 +1,17 @@
+import {readFile,writeFile,mkdir,copyFile,readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+process.chdir(fileURLToPath(new URL('../',import.meta.url)));
+const manifest=JSON.parse(await readFile('.openai/hosting.json','utf8'));
+assert.ok(manifest.project_id&&!manifest.static);
+const files={};
+const assets=(await readdir('client/assets')).filter(name=>/^[\w.-]+\.(jpg|woff2|txt)$/.test(name)).sort();
+for(const name of ['index.html','app.js','maps.js','style.css',...assets.map(name=>'assets/'+name)]){
+  files['/'+name]=await readFile('client/'+name,/\.(jpg|woff2)$/.test(name)?'base64':'utf8');
+}
+const code=[await readFile('route-api.mjs','utf8'),await readFile('worker/index.js','utf8'),'const files='+JSON.stringify(files)+';'].join('\n');
+await mkdir('dist/server',{recursive:true});
+await mkdir('dist/.openai',{recursive:true});
+await copyFile('.openai/hosting.json','dist/.openai/hosting.json');
+await writeFile('dist/server/index.js',code);
+console.log('Worker built with '+Object.keys(files).length+' frontend files.');

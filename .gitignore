@@ -1,0 +1,8 @@
+.impeccable/review/
+.DS_Store
+
+.env*
+!.env.example
+.serena/
+/dist/server/
+/dist/.openai/

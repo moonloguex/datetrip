@@ -1,0 +1,11 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const status={textContent:''},canvas={hidden:true},list={children:[],append(x){this.children.push(x)}};
+const panel={isConnected:true,querySelector(s){return {'.map-status':status,'.route-map-canvas':canvas,'.map-directions':list}[s]}};
+let mapCount=0,markers=[],lines=[],requests=[];
+const k={load:f=>f(),Map:class{constructor(){mapCount++}setBounds(){}relayout(){}},LatLng:class{constructor(y,x){this.x=x;this.y=y}},LatLngBounds:class{extend(){}},CustomOverlay:class{constructor(o){markers.push(o)}},Polyline:class{constructor(o){lines.push(o)}}};
+const ctx={window:{kakao:{maps:k}},document:{querySelector:()=>panel,head:{append:s=>s.onload()},createElement:()=>({style:{}})},location:{protocol:'http:'},AbortSignal,setTimeout,clearTimeout,URLSearchParams,ResizeObserver:class{observe(){}},fetch:async url=>{requests.push(url);return {ok:true,json:async()=>url.startsWith('/api/map-config')?{enabled:true,javascriptKey:'test'}:{distance:100,seconds:60,segments:[{type:'walk',points:[[127,37],[127.01,37.01]]}]}}}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('client/maps.js','utf8'),ctx);
+(async()=>{const c={stops:[1,2,3].map(i=>({name:'장소'+i,location:{x:127+i/100,y:37,name:'장소'+i}})),legs:[{mode:'도보'},{mode:'대중교통'}]};
+const html=ctx.window.DateTripMaps.block(c);assert.ok(!html.includes('<select'));assert.ok(!html.includes('data-show-route'));
+await ctx.window.DateTripMaps.mount(c);assert.equal(mapCount,1);assert.equal(markers.length,3);assert.equal(lines.length,2);assert.equal(list.children.length,2);assert.ok(requests.some(r=>r.includes('mode=walk')));assert.ok(requests.some(r=>r.includes('mode=traffic')));assert.notEqual(lines[0].strokeColor,lines[1].strokeColor);assert.ok(status.textContent.includes('총 이동 약 2분'));
+console.log('PASS: one map, three numbered stops, ordered mixed-mode segments, distinct colors, automatic loading and no place inputs.');})();

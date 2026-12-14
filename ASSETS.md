@@ -1,5 +1,15 @@
 # Image provenance
-All photos illustrate atmosphere, not the named Korean locations. The UI explicitly labels this.
+## 홈 일러스트
+
+[seoul-walk.jpg](client/assets/seoul-walk.jpg)는 내장 이미지 생성 도구로 제작한 서울 산책길 일러스트입니다. 특정 장소를 소개하는 실제 사진과 구분해 홈 검색 영역에만 사용합니다.
+
+생성 프롬프트
+
+> A very wide, panoramic 2.8:1 Korean travel magazine editorial illustration to be used alongside real HTML in a Seoul date itinerary website. Artwork ONLY, no layout, absolutely no words, characters, typography, signage, logos, borders or UI. Warm nostalgic hand painted textured gouache and silkscreen on warm ivory off-white #f8f7f2 paper. Clean, artful, airy and refined. In the middle-right, a small stylish adult couple in long trousers, one with a rust red crossbody and off-white top and the other in dark pine, seen from behind walking together away down a gently winding pale peach stone neighborhood lane. Lush deep forest green foliage, sculptural broad gingko trees casting dappled shade from the upper-right, cozy terracotta brick Korean cafe on right with striped dark green awning, a bicycle leaning on the wall, small dark tiled hanok roof, layered leafy hills and distinctive slender Namsan Seoul Tower in the distance above city rooftops, small apricot sun in ivory sky. Graphic tactile loose brushwork, a little irregular screenprint grain, harmonious limited palette of dark pine green, light sage, mint hills, clay brick, peach-orange and ivory. Composition should trail off to empty ivory paper at left edge, left fifth of canvas mostly blank ivory with no important details, but art richly fills and bleeds off right edge. Tower and walkers in middle of scene, visible if a little top and bottom is cropped. No mountains beyond Seoul's rounded hills, no blossoms. South Korean independent travel journal illustrated aesthetic.
+
+## Atmosphere photos for examples and default covers
+
+The following four photographs illustrate the mood of a course. The UI labels these as illustrative.
 - cafe.jpg: https://images.unsplash.com/photo-1517248135467-4c7edcad34c4
 - coffee.jpg: https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb
 - forest.jpg: https://images.unsplash.com/photo-1441974231531-c6227db76b6e

@@ -3,7 +3,7 @@ import worker from '../dist/server/index.js';
 import {readFileSync} from 'node:fs';
 const config={KAKAO_REST_API_KEY:'server-only-example',KAKAO_JAVASCRIPT_KEY:'public-example'};
 const get=(path,init)=>worker.fetch(new Request('https://demo.test'+path,init),config);
-for(const name of ['index.html','maps.js','app.js','style.css','assets/PretendardVariable.woff2','assets/forest.jpg']){
+for(const name of ['index.html','maps.js','app.js','style.css','assets/PretendardVariable.woff2','assets/forest.jpg','assets/seoul-walk.jpg','assets/seoul-real.jpg','assets/tongin-real.jpg','assets/deoksu-real.jpg']){
   const res=await get(name==='index.html'?'/':'/'+name);
   assert.equal(res.status,200);
   assert.ok(Buffer.from(await res.arrayBuffer()).equals(readFileSync('client/'+name)));

@@ -27,7 +27,7 @@ console.log('PASS: photo validation, cover/detail rendering, transport bounds, e
 vm.runInContext(`
 if(recommended.length!==3)throw Error('Missing recommendations');
 for(const c of recommended){
- if(!validCourse(c)||!c.photo||!c.stops[0].photo||c.legs.length!==c.stops.length-1)throw Error('Incomplete recommendation');
+ if(!validCourse(c)||!coursePhoto(c).startsWith('/assets/')||c.photo||c.stops[0].photo||c.legs.length!==c.stops.length-1)throw Error('Expected one local photo per recommendation');
  detail(c);const html=document.querySelector('main').innerHTML;
  if(!html.includes('코스와 사진 출처')||!html.includes('추천 코스')||html.includes('서비스 체험을 위한 예시'))throw Error('Wrong course provenance');
  if(JSON.stringify(JSON.parse(JSON.stringify(c)))!==JSON.stringify(c))throw Error('Photo export changed data');

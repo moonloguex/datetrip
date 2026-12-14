@@ -22,21 +22,37 @@ window.DateTripMaps=(()=>{
   })().catch(e=>{sdk=null;throw e});return sdk;
  }
  function block(c){
-  return `<section class="course-map" aria-labelledby="course-map-title"><h2 id="course-map-title">한눈에 보는 전체 코스</h2><p class="note">등록한 순서와 구간별 이동 수단으로 이어지는 경로예요. 번호는 방문 순서입니다.</p><ol class="map-itinerary">${c.stops.map((s,i)=>`<li><strong>${i+1}. ${escape(s.name)}</strong>${i<c.stops.length-1?`<span>→ ${escape(c.legs?.[i]?.mode||'미정')}</span>`:''}</li>`).join('')}</ol><p class="map-status note" role="status">전체 코스 경로를 불러오고 있어요…</p><div class="route-map-canvas" hidden></div><ol class="map-directions"></ol></section>`;
+   return `<section class="course-map" aria-labelledby="course-map-title">
+    <div class="map-heading"><h2 id="course-map-title" tabindex="-1">한눈에 보는 전체 코스</h2><button data-jump="timeline-title">방문 순서로</button></div>
+    <ol class="map-itinerary">${c.stops.map((s,i)=>`<li><strong>${i+1}. ${escape(s.name)}</strong>${i<c.stops.length-1?`<span>→ ${escape(c.legs?.[i]?.mode||'미정')}</span>`:''}</li>`).join('')}</ol>
+    <p class="map-status note" role="status">전체 코스 경로를 불러오고 있어요…</p>
+    <div class="route-map-canvas" hidden></div><ol class="map-directions"></ol>
+    <button class="button outline" data-retry hidden>경로 다시 불러오기</button>
+    <button class="button outline" data-jump="course-title">코스 개요로 돌아가기</button>
+   </section>`;
  }
- async function choose(container,query,onSelect){
+ async function choose(container,query,onSelect,fallback){
   const token=Symbol();container.searchToken=token;
+  const active=()=>container.isConnected&&container.searchToken===token;
   container.textContent='장소를 찾고 있어요…';
   try{
-   const {places}=await api('/api/places',{q:query});if(!container.isConnected||container.searchToken!==token)return;
-   container.innerHTML='<label>정확한 장소 선택<select><option value="">주소를 확인하고 선택해주세요</option>'+places.map((p,i)=>`<option value="${i}">${escape(p.name)} · ${escape(p.address)}</option>`).join('')+'</select></label>';
-   if(!places.length){container.textContent='검색 결과가 없어요. 장소 이름을 구체적으로 입력해주세요.';return}
-   container.querySelector('select').addEventListener('change',e=>{onSelect(e.target.value===''?null:places[Number(e.target.value)])});
-  }catch(e){if(container.isConnected&&container.searchToken===token)container.textContent=e.message}
+   let {places}=await api('/api/places',{q:query});
+   if(!active())return;
+   if(!places.length&&fallback&&fallback!==query){
+    ({places}=await api('/api/places',{q:fallback}));
+    if(!active())return;
+   }
+   if(!places.length){container.textContent='검색 결과가 없어요. 장소 이름을 조금 더 구체적으로 입력해 주세요.';return}
+   container.innerHTML=`<p>주소를 확인하고 장소를 선택해 주세요.</p>${places.map((p,i)=>`<button type="button" data-place="${i}"><strong>${escape(p.name)}</strong><span>${escape(p.address)}</span></button>`).join('')}`;
+   container.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
+    if(active())onSelect(places[i]);
+   }));
+  }catch(e){if(active())container.textContent=e.message}
  }
  async function mount(c,editable=false){
   const el=document.querySelector('.course-map');if(!el)return;
   const status=el.querySelector('.map-status'),canvas=el.querySelector('.route-map-canvas'),list=el.querySelector('.map-directions');
+  const retry=el.querySelector('[data-retry]');
   const colors=['#234f3f','#b55c32','#3e65a0','#9060a3','#947328','#267b81','#a64260'];
   try{
    const places=c.stops.map(s=>s.location);
@@ -48,26 +64,46 @@ window.DateTripMaps=(()=>{
    canvas.hidden=false;
    const map=new k.Map(canvas,{center:new k.LatLng(first.y,first.x),level:5}),bounds=new k.LatLngBounds();
    places.forEach((p,i)=>{if(!p)return;const position=new k.LatLng(p.y,p.x);bounds.extend(position);new k.CustomOverlay({map,position,yAnchor:1,content:`<div class="map-stop-label"><b>${i+1}</b><span>${escape(c.stops[i].name)}</span></div>`})});map.setBounds(bounds);
-   const results=await Promise.all(c.stops.slice(0,-1).map(async(_,i)=>{
+   const results=[];
+   async function drawRoutes(){
+   if(retry)retry.hidden=true;
+   await Promise.all(c.stops.slice(0,-1).map(async(_,i)=>{
+    if(results[i]?.data)return;
     const mode=c.legs?.[i]?.mode,code=modes[mode];
-    if(!places[i]||!places[i+1])return {error:'위치 미등록'};
-    if(!code)return {error:'이동 수단 미정'};
-    try{return {data:await api('/api/route',{mode:code,from:[places[i].x,places[i].y].join(','),to:[places[i+1].x,places[i+1].y].join(',')})}}catch(e){return {error:e.message}}
+    if(!places[i]||!places[i+1])return results[i]={error:'위치 미등록'};
+    if(!code)return results[i]={error:'이동 수단 미정'};
+    try{results[i]={data:await api('/api/route',{mode:code,from:[places[i].x,places[i].y].join(','),to:[places[i+1].x,places[i+1].y].join(',')})}}catch(e){results[i]={error:e.message,retry:true}}
    }));if(!el.isConnected)return;
-   let seconds=0,distance=0,failed=0;
+   list.replaceChildren?.();
+   let minutes=0,distance=0,failed=0;
    results.forEach((r,i)=>{
     const li=document.createElement('li');li.style.borderLeftColor=colors[i];
     const label=`${i+1} → ${i+2} · ${c.legs?.[i]?.mode||'미정'}`;
     if(r.error){failed++;li.textContent=label+' · '+r.error;list.append(li);return}
-    const d=r.data;seconds+=d.seconds;distance+=d.distance;
+    const d=r.data;minutes+=Math.max(1,Math.ceil(d.seconds/60));distance+=d.distance;
     const summary=el.closest?.('.subpage')?.querySelector('[data-travel-summary="'+i+'"]');
     if(summary)summary.textContent='다음 장소까지 · '+c.legs[i].mode+' · 약 '+Math.max(1,Math.ceil(d.seconds/60))+'분 · 지도 기준';
-    d.segments.forEach(s=>{const path=s.points.map(p=>new k.LatLng(p[1],p[0]));path.forEach(p=>bounds.extend(p));new k.Polyline({map,path,strokeWeight:5,strokeColor:colors[i],strokeOpacity:.9,strokeStyle:s.type==='WALKING'?'shortdash':'solid'})});
+    if(!r.drawn)d.segments.forEach(s=>{const path=s.points.map(p=>new k.LatLng(p[1],p[0]));path.forEach(p=>bounds.extend(p));new k.Polyline({map,path,strokeWeight:5,strokeColor:colors[i],strokeOpacity:.9,strokeStyle:s.type==='WALKING'?'shortdash':'solid'})});
+    r.drawn=true;
     li.textContent=label+` · 약 ${Math.max(1,Math.ceil(d.seconds/60))}분 · ${(d.distance/1000).toFixed(1)}km`+(c.legs[i].mode==='택시'?' (자동차 경로)':'');list.append(li);
    });map.setBounds(bounds,55,55,55,55);
-   status.textContent=failed?missingNote+(missingNote?' ':'')+`전체 ${results.length}개 구간 중 ${failed}개 구간의 경로를 표시하지 못했어요. 아래 구간 안내를 확인해주세요.`:`총 이동 약 ${Math.ceil(seconds/60)}분 · ${(distance/1000).toFixed(1)}km · 머무는 시간 제외, 조회 시점 기준`;
+   status.textContent=failed?missingNote+(missingNote?' ':'')+`전체 ${results.length}개 구간 중 ${failed}개 구간의 경로를 표시하지 못했어요. 아래 구간 안내를 확인해주세요.`:`총 이동 약 ${minutes}분 · ${(distance/1000).toFixed(1)}km · 머무는 시간 제외, 조회 시점 기준`;
+   if(retry&&results.some(r=>r.retry)){
+     retry.hidden=false;
+     retry.onclick=()=>{status.textContent='실패한 구간을 다시 조회하고 있어요…';drawRoutes()};
+   }
+   }
+   await drawRoutes();
+   if(!el.isConnected)return;
    const observer=new ResizeObserver(()=>{if(!el.isConnected){observer.disconnect();return}map.relayout();map.setBounds(bounds,55,55,55,55)});observer.observe(canvas);
-  }catch(e){if(el.isConnected)status.textContent=e.message}
+  }catch(e){
+    if(!el.isConnected)return;
+    status.textContent=e.message;
+    if(retry&&location.protocol!=='file:'){
+      retry.hidden=false;
+      retry.onclick=()=>{el.outerHTML=block(c);mount(c,editable)};
+    }
+  }
  }
  return {block,mount,choose};
 })();

@@ -6,3 +6,5 @@
 .serena/
 /dist/server/
 /dist/.openai/
+/dist/drizzle/
+/.local-data/

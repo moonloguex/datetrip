@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir,copyFile,readdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,copyFile,readdir,cp} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
@@ -9,7 +9,8 @@ const assets=(await readdir('client/assets')).filter(name=>/^[\w.-]+\.(jpg|woff2
 for(const name of ['index.html','app.js','maps.js','style.css',...assets.map(name=>'assets/'+name)]){
   files['/'+name]=await readFile('client/'+name,/\.(jpg|woff2)$/.test(name)?'base64':'utf8');
 }
-const code=[await readFile('route-api.mjs','utf8'),await readFile('worker/index.js','utf8'),'const files='+JSON.stringify(files)+';'].join('\n');
+await cp('drizzle','dist/drizzle',{recursive:true});
+const code=[await readFile('library-api.mjs','utf8'),await readFile('route-api.mjs','utf8'),await readFile('worker/index.js','utf8'),'const files='+JSON.stringify(files)+';'].join('\n');
 await mkdir('dist/server',{recursive:true});
 await mkdir('dist/.openai',{recursive:true});
 await copyFile('.openai/hosting.json','dist/.openai/hosting.json');

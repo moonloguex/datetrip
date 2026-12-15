@@ -4,6 +4,7 @@ export default {
   async fetch(request,env) {
     const url=new URL(request.url);
     const path=url.pathname==='/'?'/index.html':url.pathname;
+    if(path==='/api/library'||path.startsWith('/api/library/'))return libraryAPI(request,env);
     if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
     if(path.startsWith('/api/')){
       if(request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET'}});

@@ -335,3 +335,62 @@ input[type=file]::file-selector-button{border:0;border-radius:4px;padding:8px 12
   html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
 }
+
+/* Account access and private libraries */
+.nav-actions,#account-access a,#account-access button,.library-panel,.library-panel strong,.account-tally,.device-list label{display:flex;align-items:center}
+.nav-actions{gap:16px}
+#account-access a,#account-access button{gap:7px;color:var(--green);font-size:15px;font-weight:650;min-height:44px;padding:0 4px}
+#account-access svg{width:20px;height:20px}
+.library-panel{justify-content:space-between;flex-wrap:wrap;gap:10px 18px;background:#e9eee4;padding:20px 24px;border-radius:12px;margin:0 0 22px}
+.library-panel strong{gap:8px;font-weight:650;color:var(--green)}
+.library-panel p{font-size:15px;margin:4px 0 0;color:#46584c}
+.library-panel .button{background:var(--paper);padding:10px 16px}
+.loading{min-height:64vh;display:grid;place-items:center;color:var(--green)}
+#account-dialog{max-height:90svh}
+#account-dialog h2,#share-dialog h2{padding-right:38px}
+#account-dialog p{font-size:16px}
+#account-dialog .account-email{margin:0 0 18px;color:var(--green)}
+.account-tally{justify-content:space-around;gap:5px;border-block:1px solid var(--line);padding:16px 0;margin:16px 0 20px}
+.account-tally div{text-align:center;color:var(--muted);font-size:14px}
+.account-tally strong{display:block;color:var(--green);font-size:21px}
+#account-dialog .button{margin-top:10px}
+#account-dialog .signout{display:block;text-align:center;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:13px 0 0;margin-top:8px;min-height:44px}
+.device-list label{gap:12px;padding:14px 2px;cursor:pointer;margin:0;border-block-start:1px solid var(--line);font-size:16px}
+.device-list input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.device-list img{width:68px;height:54px;border-radius:8px;object-fit:cover}
+.device-list small{display:block;font-size:14px;font-weight:450;color:var(--muted)}
+#link-actions .button{margin:0;margin-top:12px}
+.manage-course .button{margin:5px 6px 5px 0;padding:10px 15px}
+@media(max-width:940px){
+  .nav-actions{gap:10px}
+  .nav{gap:10px}
+  #account-access button span{display:none}
+  #account-access button{justify-content:center;min-width:44px;padding:0}
+  .nav-actions .button{padding:10px 12px;gap:5px}
+}
+@media(min-width:701px) and (max-width:820px){
+  .nav .brand{font-size:25px}
+  .nav nav{gap:10px}
+  .nav-actions{gap:6px}
+  #account-access a svg{display:none}
+}
+@media(max-width:700px){
+  .nav-actions{gap:9px}
+  .nav-actions .button{font-size:14px}
+  #account-access a{font-size:14px}
+  #account-access a svg{display:none}
+  .library-panel{padding:17px;align-items:stretch;flex-direction:column}
+  .library-panel p{font-size:14px}
+  .library-panel .button{align-self:flex-start}
+  .manage-course .button{font-size:14px}
+  #account-dialog{padding:24px}
+}
+@media(max-width:375px){
+  .nav .brand{font-size:23px;gap:4px}
+  .nav .brand-dot{margin-left:-4px}
+  .nav .brand svg{width:20px}
+  .nav-actions .button{padding:10px 9px}
+  .nav-actions .button span{display:none}
+  .nav-actions{gap:4px}
+  .nav{gap:3px}
+}

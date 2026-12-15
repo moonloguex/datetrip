@@ -262,6 +262,279 @@ const samples=[...recommended,
 {id:'hangang-evening',title:'노을을 기다리는 우리의 방식',region:'여의도',tag:'자연 속으로',duration:'3시간',desc:'강바람, 작은 피크닉, 그리고 길게 남는 저녁.',image:'water',stops:[{name:'여의도 한강공원',kind:'피크닉',note:'편히 앉을 자리와 가벼운 간식을 준비해요.'},{name:'한강 산책로',kind:'산책',note:'강을 따라 걸으며 물빛이 달라지는 순간을 기다려요.'},{name:'여의나루역',kind:'마무리',note:'한 정거장 더 걷고 싶다면 함께 다음 길을 정해보세요.'}]},
 {id:'seochon-coffee',title:'비 오는 날엔, 서촌의 창가',region:'서촌',tag:'감성 카페',duration:'3시간',desc:'따뜻한 커피와 책 한 권이면 충분한 하루.',image:'cafe',stops:[{name:'서촌 책방',kind:'책방',note:'서로에게 읽어주고 싶은 문장 하나를 골라요.'},{name:'서촌 카페',kind:'카페',note:'창밖을 바라보며 여유롭게 쉬어가요.'},{name:'통인시장',kind:'먹거리',note:'방문 전 운영 여부를 확인하고 가벼운 먹거리를 함께 골라요.'}]}
 ];
+// Device records remain independent of the signed-in library.
+let member=null,libraryUnavailable=false,libraryBusy=false,shareView=null,routeNumber=0;
+const online=/^https?:$/.test(location.protocol);
+const previewHost=()=>location.hostname==='127.0.0.1'||location.hostname==='localhost';
+const accountIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>';
+const cloudIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a5 5 0 0 1-.5-10A7 7 0 0 1 19 9a4.5 4.5 0 1 1 0 9Z"/><path d="m9 12 2 2 4-4"/></svg>';
+const authPath=(logout=false)=>'/' +(logout?'signout':'signin')+'-with-chatgpt?return_to='+encodeURIComponent('/'+(logout?'#mine':location.hash));
+const draftPrefix=()=>member?'datetrip-draft:'+member.key+':':'datetrip-draft:';
+const cloudPhoto=p=>typeof p==='string'&&/^\/api\/library\/(?:courses\/custom-[a-f0-9-]{36}|shared\/[a-f0-9]{32})\/photo\/(?:cover|[0-7])\?v=\d+$/.test(p);
+async function libraryRequest(path='',method='GET',body){
+  const headers={'Accept':'application/json'};
+  if(method!=='GET'){
+    if(!member)throw Error('로그인한 계정을 확인해 주세요.');
+    headers['X-Datetrip-Account']=member.key;
+    if(body)headers['Content-Type']='application/json';
+  }
+  let res,data;
+  try{
+    res=await fetch('/api/library'+path,{method,headers,body:body?JSON.stringify(body):undefined,
+      cache:'no-store',signal:AbortSignal.timeout(25000)});
+    data=await res.json();
+  }catch{throw Error('연결을 확인한 뒤 다시 시도해 주세요.')}
+  if(!res.ok)throw Object.assign(Error(data.error||'저장소에 연결할 수 없어요.'),{status:res.status});
+  return data;
+}
+function showAccountButton(){
+  const slot=document.querySelector('#account-access');
+  if(!online||!slot)return;
+  slot.innerHTML=member?`<button id="account-button" aria-label="내 계정">${accountIcon}<span>내 계정</span></button>`:
+    libraryUnavailable?'<button data-reload>다시 연결</button>':`<a href="${esc(authPath())}" target="_top">${accountIcon}로그인</a>`;
+  slot.querySelector('#account-button')?.addEventListener('click',showAccount);
+  slot.querySelector('[data-reload]')?.addEventListener('click',()=>location.reload());
+}
+function localCandidates(){
+  const data=readStore(courseKey,[]);
+  const marks=readStore(bookmarkKey,[]);
+  const local=Array.isArray(data)?data.filter(validCourse):[];
+  const picks=samples.filter(c=>Array.isArray(marks)&&marks.includes(c.id)&&!saved.includes(c.id));
+  return [...local,...picks];
+}
+function showAccount(){
+  const dialog=document.querySelector('#account-dialog');
+  dialog.innerHTML=`<button class="icon close" aria-label="닫기">${icon('close')}</button>
+    <h2>${previewHost()?'미리보기 계정':'내 계정'}</h2>
+    <p class="account-email">${esc(member.email)}</p>
+    <div class="account-tally"><div>나의 코스<strong>${mine.length}개</strong></div><div>저장한 코스<strong>${saved.length}개</strong></div><div>공유 중<strong>${mine.filter(c=>c._share).length}개</strong></div></div>
+    <p>${previewHost()?'로컬 테스트 계정입니다. 이 서버에서만 보관돼요.':'같은 ChatGPT 계정으로 로그인하면 다른 기기에서도 코스와 사진을 열 수 있어요.'}</p>
+    <a class="button primary" href="#mine">나의 코스 보기</a>
+    ${localCandidates().length?'<button class="button outline" data-bring>이 브라우저의 기록 가져오기</button>':''}
+    <a class="signout" href="${esc(authPath(true))}" target="_top">로그아웃</a>`;
+  dialog.querySelector('.close').onclick=()=>dialog.close();
+  dialog.querySelector('a.button').onclick=()=>dialog.close();
+  const bring=dialog.querySelector('[data-bring]');
+  if(bring)bring.onclick=()=>{dialog.close();showImports()};
+  if(!dialog.open)dialog.showModal();
+}
+function accountPanel(){
+  if(!online)return '';
+  if(libraryUnavailable)return '<div class="library-panel"><p>계정에 연결할 수 없어 이 브라우저의 기록만 표시해요.</p><button class="button outline" data-connect>다시 연결</button></div>';
+  if(!member)return `<div class="library-panel"><div><strong>이 브라우저에 보관 중</strong><p>로그인하면 원하는 코스를 계정에 복사하고 사진도 링크로 공유할 수 있어요.</p></div>
+    <a class="button outline" href="${esc(authPath())}" target="_top">${previewHost()?'테스트 계정 로그인':'ChatGPT로 로그인'}</a></div>`;
+  const local=localCandidates().length,live=mine.filter(c=>c._share).length;
+  return `<div class="library-panel"><div><strong>${cloudIcon}${previewHost()?'미리보기 계정':'내 계정에 보관 중'}</strong>
+    <p>나의 코스 ${mine.length}개 · 공유 중 ${live}개 · 저장한 코스 ${saved.length}개</p></div>
+    ${local?`<button class="button outline" data-import-local>이 브라우저의 기록 ${local}개 살펴보기</button>`:'<button class="button outline" data-account>계정 관리</button>'}</div>`;
+}
+async function startLibrary(){
+  if(!online){route();return}
+  libraryBusy=true;
+  main.innerHTML='<div class="shell loading" role="status">코스를 불러오고 있어요…</div>';
+  try{
+    const result=await libraryRequest();
+    if(result.account){
+      member=result.account;mine=result.courses;saved=result.saved;
+    }
+  }catch{libraryUnavailable=true}
+  libraryBusy=false;
+  route();
+  if(libraryUnavailable)toast('계정 연결을 확인할 수 없어 이 브라우저의 기록을 열었어요.');
+}
+let refreshSeq=0;
+async function refreshMember(){
+  if(libraryBusy||saving)return;
+  const seq=++refreshSeq;
+  try{
+    const data=await libraryRequest();
+    if(seq!==refreshSeq||saving)return;
+    if(data.account?.key!==member?.key){keepDraft();location.reload();return}
+    if(!member||mode==='create')return;
+    mine=data.courses;saved=data.saved;syncBookmarks();
+    if(Object.hasOwn(listingNames,mode)){
+      renderCards();
+      const panel=document.querySelector('.library-panel');
+      if(panel)panel.outerHTML=accountPanel();
+    }
+    if(mode==='detail'&&!shared&&activeCourse?._revision){
+      const current=mine.find(c=>c.id===activeCourse.id);
+      if(current?._revision!==activeCourse._revision||current?._share!==activeCourse._share){
+        document.querySelector('#share-dialog').close();route();
+      }
+    }
+  }catch{if(member)toast('최신 내용을 확인하지 못했어요. 연결을 확인해 주세요.')}
+}
+function syncOtherTabs(){
+  refreshSeq++;
+  try{localStorage.setItem('datetrip-refresh',crypto.randomUUID())}catch{}
+}
+async function resolvePhotos(source){
+  const course=structuredClone(source);
+  delete course._share;delete course._revision;
+  await Promise.all([course,...course.stops].map(async target=>{
+    if(!cloudPhoto(target.photo))return;
+    const result=await fetch(target.photo,{cache:'no-store',signal:AbortSignal.timeout(18000)});
+    if(!result.ok||result.headers.get('content-type')!=='image/jpeg')throw Error('사진을 불러오지 못했어요. 공유 상태를 확인하거나 코스를 다시 열어 주세요.');
+    const bytes=new Uint8Array(await result.arrayBuffer());
+    target.photo='data:image/jpeg;base64,'+btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
+    if(!validPhoto(target.photo))throw Error('사진을 확인해 주세요.');
+  }));
+  return course;
+}
+async function putMemberCourse(course,revision=0){
+  const ready=await resolvePhotos(course);
+  const result=await libraryRequest('/courses/'+encodeURIComponent(course.id),'PUT',{course:ready,revision});
+  mine=[result.course,...mine.filter(c=>c.id!==course.id)];
+  syncOtherTabs();
+  return result.course;
+}
+async function changeBookmark(id,add){
+  await libraryRequest('/bookmarks/'+encodeURIComponent(id),add?'PUT':'DELETE');
+  saved=add?[...new Set([id,...saved])]:saved.filter(s=>s!==id);
+  syncBookmarks();syncOtherTabs();
+  if(mode==='saved')renderCards();
+  const panel=document.querySelector('.library-panel');
+  if(panel)panel.outerHTML=accountPanel();
+}
+async function copyToLibrary(source,bookmark=false){
+  const copy=await resolvePhotos(source);
+  copy.id='custom-'+crypto.randomUUID();
+  if(member){
+    await putMemberCourse(copy);
+    if(bookmark){
+      try{await changeBookmark(copy.id,true)}catch{return {id:copy.id,partial:true}}
+    }
+  }else{
+    const ok=await updateLibrary(()=>{
+      if(!storeCourse(copy))return false;
+      if(bookmark&&!storeBookmarks([...saved,copy.id]))return 'copy-only';
+      return true;
+    });
+    if(!ok)return null;
+    syncBookmarks();return {id:copy.id,partial:ok==='copy-only'};
+  }
+  return {id:copy.id};
+}
+async function duplicateCourse(source,bookmark=false){
+  const page=location.hash;
+  try{
+    const copy=await copyToLibrary(source,bookmark);
+    if(!copy)return;
+    if(location.hash===page){originList='mine';location.hash='trip/'+copy.id}
+    toast(copy.partial?'사본은 저장했지만 북마크하지 못했어요.':'나의 코스에 새 사본을 저장했어요.');
+  }catch(e){toast(e.message)}
+}
+function showImports(){
+  if(!member)return;
+  const dialog=document.querySelector('#account-dialog'),local=localCandidates();
+  const marks=readStore(bookmarkKey,[]);
+  dialog.innerHTML=`<button class="icon close" aria-label="닫기">${icon('close')}</button><h2>가져올 기록 선택</h2>
+    <p>${esc(member.email)} 계정에 내 코스와 사진은 사본으로, 기본 코스는 북마크로 저장해요. 이 브라우저의 원본은 유지돼요.</p>
+    <div class="device-list">${local.map((c,i)=>`<label><input type="checkbox" value="${i}"><img src="${esc(coursePhoto(c))}" alt=""><span>${esc(c.title)}<small>${esc(c.region)} · ${samples.includes(c)?'북마크':'코스 사본'}</small></span></label>`).join('')}</div>
+    <p role="status"></p><button class="button primary" data-copy-local disabled>선택한 기록 가져오기</button>`;
+  const submit=dialog.querySelector('[data-copy-local]'),close=dialog.querySelector('.close'),status=dialog.querySelector('[role=status]');
+  const checks=[...dialog.querySelectorAll('input')];
+  const count=()=>{submit.disabled=!checks.some(x=>x.checked&&!x.disabled)};
+  close.onclick=()=>dialog.close();
+  checks.forEach(x=>x.onchange=count);
+  submit.onclick=async()=>{
+    const selection=checks.filter(x=>x.checked&&!x.disabled);
+    submit.disabled=close.disabled=true;
+    const available=checks.filter(x=>!x.disabled);
+    checks.forEach(x=>x.disabled=true);
+    dialog.oncancel=e=>e.preventDefault();
+    let done=0;
+    for(const x of selection){
+      const c=local[Number(x.value)];status.textContent=`${done+1}/${selection.length}개 가져오는 중…`;
+      try{
+        let result;
+        if(samples.includes(c)){await changeBookmark(c.id,true);result={id:c.id}}
+        else result=await copyToLibrary(c,Array.isArray(marks)&&marks.includes(c.id));
+        if(!result)break;
+        x.disabled=true;x.checked=false;done++;
+        x.closest('label').querySelector('small').textContent=result.partial?'가져옴 · 북마크 실패':'가져옴';
+      }catch(e){status.textContent=e.message;break}
+    }
+    if(done===selection.length)status.textContent=`${done}개를 계정에 저장했어요.`;
+    available.forEach(x=>x.disabled=selection.slice(0,done).includes(x));
+    dialog.oncancel=null;close.disabled=false;count();
+    if(mode==='mine'||mode==='saved')home();
+  };
+  dialog.showModal();
+}
+async function openShared(token,turn){
+  mode='detail';originList='mine';
+  main.innerHTML='<div class="shell loading" role="status">공유 코스를 불러오고 있어요…</div>';
+  try{
+    if(!/^[a-f0-9]{32}$/.test(token)||!online)throw Error('이 사이트에서 열 수 없는 링크예요.');
+    const result=await libraryRequest('/shared/'+token);
+    if(turn!==routeNumber)return;
+    shareView=token;shared=result.course;detail(shared);
+    document.title=shared.title+' — 데이트립';
+    main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+  }catch(e){
+    if(turn!==routeNumber)return;
+    main.innerHTML=`<div class="shell subpage"><div class="empty"><h1>공유 코스를 열 수 없어요</h1><p>${esc(e.message)}</p><a href="#" class="button primary">코스 둘러보기</a></div></div>`;
+  }
+}
+function showLinkOptions(c,token,canControl){
+  const dialog=document.querySelector('#share-dialog'),field=document.querySelector('#share-url');
+  const intro=document.querySelector('#share-intro'),note=document.querySelector('#share-photo-note');
+  const copy=document.querySelector('#copy-link'),actions=document.querySelector('#link-actions');
+  dialog.querySelector('h2').textContent=token?'코스 링크 공유':'공유 링크 만들기';
+  intro.textContent=token?'이 사이트에 접근할 수 있는 사람은 링크로 사진, 메모, 위치와 이동 경로를 보고 사본을 저장할 수 있어요.':'링크를 만들면 사진과 메모, 위치가 함께 공유돼요. 링크를 받은 사람은 코스를 읽고 사본을 저장할 수 있어요.';
+  note.textContent=canControl?'코스를 수정하거나 공유를 중지하면 기존 링크는 닫혀요. 이미 저장한 사본은 유지됩니다.':'받은 코스를 바꾸려면 먼저 사본으로 저장해 주세요.';
+  field.value=token?location.origin+location.pathname+'#s/'+token:'';
+  copy.hidden=field.hidden=document.querySelector('label[for="share-url"]').hidden=!token;
+  document.querySelector('#export-course').onclick=()=>exportCourse(c);
+  actions.innerHTML=canControl?`<button class="button ${token?'outline danger':'primary'}">${token?'공유 중지':'사진 포함 링크 만들기'}</button>`:'';
+  const control=actions.querySelector('button');
+  if(control)control.onclick=async()=>{
+    if(token&&!confirm('공유를 중지할까요? 이 링크로는 코스와 사진을 다시 열 수 없어요.'))return;
+    control.disabled=true;
+    try{
+      const data=await libraryRequest('/courses/'+c.id+'/share',token?'DELETE':'POST',{revision:c._revision,token});
+      mine=mine.map(x=>x.id===c.id?data.course:x);
+      syncOtherTabs();
+      if(activeCourse?.id===c.id&&!shared){
+        activeCourse=data.course;
+        const action=main.querySelector('[data-share]');
+        if(action)action.innerHTML=icon('share')+(data.course._share?'공유 관리':'링크 공유');
+      }
+      if(dialog.open&&actions.contains(control)){
+        if(token){dialog.close();toast('공유를 중지했어요.')}
+        else showLinkOptions(data.course,data.course._share,true);
+      }
+    }catch(e){note.textContent=e.message;control.disabled=false}
+  };
+  if(!dialog.open)dialog.showModal();
+}
+async function saveMemberForm(course,base,copy){
+  const editing=draft;
+  const revision=copy||!base?0:JSON.parse(base)._revision;
+  if(!copy&&base&&JSON.parse(base)._share&&!confirm('변경 사항을 저장하면 이전 공유 링크가 닫혀요. 저장할까요?'))return false;
+  try{await putMemberCourse(course,revision);return true}
+  catch(e){
+    if(draft!==editing){toast(e.message);return false}
+    document.querySelector('#course-form').inert=false;
+    if(e.status===409)showSaveChoice('다른 기기에서 변경되거나 삭제된 코스예요. 작성 중인 내용을 새 사본으로 남길 수 있어요.','copy');
+    else showSaveChoice(e.message);
+    return false;
+  }
+}
+async function removeMemberCourse(course){
+  if(!confirm('“'+course.title+'” 코스와 사진을 계정에서 삭제할까요? 공유 링크도 닫히며 삭제한 내용은 복구할 수 없어요.'))return;
+  try{
+    await libraryRequest('/courses/'+course.id,'DELETE',{revision:course._revision});
+    mine=mine.filter(x=>x.id!==course.id);saved=saved.filter(x=>x!==course.id);
+    try{sessionStorage.removeItem(draftPrefix()+'edit:'+course.id)}catch{}
+    syncOtherTabs();syncBookmarks();
+    if(activeCourse===course)location.hash='mine';
+    toast('계정에서 코스를 삭제했어요.');
+  }catch(e){toast(e.message)}
+}
+
 let storageIssue=false;
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{storageIssue=true;return fallback}}
 const transportModes=['미정','도보','자전거','자동차','대중교통','택시'];
@@ -274,6 +547,7 @@ let draft=null, editBase=null, toastTimer;
 const main=document.querySelector('main');
 const allCourses=()=>[...mine,...samples].filter((c,i,a)=>a.findIndex(x=>x.id===c.id)===i);
 function refreshLibrary(){
+  if(member)return;
   storageIssue=false;
   const courses=readStore(courseKey,[]), bookmarks=readStore(bookmarkKey,[]);
   if(!Array.isArray(courses)||!courses.every(validCourse)||!Array.isArray(bookmarks)||!bookmarks.every(x=>typeof x==='string'))storageIssue=true;
@@ -324,6 +598,12 @@ async function saveCourse(id){
   const incoming=shared?.id===id ? shared : null;
   const add=!saved.includes(id);
   const page=location.hash;
+  if(incoming&&(shareView||member))return duplicateCourse(incoming,true);
+  if(member){
+    try{await changeBookmark(id,add);toast(add?'계정에 저장했어요.':'저장을 취소했어요.')}
+    catch(e){toast(e.message)}
+    return;
+  }
   let copy;
   const ok=await updateLibrary(()=>{
     if(incoming){
@@ -346,6 +626,8 @@ async function saveCourse(id){
   }
 }
 window.addEventListener('storage',e=>{
+  if(online&&e.key==='datetrip-refresh'){refreshMember();return}
+  if(member)return;
   if(e.key!==null&&e.key!==courseKey&&e.key!==bookmarkKey)return;
   refreshLibrary();
   syncBookmarks();
@@ -364,7 +646,7 @@ function stopNames(c,limit=c.stops.length){
 }
 function card(c){
   const link='#trip/'+encodeURIComponent(c.id),on=saved.includes(c.id);
-  const badge=isExample(c)?'예시 코스':mine.includes(c)?'나의 코스':'추천 코스';
+  const badge=isExample(c)?'예시 코스':mine.includes(c)?(c._share?'링크 공유 중':member?'나만 보기':'나의 코스'):'추천 코스';
   const modes=[...new Set((c.legs||[]).map(l=>l.mode))];
   const transport=c.stops.every(s=>s.location)&&modes.length&&!modes.includes('미정')?modes.join(' · '):'지도 미완성';
   return `<article class="card">
@@ -421,6 +703,7 @@ function home(){
   const regionNames=[...new Set(['전체 지역',...allCourses().map(c=>c.region),region])];
   const times=[...new Set(['2시간','3시간','4시간','5시간','하루 종일',...allCourses().map(c=>c.duration),durationFilter])].filter(Boolean);
   main.innerHTML=`${hero}<section id="discover" tabindex="-1" class="shell discovery">
+    ${discover?'':accountPanel()}
     <div class="section-heading"><h2><span id="listing-title"></span> <span id="result-count"></span></h2>
     <button id="clear-filters" data-reset hidden>${icon('reset')}초기화</button></div>
     <div class="filters"><div class="chips" role="group" aria-label="코스 분위기">
@@ -429,7 +712,7 @@ function home(){
     <label>${icon('clock')}<select id="duration-filter" aria-label="소요 시간"><option value="">모든 시간</option>${times.map(t=>`<option ${durationFilter===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div></div>
     ${mode==='mine'?'<details class="import-course"><summary>코스 파일 가져오기</summary><label for="import-course">데이트립에서 내보낸 JSON 파일을 선택하세요.</label><input id="import-course" type="file" accept=".json,application/json"></details>':''}
     <div id="results"></div>
-    ${discover?'':'<p class="note">이 브라우저에 보관돼요. 다른 기기로 옮길 때는 코스 상세에서 사진 포함 파일을 내려받으세요.</p>'}
+    ${discover||online?'':'<p class="note">이 브라우저에 보관돼요. 다른 기기로 옮길 때는 코스 상세에서 사진 포함 파일을 내려받으세요.</p>'}
   </section>${discover?`<section class="shell invite"><div><h2>나만의 산책길을 기록해 보세요</h2><p>장소마다 사진과 메모를 더하고 함께 갈 사람에게 공유하세요.</p></div><a class="button outline" href="#create">코스 만들기 ${icon('arrow')}</a></section>`:''}`;
   renderCards();
   document.querySelector('#search').addEventListener('input',e=>{query=e.target.value;renderCards()});
@@ -464,7 +747,7 @@ function detail(c){
   const credit=coverCredits.get(c),editable=!shared&&mine.includes(c),example=isExample(c);
   const hasMap=c.stops.some(s=>s.location)&&window.DateTripMaps;
   const mapReady=c.stops.every(s=>s.location)&&c.legs?.every(l=>l.mode!=='미정');
-  const photoShare=!samples.includes(c)&&hasPhotos(c);
+  const photoShare=!member&&!shareView&&!samples.includes(c)&&hasPhotos(c);
   const label=credit?'추천 코스':example?'예시 코스':shared?'공유받은 코스':'나의 코스';
   const attribution=credit?`${esc(c.stops[0].name)} · ${credit.author}, ${credit.year} · ${credit.license}`:c.photo?'등록한 대표 사진':'분위기 참고 사진';
   main.innerHTML=`<section class="shell subpage">
@@ -479,7 +762,7 @@ function detail(c){
         <div class="detail-actions">
           ${hasMap?`<button class="button primary" data-jump="course-map-title">${icon('map')}${mapReady?'전체 지도 보기':'등록 위치 보기'}</button>`:''}
           <button class="button outline detail-save" data-title="${esc(c.title)}" data-save="${esc(c.id)}" ${shared?'data-copy':'aria-pressed="'+saved.includes(c.id)+'"'}>${icon('bookmark')}${shared?'사본으로 저장':saved.includes(c.id)?'저장됨':'코스 저장'}</button>
-          <button class="button outline" data-share="${esc(c.id)}">${icon('share')}${photoShare?'링크 공유 · 사진 제외':'링크 공유'}</button>
+          <button class="button outline" data-share="${esc(c.id)}">${icon('share')}${photoShare?'링크 공유 · 사진 제외':c._share?'공유 관리':'링크 공유'}</button>
           ${photoShare?'<button class="button outline" data-export>사진 포함 파일</button>':''}
           ${editable?`<button class="button outline" data-edit="${esc(c.id)}">코스 수정</button>`:''}
         </div>
@@ -487,7 +770,7 @@ function detail(c){
         ${!example&&!mapReady?'<p class="note">위치나 이동 수단이 빠져 있어 전체 경로를 표시할 수 없어요.</p>':''}
         ${example?'<p class="note">방문 순서를 보여주는 예시예요. 실제 위치와 이동 경로는 등록되지 않았어요.</p>':''}
         ${sourcePanel(c)}
-        ${editable?'<details class="manage-course"><summary>코스 관리</summary><button class="button outline" data-export>코스 파일 다운로드</button><button class="button outline danger" data-delete>이 코스 삭제</button></details>':''}
+        ${editable?'<details class="manage-course"><summary>코스 관리</summary><button class="button outline" data-duplicate>사본 만들기</button><button class="button outline" data-export>코스 파일 다운로드</button><button class="button outline danger" data-delete>이 코스 삭제</button></details>':''}
       </div>
       <div class="timeline"><h2 class="timeline-title" tabindex="-1" id="timeline-title">방문 순서</h2>
         ${c.stops.map((s,i)=>timelineStop(c,s,i)).join('')}
@@ -500,6 +783,7 @@ function detail(c){
 }
 async function deleteCourse(course){
   if(!course||shared||activeCourse!==course||samples.includes(course))return;
+  if(member)return removeMemberCourse(course);
   if(!confirm('“'+course.title+'” 코스와 이 브라우저에 저장된 사진, 이 탭의 수정 초안을 삭제할까요? 삭제한 내용은 복구할 수 없어요.'))return;
   const ok=await updateLibrary(()=>{
     const current=mine.find(c=>c.id===course.id);
@@ -540,7 +824,7 @@ function restoreDraft(key){
 function editor(id){
   const source=id?mine.find(c=>c.id===id):null;
   if(id&&!source){notFound();return}
-  draftKey='datetrip-draft:'+(id?'edit:'+id:'new');
+  draftKey=draftPrefix()+(id?'edit:'+id:'new');
   const pending=restoreDraft(draftKey);
   editBase=source?JSON.stringify(source):null;
   draft=source?structuredClone(source):newDraft();
@@ -549,7 +833,7 @@ function editor(id){
     draft=pending.draft;
     editBase=pending.editBase;
   }
-  draft.legs??=draft.stops.slice(1).map(()=>({mode:"미정",minutes:""}));draftStart=pending?null:JSON.stringify(draft);main.innerHTML=`<section class="shell subpage"><div class="editor"><a class="back" href="#mine">${icon('back')}나의 코스로 돌아가기</a><div class="editor-head"><h1 class="page-title">${source?'코스 수정 · '+esc(source.title):'코스 만들기'}</h1>${pending?'<p class="draft-notice">이 탭에서 작성하던 내용을 불러왔어요. <button type="button" data-reset-draft>초안 지우기</button></p>':''}<p class="lead">장소를 순서대로 검색해 선택하면 구간별 이동 경로가 한 지도에 표시돼요.</p></div><form id="course-form"><div class="field"><label for="title">코스 이름</label><input id="title" name="title" maxlength="70" required placeholder="예: 천천히 걷는 연남의 오후" value="${esc(draft.title)}"></div><div class="form-row"><div class="field"><label for="course-region">지역</label><input id="course-region" name="region" maxlength="30" required placeholder="예: 성수, 연남, 안국" value="${esc(draft.region)}"></div><div class="field"><label for="duration">예상 소요 시간</label><select id="duration" name="duration">${['2시간','3시간','4시간','5시간','하루 종일'].map(x=>`<option ${draft.duration===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="form-row"><div class="field"><label for="tag">코스의 분위기</label><select id="tag" name="tag">${['가볍게 산책','감성 카페','자연 속으로','문화 한 조각'].map(x=>`<option ${draft.tag===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label for="image">대표 사진이 없을 때</label><select id="image" name="image">${Object.entries({forest:'초록빛 산책',cafe:'따뜻한 실내',coffee:'골목의 카페',water:'물가의 풍경'}).map(([k,v])=>`<option value="${k}" ${draft.image===k?'selected':''}>${v}</option>`).join('')}</select></div></div><div class="field">${photoField(draft,"cover","코스 대표 사진")}</div><div class="field"><label for="desc">하루를 소개하는 한 문장</label><textarea id="desc" name="desc" maxlength="250" required placeholder="어떤 하루를 보낼 수 있는 코스인가요?">${esc(draft.desc)}</textarea></div><h2>방문할 장소 <span class="sample-tag">2–8곳</span></h2><p class="note">장소 이름을 입력하고 검색 결과에서 주소를 골라 주세요.</p><div class="progress"><span id="location-progress" role="status"></span><button type="button" data-missing>미선택 장소로 이동</button></div><div id="stop-fields"></div><button type="button" class="button outline" id="add-stop">${icon("plus")}장소 추가</button><p class="error" id="form-error" role="alert"></p><div id="save-options" hidden><button type="button" class="button outline" data-save-anyway>지도 미완성으로 저장</button><button type="button" class="button outline" data-save-copy>새 사본으로 저장</button></div><div class="form-footer"><p class="note">코스는 이 브라우저에 저장됩니다.<br>작성 후 링크를 복사해 코스 내용을 공유할 수 있어요.</p><button type="submit" class="button primary">${source?'변경 저장':'코스 저장하기'}</button></div></form></div></section>`;renderStops();document.querySelector('#course-form').addEventListener('input',captureDraft);document.querySelector('#course-form').addEventListener('change',captureDraft);document.querySelector('#course-form').addEventListener('submit',e=>{e.preventDefault();submitCourse()});document.querySelector('#add-stop').addEventListener('click',()=>{if(photoJobs)return;captureDraft();if(draft.stops.length<8){draft.stops.push({name:'',kind:'산책',note:''});draft.legs.push({mode:'도보',minutes:''});renderStops();scheduleDraft();document.querySelector('#stop-fields .stop-editor:last-child input').focus()}})}
+  draft.legs??=draft.stops.slice(1).map(()=>({mode:"미정",minutes:""}));draftStart=pending?null:JSON.stringify(draft);main.innerHTML=`<section class="shell subpage"><div class="editor"><a class="back" href="#mine">${icon('back')}나의 코스로 돌아가기</a><div class="editor-head"><h1 class="page-title">${source?'코스 수정 · '+esc(source.title):'코스 만들기'}</h1>${pending?'<p class="draft-notice">이 탭에서 작성하던 내용을 불러왔어요. <button type="button" data-reset-draft>초안 지우기</button></p>':''}<p class="lead">장소를 순서대로 검색해 선택하면 구간별 이동 경로가 한 지도에 표시돼요.</p></div><form id="course-form"><div class="field"><label for="title">코스 이름</label><input id="title" name="title" maxlength="70" required placeholder="예: 천천히 걷는 연남의 오후" value="${esc(draft.title)}"></div><div class="form-row"><div class="field"><label for="course-region">지역</label><input id="course-region" name="region" maxlength="30" required placeholder="예: 성수, 연남, 안국" value="${esc(draft.region)}"></div><div class="field"><label for="duration">예상 소요 시간</label><select id="duration" name="duration">${['2시간','3시간','4시간','5시간','하루 종일'].map(x=>`<option ${draft.duration===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="form-row"><div class="field"><label for="tag">코스의 분위기</label><select id="tag" name="tag">${['가볍게 산책','감성 카페','자연 속으로','문화 한 조각'].map(x=>`<option ${draft.tag===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label for="image">대표 사진이 없을 때</label><select id="image" name="image">${Object.entries({forest:'초록빛 산책',cafe:'따뜻한 실내',coffee:'골목의 카페',water:'물가의 풍경'}).map(([k,v])=>`<option value="${k}" ${draft.image===k?'selected':''}>${v}</option>`).join('')}</select></div></div><div class="field">${photoField(draft,"cover","코스 대표 사진")}</div><div class="field"><label for="desc">하루를 소개하는 한 문장</label><textarea id="desc" name="desc" maxlength="250" required placeholder="어떤 하루를 보낼 수 있는 코스인가요?">${esc(draft.desc)}</textarea></div><h2>방문할 장소 <span class="sample-tag">2–8곳</span></h2><p class="note">장소 이름을 입력하고 검색 결과에서 주소를 골라 주세요.</p><div class="progress"><span id="location-progress" role="status"></span><button type="button" data-missing>미선택 장소로 이동</button></div><div id="stop-fields"></div><button type="button" class="button outline" id="add-stop">${icon("plus")}장소 추가</button><p class="error" id="form-error" role="alert"></p><div id="save-options" hidden><button type="button" class="button outline" data-save-anyway>지도 미완성으로 저장</button><button type="button" class="button outline" data-save-copy>새 사본으로 저장</button></div><div class="form-footer"><p class="note">${member?'내 계정에 비공개로 저장돼요.<br>공유 링크는 저장한 후 만들 수 있어요.':'이 브라우저에 저장돼요.<br>다른 기기에서도 보려면 저장 후 계정으로 가져오세요.'}</p><button type="submit" class="button primary">${source?'변경 저장':'코스 저장하기'}</button></div></form></div></section>`;renderStops();document.querySelector('#course-form').addEventListener('input',captureDraft);document.querySelector('#course-form').addEventListener('change',captureDraft);document.querySelector('#course-form').addEventListener('submit',e=>{e.preventDefault();submitCourse()});document.querySelector('#add-stop').addEventListener('click',()=>{if(photoJobs)return;captureDraft();if(draft.stops.length<8){draft.stops.push({name:'',kind:'산책',note:''});draft.legs.push({mode:'도보',minutes:''});renderStops();scheduleDraft();document.querySelector('#stop-fields .stop-editor:last-child input').focus()}})}
 function showSaveChoice(message,action){
   document.querySelector('#form-error').textContent=message;
   const options=document.querySelector('#save-options');
@@ -566,7 +850,7 @@ async function submitCourse({incomplete=false,copy=false}={}){
   const owner=draft, key=draftKey, base=editBase, course=structuredClone(draft);
   for(const name of ['title','region','desc'])course[name]=course[name].trim();
   for(const s of course.stops)s.name=s.name.trim();
-  if(!course.region||!course.desc||!validCourse(course)){
+  if(!course.region||!course.desc||!validCourse(member?withoutPhotos(course):course)){
     showSaveChoice('코스 이름, 지역, 소개와 각 장소 이름을 입력해주세요.');return
   }
   const missing=course.stops.filter(s=>!s.location).map(s=>s.name);
@@ -580,13 +864,15 @@ async function submitCourse({incomplete=false,copy=false}={}){
   button.disabled=true;
   let conflict=false;
   const snapshot=JSON.stringify(owner);
-  const ok=await updateLibrary(()=>{
+  if(member)form.inert=true;
+  const ok=member?await saveMemberForm(course,base,copy):await updateLibrary(()=>{
     if(draft!==owner||JSON.stringify(owner)!==snapshot)return false;
     const current=mine.find(c=>c.id===course.id);
     if(!copy&&(base!==null?JSON.stringify(current)!==base:!!current)){conflict=true;return false}
     return storeCourse(course);
   });
   saving=false;
+  if(member)form.inert=false;
   if(button.isConnected)button.disabled=false;
   if(owner!==draft)return;
   if(conflict){showSaveChoice('다른 탭에서 이 코스가 변경됐어요. 지금 작성한 내용을 사본으로 저장하면 두 버전이 모두 남아요.','copy');return}
@@ -650,13 +936,19 @@ function renderStops(){
     </div>`).join('');
   document.querySelector('#add-stop').disabled=draft.stops.length>=8;
 }
-// shortcut: self-contained links and browser storage replace accounts; add a shared database for community publishing.
+// Legacy links remain readable for visitors with browser-only courses.
 function encodeCourse(c){return btoa(Array.from(new TextEncoder().encode(JSON.stringify(c)),b=>String.fromCharCode(b)).join('')).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')}
 const MAX_SHARE_LENGTH=18000;
 function decodeCourse(data){if(data.length>MAX_SHARE_LENGTH)throw Error('Oversize course');const c=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(data.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))));if(!validCourse(c))throw Error('Invalid course');return c}
 function shareCourse(id){
   const c=shared?.id===id?shared:allCourses().find(x=>x.id===id);
   if(!c)return;
+  if(shareView)return showLinkOptions(c,shareView,false);
+  if(member&&!shared&&c._revision)return showLinkOptions(c,c._share,true);
+  if(online){
+    document.querySelector('#link-actions').replaceChildren();
+    document.querySelector('#share-dialog h2').textContent='좋은 하루를 나눠요';
+  }
   const fixed=!shared&&samples.includes(c);
   const url=new URL(location.href);
   const encoded=fixed?'':encodeCourse(withoutPhotos(c));
@@ -687,6 +979,9 @@ main.addEventListener('click',e=>{
   if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)rememberListing(decodeURIComponent(link.hash.slice(6)));
 });
 function route(){
+  if(libraryBusy)return;
+  const turn=++routeNumber;
+  shareView=null;showAccountButton();
   const previous=mode,hash=location.hash.slice(1),historyState=window.history?.state;
   const listing=Object.hasOwn(listingNames,previous);
   if(listing&&hash.startsWith('trip/')){
@@ -696,6 +991,7 @@ function route(){
   leaveEditor();refreshLibrary();updateCount();
   shared=null;activeCourse=null;
   let restore;
+  if(hash.startsWith('s/')){openShared(hash.slice(2),turn);return}
   if(hash==='create'||hash.startsWith('edit/')){
     mode='create';
     try{editor(hash==='create'?null:decodeURIComponent(hash.slice(5)))}catch{notFound()}
@@ -732,6 +1028,12 @@ function route(){
   }
 }
 function handleBrowseClick(b){
+  if(b.hasAttribute('data-connect'))location.reload();
+  if(b.hasAttribute('data-account'))showAccount();
+  if(b.hasAttribute('data-import-local'))showImports();
+  if(b.hasAttribute('data-duplicate')&&activeCourse){
+    b.disabled=true;duplicateCourse(activeCourse).finally(()=>{b.disabled=false});
+  }
   if(b.dataset.jump)jumpTo(b.dataset.jump);
   if(b.hasAttribute('data-export')&&activeCourse)exportCourse(activeCourse);
   if(b.hasAttribute('data-delete'))deleteCourse(activeCourse);
@@ -781,6 +1083,9 @@ function remapLegs(c,before){const old=c.legs||[];c.legs=c.stops.slice(0,-1).map
 function hasPhotos(c){return !!c.photo||c.stops.some(s=>s.photo)}
 function withoutPhotos(c){const clean=structuredClone(c);if(hasPhotos(c))clean.photosOmitted=true;delete clean.photo;clean.stops.forEach(s=>delete s.photo);return clean}
 async function exportCourse(c){
+  if(c._revision||shareView){
+    try{c=await resolvePhotos(c)}catch(e){toast(e.message);return}
+  }
   const credit=coverCredits.get(c);
   if(credit){
     try{
@@ -797,7 +1102,7 @@ main.addEventListener('change',async e=>{
  const input=e.target;
  if(input.id==='import-course'){
   const file=input.files?.[0];if(!file)return;
-  try{if(file.size>2000000)throw Error('2MB 이하의 데이트립 코스 파일을 선택해주세요.');const data=JSON.parse(await file.text());if(data.format!=='datetrip-course-v1'||!validCourse(data.course))throw Error('올바른 데이트립 코스 파일이 아닙니다.');const c=data.course;c.id='custom-'+crypto.randomUUID();if(!await updateLibrary(()=>storeCourse(c)))return;location.hash='trip/'+c.id;toast('사진과 이동 정보까지 가져왔어요.');}catch(error){toast(error instanceof SyntaxError?'코스 파일을 읽을 수 없어요. JSON 파일을 확인해주세요.':error.message)}return;
+  try{if(file.size>2000000)throw Error('2MB 이하의 데이트립 코스 파일을 선택해주세요.');const data=JSON.parse(await file.text());if(data.format!=='datetrip-course-v1'||!validCourse(data.course))throw Error('올바른 데이트립 코스 파일이 아닙니다.');const result=await copyToLibrary(data.course);if(!result)return;location.hash='trip/'+result.id;toast('사진과 이동 정보까지 가져왔어요.');}catch(error){toast(error instanceof SyntaxError?'코스 파일을 읽을 수 없어요. JSON 파일을 확인해주세요.':error.message)}return;
  }
  if(!input.dataset.photo||!input.files?.[0]||!draft)return;
  const key=input.dataset.photo,owner=draft,target=key==='cover'?draft:draft.stops[Number(key.slice(5))],file=input.files[0];
@@ -806,7 +1111,13 @@ main.addEventListener('change',async e=>{
 });
 main.addEventListener('click',e=>{const button=e.target.closest('[data-clear-photo]');if(!button||!draft)return;const key=button.dataset.clearPhoto,target=key==='cover'?draft:draft.stops[Number(key.slice(5))];delete target.photo;scheduleDraft();document.querySelector('#preview-'+key).innerHTML=''});
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView()});
-document.querySelector('#close-share').addEventListener('click',()=>document.querySelector('#share-dialog').close());document.querySelector('#copy-link').addEventListener('click',async()=>{const input=document.querySelector('#share-url');try{await navigator.clipboard.writeText(input.value);toast('코스 링크를 복사했어요.');document.querySelector('#share-dialog').close()}catch{input.focus();input.select();toast('링크를 선택했어요. 복사 단축키로 복사해주세요.')}});window.addEventListener('hashchange',route);route();if(storageIssue)toast('브라우저 저장 내용을 읽을 수 없어요. 저장 설정을 확인해주세요.');
+document.querySelector('#close-share').addEventListener('click',()=>document.querySelector('#share-dialog').close());document.querySelector('#copy-link').addEventListener('click',async()=>{const input=document.querySelector('#share-url');try{await navigator.clipboard.writeText(input.value);toast('코스 링크를 복사했어요.');document.querySelector('#share-dialog').close()}catch{input.focus();input.select();toast('링크를 선택했어요. 복사 단축키로 복사해주세요.')}});window.addEventListener('hashchange',route);
+if(online){
+  window.addEventListener('pageshow',event=>{if(event.persisted)refreshMember()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMember()});
+}
+startLibrary();
+if(storageIssue)toast('브라우저 저장 내용을 읽을 수 없어요. 저장 설정을 확인해주세요.');
 
 main.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing||e.keyCode===229||e.target.dataset.field!=='name')return;

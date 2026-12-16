@@ -68,14 +68,20 @@ window.DateTripMaps=(()=>{
    async function drawRoutes(){
    if(retry)retry.hidden=true;
    await Promise.all(c.stops.slice(0,-1).map(async(_,i)=>{
-    if(results[i]?.data)return;
+    const previous=results[i];
+    if(previous?.data&&!previous.retry)return;
     const mode=c.legs?.[i]?.mode,code=modes[mode];
     if(!places[i]||!places[i+1])return results[i]={error:'위치 미등록'};
     if(!code)return results[i]={error:'이동 수단 미정'};
-    try{results[i]={data:await api('/api/route',{mode:code,from:[places[i].x,places[i].y].join(','),to:[places[i+1].x,places[i+1].y].join(',')})}}catch(e){results[i]={error:e.message,retry:true}}
+    try{
+      const data=await api('/api/route',{mode:code,from:[places[i].x,places[i].y].join(','),to:[places[i+1].x,places[i+1].y].join(',')});
+      if(!el.isConnected)return;
+      previous?.lines?.forEach(line=>line.setMap(null));
+      results[i]={data,retry:!!data.missingWalks?.length};
+    }catch(e){results[i]=previous?.data?previous:{error:e.message,retry:true}}
    }));if(!el.isConnected)return;
    list.replaceChildren?.();
-   let minutes=0,distance=0,failed=0;
+   let minutes=0,distance=0,failed=0,partial=0;
    results.forEach((r,i)=>{
     const li=document.createElement('li');li.style.borderLeftColor=colors[i];
     const label=`${i+1} → ${i+2} · ${c.legs?.[i]?.mode||'미정'}`;
@@ -83,11 +89,23 @@ window.DateTripMaps=(()=>{
     const d=r.data;minutes+=Math.max(1,Math.ceil(d.seconds/60));distance+=d.distance;
     const summary=el.closest?.('.subpage')?.querySelector('[data-travel-summary="'+i+'"]');
     if(summary)summary.textContent='다음 장소까지 · '+c.legs[i].mode+' · 약 '+Math.max(1,Math.ceil(d.seconds/60))+'분 · 지도 기준';
-    if(!r.drawn)d.segments.forEach(s=>{const path=s.points.map(p=>new k.LatLng(p[1],p[0]));path.forEach(p=>bounds.extend(p));new k.Polyline({map,path,strokeWeight:5,strokeColor:colors[i],strokeOpacity:.9,strokeStyle:s.type==='WALKING'?'shortdash':'solid'})});
-    r.drawn=true;
-    li.textContent=label+` · 약 ${Math.max(1,Math.ceil(d.seconds/60))}분 · ${(d.distance/1000).toFixed(1)}km`+(c.legs[i].mode==='택시'?' (자동차 경로)':'');list.append(li);
+    if(!r.lines)r.lines=d.segments.map(s=>{
+      const path=s.points.map(p=>new k.LatLng(p[1],p[0]));
+      path.forEach(p=>bounds.extend(p));
+      return new k.Polyline({map,path,strokeWeight:5,strokeColor:colors[i],strokeOpacity:.9,strokeStyle:s.type==='WALKING'?'shortdash':'solid'});
+    });
+    li.textContent=label+` · 약 ${Math.max(1,Math.ceil(d.seconds/60))}분 · ${(d.distance/1000).toFixed(1)}km`+(c.legs[i].mode==='택시'?' (자동차 경로)':'');
+    if(c.legs[i].mode==='대중교통'&&d.segments.some(s=>s.type==='WALKING'))li.textContent+=' · 점선은 도보';
+    if(d.missingWalks?.length){
+      partial++;
+      const note=d.missingWalks.join('·')+' 도보 경로 미표시';
+      li.textContent+=' · '+note;
+      if(summary)summary.textContent+=' · '+note;
+    }
+    list.append(li);
    });map.setBounds(bounds,55,55,55,55);
    status.textContent=failed?missingNote+(missingNote?' ':'')+`전체 ${results.length}개 구간 중 ${failed}개 구간의 경로를 표시하지 못했어요. 아래 구간 안내를 확인해주세요.`:`총 이동 약 ${minutes}분 · ${(distance/1000).toFixed(1)}km · 머무는 시간 제외, 조회 시점 기준`;
+   if(partial)status.textContent+=' · 일부 도보 경로를 표시하지 못했어요. 아래 구간 안내를 확인해 주세요.';
    if(retry&&results.some(r=>r.retry)){
      retry.hidden=false;
      retry.onclick=()=>{status.textContent='실패한 구간을 다시 조회하고 있어요…';drawRoutes()};

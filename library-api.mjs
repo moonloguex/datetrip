@@ -106,6 +106,9 @@ async function putCourse(env,owner,id,body){
   checkLibrary(Number.isSafeInteger(revision)&&revision>=0);
   const previous=await db.prepare('SELECT * FROM courses WHERE owner=? AND id=?').bind(owner,id).first();
   checkLibrary((previous?.revision??0)===revision,conflictMessage,409);
+  // A link may have been created or rotated without changing the content revision.
+  const expectedShare=body.expectedShare??null;
+  checkLibrary((previous?.share_token??null)===expectedShare,conflictMessage,409);
   const {details,pictures}=courseRecord(body.course);
   const set=crypto.randomUUID(),slots=[...pictures.keys()];
   // Write to a fresh namespace, then atomically switch the visible revision.
@@ -117,8 +120,8 @@ async function putCourse(env,owner,id,body){
   let row;
   try{
     const query=previous?
-      db.prepare('UPDATE courses SET details=?,photo_set=?,slots=?,updated=?,revision=revision+1,share_token=NULL WHERE owner=? AND id=? AND revision=? RETURNING *')
-        .bind(details,set,JSON.stringify(slots),Date.now(),owner,id,revision):
+      db.prepare('UPDATE courses SET details=?,photo_set=?,slots=?,updated=?,revision=revision+1,share_token=NULL WHERE owner=? AND id=? AND revision=? AND share_token IS ? RETURNING *')
+        .bind(details,set,JSON.stringify(slots),Date.now(),owner,id,revision,expectedShare):
       db.prepare('INSERT INTO courses (id,owner,details,photo_set,slots,updated) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING RETURNING *')
         .bind(id,owner,details,set,JSON.stringify(slots),Date.now());
     row=await query.first();

@@ -13,3 +13,38 @@ assert.equal((await routeAPI(new URL('http://local/api/places?q=test'),{})).stat
 const config=await (await routeAPI(new URL('http://local/api/map-config'),{KAKAO_REST_API_KEY:'test-secret',KAKAO_JAVASCRIPT_KEY:'public-key'})).text();assert.ok(!config.includes('test-secret'));
 const failure=await routeAPI(new URL('http://local/api/places?q=test'),{KAKAO_REST_API_KEY:'test-secret'},async()=>new Response('',{status:403}));assert.equal(failure.status,502);
 console.log('PASS: walking, bicycle, transit and driving normalization; taxi mapping; missing keys, invalid coordinates, provider failure and secret exclusion.');
+
+// First and last transit points are stops, not the user's endpoints.
+const board=[127.002,37],alight=[127.008,37.01];
+const bus={properties:{type:'BUS'},path:{points:[board,alight]}};
+async function transitCase(steps,fail=false){
+ const requests=[];
+ const url=new URL('http://local/api/route?mode=traffic&from=127,37&to=127.01,37.01');
+ const res=await routeAPI(url,{KAKAO_REST_API_KEY:'mock'},async u=>{
+   if(u.pathname.endsWith('publictraffic'))return Response.json({status:'OK',routes:[{steps,properties:props}]});
+   assert.ok(u.pathname.endsWith('/walk'));
+   const coords=['start','end'].map(p=>['x','y'].map(axis=>Number(u.searchParams.get(p+'_'+axis))));
+   requests.push(coords);
+   if(fail&&coords[0][0]===alight[0])return new Response('',{status:503});
+   return Response.json({status:'OK',route:{properties:props,legs:[{steps:[{properties:{type:'road'},path:{points:coords}}]}]}});
+ });
+ assert.equal(res.status,200);
+ const data=await res.json();
+ assert.equal(data.seconds,600);
+ assert.equal(data.distance,1000);
+ return {data,requests};
+}
+const linked=await transitCase([bus]);
+assert.deepEqual(linked.requests,[[points[0],board],[alight,points[1]]]);
+assert.deepEqual(linked.data.segments.map(s=>s.type),['WALKING','BUS','WALKING']);
+assert.equal(linked.data.missingWalks,undefined);
+const partial=await transitCase([bus],true);
+assert.deepEqual(partial.data.missingWalks,['하차 후']);
+assert.deepEqual(partial.data.segments.map(s=>s.type),['WALKING','BUS']);
+const transfer=[{...bus,path:{points:[points[0],board]}},{...bus,path:{points:[alight,points[1]]}}];
+const via=await transitCase(transfer);
+assert.deepEqual(via.requests,[[board,alight]]);
+assert.deepEqual(via.data.segments.map(s=>s.type),['BUS','WALKING','BUS']);
+const complete=await transitCase([{...step,path:{points:[points[0],board]}},bus,{...step,path:{points:[alight,points[1]]}}]);
+assert.equal(complete.requests.length,0);
+console.log('PASS: transit access, transfer and exit walks, partial results, no duplicate walking or totals.');

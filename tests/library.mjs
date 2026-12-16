@@ -83,7 +83,12 @@ test('account separation, link access, private copies, link retirement and photo
   for(const p of [sharedPath,shared.photo,shared.stops[0].photo])assert.equal((await send('bob',p)).status,404);
   const newToken=(await (await send('alice',path+'/share','POST',{revision:1})).json()).course._share;
   assert.notEqual(token,newToken);
-  const edit=await send('alice',path,'PUT',{revision:1,course:{...course,title:'변경한 코스'}});
+  for(const expectedShare of [null,token]){
+    const stale=await send('alice',path,'PUT',{revision:1,expectedShare,course});
+    assert.equal(stale.status,409);
+    assert.equal((await send('bob','/shared/'+newToken)).status,200);
+  }
+  const edit=await send('alice',path,'PUT',{revision:1,expectedShare:newToken,course:{...course,title:'변경한 코스'}});
   assert.equal(edit.status,200);
   assert.equal((await send('alice',path,'PUT',{revision:1,course})).status,409);
   assert.equal((await send('bob','/shared/'+newToken)).status,404);
@@ -114,6 +119,99 @@ test('invalid uploads, storage failure and simultaneous writes preserve the prev
   const final=(await library('alice')).courses[0];
   assert.equal(final._revision,2);
   assert.deepEqual(Buffer.from(await (await send('alice',final.photo)).arrayBuffer()),photo);
+});
+
+test('a new link created during a photo write blocks replacement and keeps the original active',async t=>{
+  const {send,library,env}=setup(t);
+  await library('alice');
+  const path='/courses/'+newId();
+  await send('alice',path,'PUT',{course,revision:0});
+  let link;
+  const put=env.BUCKET.put;
+  env.BUCKET.put=async(...args)=>{
+    if(!link){
+      const created=await send('alice',path+'/share','POST',{revision:1});
+      link=(await created.json()).course._share;
+    }
+    return put(...args);
+  };
+  const res=await send('alice',path,'PUT',{course:{...course,title:'수정'},revision:1,expectedShare:null});
+  assert.equal(res.status,409);
+  assert.equal((await send(null,'/shared/'+link)).status,200);
+  const current=(await library('alice')).courses[0];
+  assert.equal(current._revision,1);
+  assert.equal(current.title,course.title);
+  assert.equal((await send('alice',current.photo)).status,200);
+});
+
+test('editor recovers photos, restores deleted drafts as private copies and respects missing-photo cancellation',async t=>{
+  const {send,library}=setup(t);
+  const session=await library('alice');
+  const {createContext,runInContext}=await import('node:vm');
+  const id=newId(),path='/courses/'+id;
+  const created=await send('alice',path,'PUT',{revision:0,course});
+  const first=(await created.json()).course;
+  const records=new Map(),nodes=new Map();
+  function node(key){
+    if(!nodes.has(key))nodes.set(key,{classList:{add(){},remove(){}},addEventListener(){},querySelector:node,
+      focus(){},reportValidity(){return true},innerHTML:'',isConnected:true});
+    return nodes.get(key);
+  }
+  const ctx=createContext({session,first,structuredClone,crypto,URL,AbortSignal,btoa,atob,setTimeout(){},clearTimeout(){},
+    sessionStorage:{getItem:k=>records.get(k),setItem:(k,v)=>records.set(k,v),removeItem:k=>records.delete(k)},
+    localStorage:{getItem:()=>null,setItem(){}},window:{addEventListener(){},scrollTo(){}},
+    document:{querySelector:node,querySelectorAll:()=>[]},location:{hash:'#mine'},
+    fetch:(p,init)=>send('alice',p,init.method,init.body?JSON.parse(init.body):undefined,init.headers)
+  });
+  const run=code=>runInContext(code,ctx);
+  run(readFileSync('client/app.js','utf8'));
+  run('member=session.account;mine=[first];mode="create";editor(first.id);draft.title="남길 초안"');
+  // Wait for real reads from the transient photo store to finish.
+  for(let i=0;i<100&&run('editorPhotos.get(draft).size')<2;i++)await new Promise(r=>setTimeout(r,5));
+  run('keepDraft()');
+  const pending=JSON.parse(records.get(run('draftKey')));
+  assert.equal(pending.draft.photo,jpeg);
+  assert.equal(pending.draft.stops[0].photo,jpeg);
+  assert.equal((await send('alice',path,'DELETE',{revision:1})).status,200);
+  const form=()=>{
+    node('#course-form').elements=Object.fromEntries(Object.entries(run('draft')).map(([k,value])=>[k,{value}]));
+    ctx.document.querySelectorAll=s=>s==='[data-leg]'?[{querySelector:k=>({value:k==='select'?'도보':'15'})}]:[];
+  };
+  run('leaveEditor();mine=[];editor(first.id)');
+  assert.equal(run('copyOnly'),true);
+  assert.equal(run('draft.title'),'남길 초안');
+  assert.match(node('main').innerHTML,/편집 초안 복구/);
+  form();
+  await run('submitCourse()');
+  const latest=(await library('alice')).courses;
+  assert.equal(latest.length,1);
+  assert.notEqual(latest[0].id,id);
+  assert.equal(latest[0]._share,null);
+  assert.equal(latest[0].title,'남길 초안');
+  assert.equal((await send('alice',path)).status,404);
+  assert.deepEqual(Buffer.from(await (await send('alice',latest[0].stops[0].photo)).arrayBuffer()),photo);
+  assert.equal(records.size,0);
+
+  // Previous releases only kept versioned URLs. Don't silently drop them.
+  const key=run('draftPrefix()')+'edit:'+id;
+  records.set(key,JSON.stringify({...pending,draft:{...first,title:'이전 초안'}}));
+  run('editor(first.id)');
+  form();
+  let prompt='';
+  ctx.confirm=message=>{prompt=message;return false};
+  await run('submitCourse()');
+  assert.match(prompt,/대표 사진/);
+  assert.match(prompt,/서울숲/);
+  assert.equal(run('draft.title'),'이전 초안');
+  assert.equal((await library('alice')).courses.length,1);
+  ctx.confirm=()=>true;
+  await run('submitCourse()');
+  const copy=(await library('alice')).courses.find(c=>c.title==='이전 초안');
+  assert.ok(copy);
+  assert.equal(copy.photo,undefined);
+  assert.equal(copy.stops[0].photo,undefined);
+  run('editor(first.id)');
+  assert.match(node('main').innerHTML,/코스를 찾을 수 없어요/);
 });
 
 test('only selected browser items are copied into the signed-in account',async t=>{

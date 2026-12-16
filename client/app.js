@@ -369,22 +369,70 @@ function syncOtherTabs(){
   refreshSeq++;
   try{localStorage.setItem('datetrip-refresh',crypto.randomUUID())}catch{}
 }
-async function resolvePhotos(source){
+// Only retain photos for the draft currently being edited in this tab.
+const editorPhotos=new WeakMap();
+async function readCoursePhoto(path){
+  const result=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(18000)});
+  if(!result.ok)throw Object.assign(Error('사진을 불러오지 못했어요. 공유 상태를 확인하거나 코스를 다시 열어 주세요.'),{status:result.status});
+  if(result.headers.get('content-type')!=='image/jpeg')throw Error('사진을 확인해 주세요.');
+  const bytes=new Uint8Array(await result.arrayBuffer());
+  const value='data:image/jpeg;base64,'+btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
+  if(!validPhoto(value))throw Error('사진을 확인해 주세요.');
+  return value;
+}
+function cacheEditorPhotos(owner){
+  const paths=[owner,...owner.stops].map(s=>s.photo).filter(cloudPhoto);
+  if(!paths.length)return;
+  const cache=new Map(); // Key by original URL so photos follow reordered stops.
+  editorPhotos.set(owner,cache);
+  for(const path of new Set(paths)){
+    readCoursePhoto(path).then(photo=>{
+      if(draft!==owner)return;
+      cache.set(path,photo);
+      if(JSON.stringify(owner)!==draftStart)scheduleDraft();
+    }).catch(()=>{if(draft===owner)cache.set(path,null)}).finally(()=>{
+      if(draft!==owner)return;
+      [owner,...owner.stops].forEach((s,i)=>{
+        if(s.photo!==path)return;
+        const key=i?'stop-'+(i-1):'cover';
+        const slot=document.querySelector('#preview-'+key);
+        if(slot)slot.innerHTML=photoPreview(s,key);
+      });
+    });
+  }
+}
+function draftSnapshot(owner){
+  const snapshot=structuredClone(owner), cache=editorPhotos.get(owner);
+  if(cache)for(const target of [snapshot,...snapshot.stops]){
+    if(cache.get(target.photo))target.photo=cache.get(target.photo);
+  }
+  return snapshot;
+}
+
+async function resolvePhotos(source,{copyDraft=false}={}){
   const course=structuredClone(source);
   delete course._share;delete course._revision;
-  await Promise.all([course,...course.stops].map(async target=>{
+  const missing=[];
+  await Promise.all([course,...course.stops].map(async (target,i)=>{
     if(!cloudPhoto(target.photo))return;
-    const result=await fetch(target.photo,{cache:'no-store',signal:AbortSignal.timeout(18000)});
-    if(!result.ok||result.headers.get('content-type')!=='image/jpeg')throw Error('사진을 불러오지 못했어요. 공유 상태를 확인하거나 코스를 다시 열어 주세요.');
-    const bytes=new Uint8Array(await result.arrayBuffer());
-    target.photo='data:image/jpeg;base64,'+btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
-    if(!validPhoto(target.photo))throw Error('사진을 확인해 주세요.');
+    try{target.photo=await readCoursePhoto(target.photo)}
+    catch(error){
+      if(error.status!==404||!copyDraft)throw error;
+      missing[i]=i?i+'번째 장소 '+target.name:'대표 사진';
+      delete target.photo;
+    }
   }));
+  if(missing.length){
+    const labels=missing.filter(Boolean).join(', ');
+    if(!confirm('이전 사진을 찾을 수 없어요.\n'+labels+'\n\n이 사진을 제외하고 새 사본을 저장할까요? 취소하면 사진을 다시 선택할 수 있어요.')){
+      throw Error('초안을 유지했어요. 다음 사진을 다시 선택해 주세요. '+labels);
+    }
+  }
   return course;
 }
-async function putMemberCourse(course,revision=0){
-  const ready=await resolvePhotos(course);
-  const result=await libraryRequest('/courses/'+encodeURIComponent(course.id),'PUT',{course:ready,revision});
+async function putMemberCourse(course,revision=0,{expectedShare=null,copyDraft=false}={}){
+  const ready=await resolvePhotos(course,{copyDraft});
+  const result=await libraryRequest('/courses/'+encodeURIComponent(course.id),'PUT',{course:ready,revision,expectedShare});
   mine=[result.course,...mine.filter(c=>c.id!==course.id)];
   syncOtherTabs();
   return result.course;
@@ -512,14 +560,34 @@ function showLinkOptions(c,token,canControl){
 }
 async function saveMemberForm(course,base,copy){
   const editing=draft;
-  const revision=copy||!base?0:JSON.parse(base)._revision;
-  if(!copy&&base&&JSON.parse(base)._share&&!confirm('변경 사항을 저장하면 이전 공유 링크가 닫혀요. 저장할까요?'))return false;
-  try{await putMemberCourse(course,revision);return true}
-  catch(e){
+  const original=base&&!copy?JSON.parse(base):null;
+  const revision=original?original._revision:0;
+  try{
+    let expectedShare=null;
+    if(original){
+      const {course:latest}=await libraryRequest('/courses/'+encodeURIComponent(course.id));
+      if(draft!==editing)return false;
+      if(latest._revision!==revision)throw Object.assign(Error('원본이 변경됐어요.'),{status:409});
+      expectedShare=latest._share;
+      if(expectedShare){
+        const message=expectedShare===original._share?'변경 사항을 저장하면 이전 공유 링크가 닫혀요.':'편집 중에 새 공유 링크가 만들어졌어요. 저장하면 이 링크가 닫혀요.';
+        if(!confirm(message+' 원본을 수정할까요?')){
+          keepDraft();
+          document.querySelector('#course-form').inert=false;
+          showSaveChoice('공유 링크를 유지했어요. 변경 사항은 새 사본으로 보관할 수 있어요.','copy');
+          return false;
+        }
+      }
+    }
+    await putMemberCourse(course,revision,{expectedShare,copyDraft:copy});
+    return true;
+  }catch(e){
     if(draft!==editing){toast(e.message);return false}
     document.querySelector('#course-form').inert=false;
-    if(e.status===409)showSaveChoice('다른 기기에서 변경되거나 삭제된 코스예요. 작성 중인 내용을 새 사본으로 남길 수 있어요.','copy');
-    else showSaveChoice(e.message);
+    keepDraft();
+    if(original&&(e.status===409||e.status===404)){
+      showSaveChoice('다른 탭이나 기기에서 코스 또는 공유 상태가 바뀌었어요. 원본을 유지하고 작성한 내용을 사본으로 남길 수 있어요.','copy');
+    }else showSaveChoice(e.message,copy&&!copyOnly?'copy':undefined);
     return false;
   }
 }
@@ -801,13 +869,17 @@ async function deleteCourse(course){
 }
 function notFound(){main.innerHTML='<section class="shell subpage"><div class="empty"><h1>코스를 찾을 수 없어요</h1><p>링크가 올바른지 확인하거나 다른 코스를 발견해보세요.</p><a class="button primary" href="#">코스 둘러보기</a></div></section>'}
 function newDraft(){return {id:'custom-'+crypto.randomUUID(),title:'',region:'',tag:'가볍게 산책',duration:'3시간',desc:'',image:'forest',legs:[{mode:'도보',minutes:''}],stops:[{name:'',kind:'산책',note:''},{name:'',kind:'카페',note:''}]}}
-let draftKey='', draftTimer, draftStart, saving=false, draftWarning=false;
+let draftKey='', draftTimer, draftStart, saving=false, draftWarning=false, copyOnly=false;
 function keepDraft(){
   clearTimeout(draftTimer);
   if(!draft||!draftKey)return;
   if(JSON.stringify(draft)===draftStart){try{sessionStorage.removeItem(draftKey)}catch{}return}
-  try{sessionStorage.setItem(draftKey,JSON.stringify({draft,editBase}))}
-  catch{if(!draftWarning){draftWarning=true;toast('임시 저장 공간이 부족해요. 이 화면을 닫기 전에 코스를 저장해주세요.')}}
+  try{sessionStorage.setItem(draftKey,JSON.stringify({draft:draftSnapshot(draft),editBase}))}
+  catch{
+    // A photo snapshot may exceed the tab quota. Keep the entered text and photo references if possible.
+    try{sessionStorage.setItem(draftKey,JSON.stringify({draft,editBase}))}catch{}
+    if(!draftWarning){draftWarning=true;toast('임시 저장 공간이 부족해요. 이 화면을 닫기 전에 코스를 저장해주세요.')}
+  }
 }
 function scheduleDraft(){
   clearTimeout(draftTimer);
@@ -816,24 +888,24 @@ function scheduleDraft(){
 window.addEventListener('pagehide',keepDraft);
 function leaveEditor(){
   if(draft)keepDraft();
-  draft=null;editBase=null;draftKey='';draftWarning=false;
+  draft=null;editBase=null;draftKey='';draftWarning=false;copyOnly=false;
 }
 function restoreDraft(key){
   try{return JSON.parse(sessionStorage.getItem(key))}catch{return null}
 }
 function editor(id){
   const source=id?mine.find(c=>c.id===id):null;
-  if(id&&!source){notFound();return}
-  draftKey=draftPrefix()+(id?'edit:'+id:'new');
-  const pending=restoreDraft(draftKey);
-  editBase=source?JSON.stringify(source):null;
-  draft=source?structuredClone(source):newDraft();
-  if(pending?.draft?.stops?.length>=2&&pending.draft.stops.length<=8&&
-     (id?pending.draft.id===id:pending.editBase===null&&!allCourses().some(c=>c.id===pending.draft.id))){
-    draft=pending.draft;
-    editBase=pending.editBase;
-  }
-  draft.legs??=draft.stops.slice(1).map(()=>({mode:"미정",minutes:""}));draftStart=pending?null:JSON.stringify(draft);main.innerHTML=`<section class="shell subpage"><div class="editor"><a class="back" href="#mine">${icon('back')}나의 코스로 돌아가기</a><div class="editor-head"><h1 class="page-title">${source?'코스 수정 · '+esc(source.title):'코스 만들기'}</h1>${pending?'<p class="draft-notice">이 탭에서 작성하던 내용을 불러왔어요. <button type="button" data-reset-draft>초안 지우기</button></p>':''}<p class="lead">장소를 순서대로 검색해 선택하면 구간별 이동 경로가 한 지도에 표시돼요.</p></div><form id="course-form"><div class="field"><label for="title">코스 이름</label><input id="title" name="title" maxlength="70" required placeholder="예: 천천히 걷는 연남의 오후" value="${esc(draft.title)}"></div><div class="form-row"><div class="field"><label for="course-region">지역</label><input id="course-region" name="region" maxlength="30" required placeholder="예: 성수, 연남, 안국" value="${esc(draft.region)}"></div><div class="field"><label for="duration">예상 소요 시간</label><select id="duration" name="duration">${['2시간','3시간','4시간','5시간','하루 종일'].map(x=>`<option ${draft.duration===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="form-row"><div class="field"><label for="tag">코스의 분위기</label><select id="tag" name="tag">${['가볍게 산책','감성 카페','자연 속으로','문화 한 조각'].map(x=>`<option ${draft.tag===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label for="image">대표 사진이 없을 때</label><select id="image" name="image">${Object.entries({forest:'초록빛 산책',cafe:'따뜻한 실내',coffee:'골목의 카페',water:'물가의 풍경'}).map(([k,v])=>`<option value="${k}" ${draft.image===k?'selected':''}>${v}</option>`).join('')}</select></div></div><div class="field">${photoField(draft,"cover","코스 대표 사진")}</div><div class="field"><label for="desc">하루를 소개하는 한 문장</label><textarea id="desc" name="desc" maxlength="250" required placeholder="어떤 하루를 보낼 수 있는 코스인가요?">${esc(draft.desc)}</textarea></div><h2>방문할 장소 <span class="sample-tag">2–8곳</span></h2><p class="note">장소 이름을 입력하고 검색 결과에서 주소를 골라 주세요.</p><div class="progress"><span id="location-progress" role="status"></span><button type="button" data-missing>미선택 장소로 이동</button></div><div id="stop-fields"></div><button type="button" class="button outline" id="add-stop">${icon("plus")}장소 추가</button><p class="error" id="form-error" role="alert"></p><div id="save-options" hidden><button type="button" class="button outline" data-save-anyway>지도 미완성으로 저장</button><button type="button" class="button outline" data-save-copy>새 사본으로 저장</button></div><div class="form-footer"><p class="note">${member?'내 계정에 비공개로 저장돼요.<br>공유 링크는 저장한 후 만들 수 있어요.':'이 브라우저에 저장돼요.<br>다른 기기에서도 보려면 저장 후 계정으로 가져오세요.'}</p><button type="submit" class="button primary">${source?'변경 저장':'코스 저장하기'}</button></div></form></div></section>`;renderStops();document.querySelector('#course-form').addEventListener('input',captureDraft);document.querySelector('#course-form').addEventListener('change',captureDraft);document.querySelector('#course-form').addEventListener('submit',e=>{e.preventDefault();submitCourse()});document.querySelector('#add-stop').addEventListener('click',()=>{if(photoJobs)return;captureDraft();if(draft.stops.length<8){draft.stops.push({name:'',kind:'산책',note:''});draft.legs.push({mode:'도보',minutes:''});renderStops();scheduleDraft();document.querySelector('#stop-fields .stop-editor:last-child input').focus()}})}
+  const key=draftPrefix()+(id?'edit:'+id:'new');
+  const savedDraft=restoreDraft(key);
+  const pending=savedDraft?.draft?.stops?.length>=2&&savedDraft.draft.stops.length<=8&&
+    (id?savedDraft.draft.id===id:savedDraft.editBase===null&&!allCourses().some(c=>c.id===savedDraft.draft.id))?savedDraft:null;
+  if(id&&!source&&!pending){notFound();return}
+  draftKey=key;
+  editBase=pending?pending.editBase:source?JSON.stringify(source):null;
+  draft=pending?pending.draft:source?structuredClone(source):newDraft();
+  copyOnly=!!(id&&!source);
+  if(member)cacheEditorPhotos(draft);
+  draft.legs??=draft.stops.slice(1).map(()=>({mode:"미정",minutes:""}));draftStart=pending?null:JSON.stringify(draft);main.innerHTML=`<section class="shell subpage"><div class="editor"><a class="back" href="#mine">${icon('back')}나의 코스로 돌아가기</a><div class="editor-head"><h1 class="page-title">${copyOnly?'편집 초안 복구':source?'코스 수정 · '+esc(source.title):'코스 만들기'}</h1>${pending?`<p class="draft-notice" role="status">${copyOnly?'원본을 찾을 수 없어 이 탭의 초안을 열었어요. 새 사본으로만 저장할 수 있어요.':'이 탭에서 작성하던 내용을 불러왔어요.'} <button type="button" data-reset-draft>초안 지우기</button></p>`:''}<p class="lead">장소를 순서대로 검색해 선택하면 구간별 이동 경로가 한 지도에 표시돼요.</p></div><form id="course-form"><div class="field"><label for="title">코스 이름</label><input id="title" name="title" maxlength="70" required placeholder="예: 천천히 걷는 연남의 오후" value="${esc(draft.title)}"></div><div class="form-row"><div class="field"><label for="course-region">지역</label><input id="course-region" name="region" maxlength="30" required placeholder="예: 성수, 연남, 안국" value="${esc(draft.region)}"></div><div class="field"><label for="duration">예상 소요 시간</label><select id="duration" name="duration">${['2시간','3시간','4시간','5시간','하루 종일'].map(x=>`<option ${draft.duration===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="form-row"><div class="field"><label for="tag">코스의 분위기</label><select id="tag" name="tag">${['가볍게 산책','감성 카페','자연 속으로','문화 한 조각'].map(x=>`<option ${draft.tag===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label for="image">대표 사진이 없을 때</label><select id="image" name="image">${Object.entries({forest:'초록빛 산책',cafe:'따뜻한 실내',coffee:'골목의 카페',water:'물가의 풍경'}).map(([k,v])=>`<option value="${k}" ${draft.image===k?'selected':''}>${v}</option>`).join('')}</select></div></div><div class="field">${photoField(draft,"cover","코스 대표 사진")}</div><div class="field"><label for="desc">하루를 소개하는 한 문장</label><textarea id="desc" name="desc" maxlength="250" required placeholder="어떤 하루를 보낼 수 있는 코스인가요?">${esc(draft.desc)}</textarea></div><h2>방문할 장소 <span class="sample-tag">2–8곳</span></h2><p class="note">장소 이름을 입력하고 검색 결과에서 주소를 골라 주세요.</p><div class="progress"><span id="location-progress" role="status"></span><button type="button" data-missing>미선택 장소로 이동</button></div><div id="stop-fields"></div><button type="button" class="button outline" id="add-stop">${icon("plus")}장소 추가</button><p class="error" id="form-error" role="alert"></p><div id="save-options" hidden><button type="button" class="button outline" data-save-anyway>지도 미완성으로 저장</button><button type="button" class="button outline" data-save-copy>새 사본으로 저장</button></div><div class="form-footer"><p class="note">${member?'내 계정에 비공개로 저장돼요.<br>공유 링크는 저장한 후 만들 수 있어요.':'이 브라우저에 저장돼요.<br>다른 기기에서도 보려면 저장 후 계정으로 가져오세요.'}</p><button type="submit" class="button primary">${copyOnly?'새 사본으로 저장':source?'변경 저장':'코스 저장하기'}</button></div></form></div></section>`;renderStops();document.querySelector('#course-form').addEventListener('input',captureDraft);document.querySelector('#course-form').addEventListener('change',captureDraft);document.querySelector('#course-form').addEventListener('submit',e=>{e.preventDefault();submitCourse()});document.querySelector('#add-stop').addEventListener('click',()=>{if(photoJobs)return;captureDraft();if(draft.stops.length<8){draft.stops.push({name:'',kind:'산책',note:''});draft.legs.push({mode:'도보',minutes:''});renderStops();scheduleDraft();document.querySelector('#stop-fields .stop-editor:last-child input').focus()}})}
 function showSaveChoice(message,action){
   document.querySelector('#form-error').textContent=message;
   const options=document.querySelector('#save-options');
@@ -847,7 +919,8 @@ async function submitCourse({incomplete=false,copy=false}={}){
   if(saving||!draft||!form.reportValidity())return;
   captureDraft();
   if(photoJobs){toast('사진 처리 후 저장해주세요.');return}
-  const owner=draft, key=draftKey, base=editBase, course=structuredClone(draft);
+  copy=copy||copyOnly;
+  const owner=draft, key=draftKey, base=editBase, course=draftSnapshot(draft);
   for(const name of ['title','region','desc'])course[name]=course[name].trim();
   for(const s of course.stops)s.name=s.name.trim();
   if(!course.region||!course.desc||!validCourse(member?withoutPhotos(course):course)){
@@ -880,7 +953,7 @@ async function submitCourse({incomplete=false,copy=false}={}){
   if(JSON.stringify(owner)!==snapshot){toast('추가로 입력한 내용이 있어요. 다시 저장해주세요.');return}
   clearTimeout(draftTimer);
   try{sessionStorage.removeItem(key)}catch{}
-  draft=null;editBase=null;draftKey='';
+  draft=null;editBase=null;draftKey='';copyOnly=false;
   location.hash='trip/'+encodeURIComponent(course.id);
   toast(copy?'새 사본을 저장했어요.':base?'변경 사항을 저장했어요.':'새로운 하루를 코스로 남겼어요.');
 }
@@ -1072,7 +1145,16 @@ function photoField(owner,key,label){
     <span class="note" id="photo-help-${key}">JPG, PNG, WebP · 최대 10MB</span>
   </div><div id="preview-${key}">${photoPreview(owner,key)}</div>`;
 }
-function photoPreview(owner,key){return owner.photo?`<div class="photo-preview"><img src="${esc(owner.photo)}" alt="등록한 사진 미리보기"><button type="button" class="button outline small" data-clear-photo="${key}">사진 삭제</button></div>`:''}
+function photoPreview(owner,key){
+  if(!owner.photo)return '';
+  const cache=editorPhotos.get(draft);
+  const pending=cloudPhoto(owner.photo)&&cache&&!cache.has(owner.photo);
+  const src=cache?.has(owner.photo)?cache.get(owner.photo):owner.photo;
+  const preview=pending?'<span class="note">사진을 불러오고 있어요…</span>':src?
+    `<img src="${esc(src)}" alt="등록한 사진 미리보기">`:
+    '<span class="note">사진을 불러오지 못했어요. 사진을 다시 선택할 수 있어요.</span>';
+  return `<div class="photo-preview">${preview}<button type="button" class="button outline small" data-clear-photo="${key}">사진 삭제</button></div>`;
+}
 async function compressPhoto(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG, PNG 또는 WebP 사진을 선택해주세요.');
  if(file.size>10*1024*1024)throw Error('10MB 이하의 사진을 선택해주세요.');

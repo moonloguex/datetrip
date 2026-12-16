@@ -14,7 +14,12 @@ The following four photographs illustrate the mood of a course. The UI labels th
 - coffee.jpg: https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb
 - forest.jpg: https://images.unsplash.com/photo-1441974231531-c6227db76b6e
 - water.jpg: https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1
-- PretendardVariable.woff2: https://github.com/orioncactus/pretendard v1.3.9, SIL Open Font License 1.1.
+
+## 글꼴
+
+[Pretendard v1.3.9](https://github.com/orioncactus/pretendard) 원본은 `fonts/PretendardVariable.woff2`에 있습니다. 화면에 쓰는 글자를 추려 내부 이름을 DateTrip UI로 변경한 가변 글꼴이 [DateTripUI.woff2](client/assets/DateTripUI.woff2)입니다. 원본과 수정본에 [SIL Open Font License 1.1](client/assets/FONT-LICENSE.txt)이 적용됩니다. 화면에 없는 글자는 기기의 대체 글꼴로 표시됩니다.
+
+화면 문구 변경 후에는 fonttools 4.60.2와 brotli 1.2.1이 있는 Python 환경에서 `python3 scripts/subset-font.py`를 실행해 포함 문자를 갱신합니다. 일반 빌드와 검증에는 저장소의 완성된 파일을 사용합니다.
 
 ## Researched course photographs (2026-10-12)
 

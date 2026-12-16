@@ -10,6 +10,20 @@ assert.equal(modeCode('택시'),'car');assert.equal(modeCode('미정'),undefined
 assert.throws(()=>normalizeRoute({status:'NO_RESULTS'},'traffic'));
 assert.equal((await routeAPI(new URL('http://local/api/route?mode=walk&from=oops&to=127,37'),{KAKAO_REST_API_KEY:'test'})).status,400);
 assert.equal((await routeAPI(new URL('http://local/api/places?q=test'),{})).status,503);
+let calls=0;
+for(const from of [',37','127, ',' , ', '127,37,1']){
+ const url=new URL('https://demo.test/api/route?mode=walk&to=127,37');
+ url.searchParams.set('from',from);
+ assert.equal((await routeAPI(url,{KAKAO_REST_API_KEY:'fixture'},async()=>{calls++})).status,400);
+}
+assert.equal(calls,0);
+const limited=await routeAPI(new URL('https://demo.test/api/route?mode=walk&from=127,37&to=128,38'),{KAKAO_REST_API_KEY:'test'},async()=>{
+  calls++;
+  return new Response('',{status:429});
+});
+assert.equal(limited.status,429);
+assert.match((await limited.json()).error,/잠시 후/);
+assert.equal(calls,1);
 const config=await (await routeAPI(new URL('http://local/api/map-config'),{KAKAO_REST_API_KEY:'test-secret',KAKAO_JAVASCRIPT_KEY:'public-key'})).text();assert.ok(!config.includes('test-secret'));
 const failure=await routeAPI(new URL('http://local/api/places?q=test'),{KAKAO_REST_API_KEY:'test-secret'},async()=>new Response('',{status:403}));assert.equal(failure.status,502);
 console.log('PASS: walking, bicycle, transit and driving normalization; taxi mapping; missing keys, invalid coordinates, provider failure and secret exclusion.');

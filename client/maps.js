@@ -3,9 +3,39 @@ window.DateTripMaps=(()=>{
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const modes={'도보':'walk','자전거':'bicycle','대중교통':'traffic','자동차':'car','택시':'car'};
  let sdk;
+ // Keep the number of active route lookups bounded even for eight-stop courses.
+ const pendingRoutes=new Map(),waiting=[];
+ let running=0;
+ function drain(){
+   while(running<3&&waiting.length){
+     const job=waiting.shift();
+     running++;
+     job().finally(()=>{running--;drain()});
+   }
+ }
+ function routeFor(params,el){
+   const key=new URLSearchParams(params).toString();
+   const existing=pendingRoutes.get(key);
+   if(existing){existing.panels.add(el);return existing.promise}
+   const panels=new Set([el]);
+   const promise=new Promise((resolve,reject)=>{
+     waiting.push(async()=>{
+       try{
+         if(!Array.from(panels).some(panel=>panel.isConnected))throw Error('화면이 바뀌었어요.');
+         resolve(await api('/api/route',params));
+       }catch(error){reject(error)}
+       finally{pendingRoutes.delete(key)}
+     });
+   });
+   pendingRoutes.set(key,{promise,panels});
+   drain();
+   return promise;
+ }
  async function api(path,params={}){
   if(location.protocol==='file:')throw Error('경로 지도는 서버에서 실행한 데이트립에서 볼 수 있어요.');
-  const r=await fetch(path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(15000)});
+  let r;
+  try{r=await fetch(path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(15000)})}
+  catch(error){throw Error(error.name==='TimeoutError'?'지도 응답이 늦어지고 있어요. 다시 시도해 주세요.':'네트워크 연결을 확인하고 다시 시도해 주세요.')}
   let d;try{d=await r.json()}catch{throw Error('지도 연결 설정이 아직 완료되지 않았어요.')}
   if(!r.ok)throw Error(d.error||'지도를 불러오지 못했어요.');return d;
  }
@@ -26,7 +56,7 @@ window.DateTripMaps=(()=>{
     <div class="map-heading"><h2 id="course-map-title" tabindex="-1">한눈에 보는 전체 코스</h2><button data-jump="timeline-title">방문 순서로</button></div>
     <ol class="map-itinerary">${c.stops.map((s,i)=>`<li><strong>${i+1}. ${escape(s.name)}</strong>${i<c.stops.length-1?`<span>→ ${escape(c.legs?.[i]?.mode||'미정')}</span>`:''}</li>`).join('')}</ol>
     <p class="map-status note" role="status">전체 코스 경로를 불러오고 있어요…</p>
-    <div class="route-map-canvas" hidden></div><ol class="map-directions"></ol>
+    <div class="route-map-canvas" role="group" aria-label="방문 순서와 구간별 경로 지도" hidden></div><ol class="map-directions"></ol>
     <button class="button outline" data-retry hidden>경로 다시 불러오기</button>
     <button class="button outline" data-jump="course-title">코스 개요로 돌아가기</button>
    </section>`;
@@ -74,7 +104,7 @@ window.DateTripMaps=(()=>{
     if(!places[i]||!places[i+1])return results[i]={error:'위치 미등록'};
     if(!code)return results[i]={error:'이동 수단 미정'};
     try{
-      const data=await api('/api/route',{mode:code,from:[places[i].x,places[i].y].join(','),to:[places[i+1].x,places[i+1].y].join(',')});
+      const data=await routeFor({mode:code,from:[places[i].x,places[i].y].join(','),to:[places[i+1].x,places[i+1].y].join(',')},el);
       if(!el.isConnected)return;
       previous?.lines?.forEach(line=>line.setMap(null));
       results[i]={data,retry:!!data.missingWalks?.length};
@@ -108,7 +138,7 @@ window.DateTripMaps=(()=>{
    if(partial)status.textContent+=' · 일부 도보 경로를 표시하지 못했어요. 아래 구간 안내를 확인해 주세요.';
    if(retry&&results.some(r=>r.retry)){
      retry.hidden=false;
-     retry.onclick=()=>{status.textContent='실패한 구간을 다시 조회하고 있어요…';drawRoutes()};
+     retry.onclick=()=>{status.textContent='실패한 구간을 다시 조회하고 있어요…';return drawRoutes()};
    }
    }
    await drawRoutes();

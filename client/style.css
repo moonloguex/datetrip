@@ -1,8 +1,8 @@
-@font-face{font-family:Pretendard;src:url('/assets/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:DateTripUI;src:url('/assets/DateTripUI.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{--paper:#f8f7f2;--ink:#202c25;--green:#234f3f;--muted:#5d695f;--line:#dedfd5;--soft:#e9eddf;--peach:#efd9c6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.6}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:DateTripUI,-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.6}
 ::selection{background:#cdd9b8}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -16,7 +16,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .shell{max-width:1280px;width:calc(100% - 112px);margin:auto}
 .header{background:var(--paper);border-bottom:1px solid var(--line)}
 .nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.brand{font-family:Pretendard,sans-serif;font-size:31px;font-weight:800;letter-spacing:-1.4px;display:flex;align-items:center;gap:8px;line-height:1;color:var(--green)}
+.brand{font-family:DateTripUI,sans-serif;font-size:31px;font-weight:800;letter-spacing:-1.4px;display:flex;align-items:center;gap:8px;line-height:1;color:var(--green)}
 .brand svg{width:29px;height:35px;stroke:none}
 .brand-dot{color:#779256;margin-left:-8px}
 .nav nav{display:flex;gap:32px;font-size:15px;font-weight:600}
@@ -360,6 +360,24 @@ input[type=file]::file-selector-button{border:0;border-radius:4px;padding:8px 12
 .device-list img{width:68px;height:54px;border-radius:8px;object-fit:cover}
 .device-list small{display:block;font-size:14px;font-weight:450;color:var(--muted)}
 #link-actions .button{margin:0;margin-top:12px}
+#share-dialog{max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+#share-dialog h2{line-height:1.32}
+.share-options{display:grid;gap:10px}
+.share-options .button{min-height:46px;margin:0}
+#share-feedback:empty,.photo-status:empty{display:none}
+#share-feedback,.photo-status{font-size:14px;line-height:1.55;margin:10px 0 0}
+.photo-status:not(.error){color:var(--green)}
+.upload label:has(input:disabled){opacity:.5;cursor:wait}
+#toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+  .quick-find button,.chip,.map-heading button,.draft-notice button,.progress button,#clear-filters{min-height:44px}
+  .selects select{font-size:16px;min-height:44px}
+  #share-dialog h2{font-size:22px}
+  #share-dialog .button{padding-inline:10px;font-size:15px}
+  .page-title,.card h3,.map-itinerary,.map-directions li,.detail-meta,.lead,.account-email{overflow-wrap:anywhere}
+  #share-dialog .muted{font-size:13px}
+  .editor .field,.stop-editor{scroll-margin-top:18px}
+}
 .manage-course .button{margin:5px 6px 5px 0;padding:10px 15px}
 @media(max-width:940px){
   .nav-actions{gap:10px}

@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir,copyFile,readdir,cp} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const manifest=JSON.parse(await readFile('.openai/hosting.json','utf8'));
 assert.ok(manifest.project_id&&!manifest.static);
@@ -10,7 +11,10 @@ for(const name of ['index.html','app.js','maps.js','style.css',...assets.map(nam
   files['/'+name]=await readFile('client/'+name,/\.(jpg|woff2)$/.test(name)?'base64':'utf8');
 }
 await cp('drizzle','dist/drizzle',{recursive:true});
-const code=[await readFile('library-api.mjs','utf8'),await readFile('route-api.mjs','utf8'),await readFile('worker/index.js','utf8'),'const files='+JSON.stringify(files)+';'].join('\n');
+const tags=Object.fromEntries(Object.entries(files).map(([path,data])=>
+  [path,'W/"'+createHash('sha256').update(data).digest('hex').slice(0,24)+'"']));
+const code=[await readFile('library-api.mjs','utf8'),await readFile('route-api.mjs','utf8'),await readFile('worker/index.js','utf8'),
+  'const tags='+JSON.stringify(tags)+';','const files='+JSON.stringify(files)+';'].join('\n');
 await mkdir('dist/server',{recursive:true});
 await mkdir('dist/.openai',{recursive:true});
 await copyFile('.openai/hosting.json','dist/.openai/hosting.json');

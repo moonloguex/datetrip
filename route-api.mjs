@@ -72,8 +72,9 @@ export async function routeAPI(url, env, fetcher=fetch) {
   upstream=new URL('https://dapi.kakao.com/v2/local/search/keyword.json');upstream.search=new URLSearchParams({query:q,size:'5'});
  }else{
   const m=url.searchParams.get('mode');if(!['walk','bicycle','traffic','car'].includes(m))return json({error:'이동 수단을 선택해주세요.'},400);
-  from=url.searchParams.get('from')?.split(',').map(Number);
-  to=url.searchParams.get('to')?.split(',').map(Number);
+  const coords=name=>url.searchParams.get(name)?.split(',').map(v=>v.trim()?Number(v):NaN);
+  from=coords('from');
+  to=coords('to');
   if(!point(from)||!point(to))return json({error:'출발지와 도착지 위치를 선택해주세요.'},400);
   upstream=directionsURL(m,from,to);
  }
@@ -81,7 +82,8 @@ export async function routeAPI(url, env, fetcher=fetch) {
   const signal=AbortSignal.timeout(12000);
   const request=target=>fetcher(target,{headers:{Authorization:`KakaoAK ${env.KAKAO_REST_API_KEY}`},signal});
   const r=await request(upstream);
-  if(!r.ok)return json({error:r.status===429?'지도 요청이 많아요. 잠시 후 다시 시도해주세요.':[401,403].includes(r.status)?'카카오 앱 키 또는 지도·길찾기 API 사용 권한을 확인해주세요.':'지도 서비스에 연결하지 못했어요.'},502);
+  if(r.status===429)return json({error:'지도 요청이 많아요. 잠시 후 다시 시도해 주세요.'},429);
+  if(!r.ok)return json({error:[401,403].includes(r.status)?'카카오 앱 키 또는 지도·길찾기 API 사용 권한을 확인해주세요.':'지도 서비스에 연결하지 못했어요.'},502);
   const data=await r.json();
   if(url.pathname==='/api/places')return json({places:(data.documents||[]).map(p=>({id:p.id,name:p.place_name,address:p.road_address_name||p.address_name,x:Number(p.x),y:Number(p.y)})).filter(p=>point([p.x,p.y]))});
   const mode=url.searchParams.get('mode'),route=normalizeRoute(data,mode);

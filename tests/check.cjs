@@ -9,7 +9,7 @@ for(const payload of ['bad', 'A'.repeat(18001),btoa(JSON.stringify({id:'unsafe'}
 if(esc('<img onerror="x">').includes('<'))throw Error('HTML escape failed');
 location.hash='#trip/%';route();
 `,ctx);
-for(const asset of ['cafe.jpg','coffee.jpg','forest.jpg','water.jpg','PretendardVariable.woff2'])assert.ok(fs.statSync('client/assets/'+asset).size>1000);
+for(const asset of ['cafe.jpg','coffee.jpg','forest.jpg','water.jpg','DateTripUI.woff2'])assert.ok(fs.statSync('client/assets/'+asset).size>1000);
 console.log('PASS: all provided course schemas, Unicode share round-trips, invalid/oversized payload rejection, HTML escaping, malformed route recovery, local assets.');
 vm.runInContext(`
 const photoCourse=structuredClone(samples.find(c=>!c.photo));photoCourse.photo='data:image/jpeg;base64,/9j/';photoCourse.stops[0].photo=photoCourse.photo;photoCourse.legs=[{mode:'도보',minutes:'15'},{mode:'대중교통',minutes:'20'}];

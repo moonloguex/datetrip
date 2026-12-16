@@ -57,4 +57,35 @@ assert.equal(lines.at(-1).strokeStyle,'shortdash');
 assert.match(list.children[1].textContent,/점선은 도보/);
 assert.doesNotMatch(status.textContent,/일부 도보/);
 assert.match(status.textContent,/총 이동 약 2분/);
+
+const many={stops:[1,2,3,4,1,2,5,6].map(i=>({name:'장소'+i,location:{x:127+i/100,y:37,name:'장소'+i}})),
+  legs:Array.from({length:7},()=>({mode:'도보'}))};
+let active=0,high=0,calls=0;
+const before=lines.length;
+ctx.fetch=async url=>{
+  calls++;
+  high=Math.max(high,++active);
+  await new Promise(resolve=>setImmediate(resolve));
+  active--;
+  return fetchRoute(url);
+};
+await ctx.window.DateTripMaps.mount(many);
+assert.equal(high,3);
+assert.equal(calls,6);
+assert.equal(lines.length-before,7);
+assert.equal(list.children.length,7);
+assert.match(status.textContent,/총 이동 약 7분/);
+ctx.fetch=async url=>{
+  if(url.includes('mode=traffic'))throw Object.assign(Error(),{name:'TimeoutError'});
+  throw TypeError('offline');
+};
+await ctx.window.DateTripMaps.mount(c);
+assert.match(list.children[0].textContent,/네트워크/);
+assert.match(list.children[1].textContent,/응답이 늦어/);
+assert.equal(retry.hidden,false);
+ctx.fetch=fetchRoute;
+await retry.onclick();
+assert.equal(retry.hidden,true);
+assert.match(status.textContent,/총 이동 약 2분/);
+console.log('PASS: capped concurrency, shared in-flight lookups, timeout and offline recovery.');
 })();

@@ -59,8 +59,10 @@ await a.run('submitCourse({incomplete:true})');assert.equal(read().length,before
 a.run("shared={...newDraft(),title:'긴 한글 코스',region:'성수',desc:'가'.repeat(250),legs:Array.from({length:7},()=>({mode:'도보',minutes:'10'})),stops:Array.from({length:8},()=>({name:'가'.repeat(70),kind:'산책',note:'가'.repeat(300),location:{name:'가'.repeat(100),address:'가'.repeat(200),x:127,y:37}}))};shareCourse(shared.id)");
 assert.ok(a.run('validCourse(shared)'));assert.ok(a.node('#copy-link').hidden);assert.equal(a.node('#share-url').value,'');
 assert.equal(typeof a.node('#export-course').onclick,'function');
+a.ctx.location.href='https://example.test/?source=private#mine';
 a.run("shared=null;shareCourse('custom-recent')");assert.equal(a.node('#copy-link').hidden,false);
 const address=a.node('#share-url').value;
+assert.equal(new URL(address).search,'');
 b.navigate(new URL(address).hash);assert.equal(b.run('shared.title'),'A 수정');assert.ok(!b.run('hasPhotos(shared)'));
 const initialHash=b.ctx.location.hash;b.handlers['.skipclick']({preventDefault(){}});assert.equal(b.ctx.location.hash,initialHash);assert.ok(b.node('main').focused);
 records.set('datetrip-courses','broken');assert.equal(await a.run("updateLibrary(()=>storeCourse(samples[3]))"),false);

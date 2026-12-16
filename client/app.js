@@ -281,7 +281,7 @@ async function libraryRequest(path='',method='GET',body){
   let res,data;
   try{
     res=await fetch('/api/library'+path,{method,headers,body:body?JSON.stringify(body):undefined,
-      cache:'no-store',signal:AbortSignal.timeout(25000)});
+      cache:'no-store',signal:AbortSignal.timeout(!path&&method==='GET'?8000:25000)});
     data=await res.json();
   }catch{throw Error('연결을 확인한 뒤 다시 시도해 주세요.')}
   if(!res.ok)throw Object.assign(Error(data.error||'저장소에 연결할 수 없어요.'),{status:res.status});
@@ -331,7 +331,12 @@ function accountPanel(){
 async function startLibrary(){
   if(!online){route();return}
   libraryBusy=true;
-  main.innerHTML='<div class="shell loading" role="status">코스를 불러오고 있어요…</div>';
+  // A fresh home visit can show public recommendations before we know whose library to use.
+  const browseFirst=!location.hash&&!window.history?.state?.listing;
+  if(browseFirst){
+    home();
+    updateNavigation();
+  }else showLibraryLoading();
   try{
     const result=await libraryRequest();
     if(result.account){
@@ -339,8 +344,18 @@ async function startLibrary(){
     }
   }catch{libraryUnavailable=true}
   libraryBusy=false;
-  route();
-  if(libraryUnavailable)toast('계정 연결을 확인할 수 없어 이 브라우저의 기록을 열었어요.');
+  if(browseFirst&&!location.hash&&document.querySelector('#search')){
+    refreshLibrary();
+    showAccountButton();
+    updateCount();
+    updateFilters();
+    renderCards();
+  }else route();
+  if(storageIssue)toast('브라우저 저장 내용을 읽을 수 없어요. 저장 설정을 확인해주세요.');
+  else if(libraryUnavailable)toast('계정 연결을 확인할 수 없어 이 브라우저의 기록을 열었어요.');
+}
+function showLibraryLoading(){
+  main.innerHTML='<div class="shell loading" role="status">코스를 불러오고 있어요…</div>';
 }
 let refreshSeq=0;
 async function refreshMember(){
@@ -512,7 +527,9 @@ function showImports(){
   dialog.showModal();
 }
 async function openShared(token,turn){
-  mode='detail';originList='mine';
+  mode='detail';originList='explore';
+  updateNavigation();
+  document.title='공유 코스 — 데이트립';
   main.innerHTML='<div class="shell loading" role="status">공유 코스를 불러오고 있어요…</div>';
   try{
     if(!/^[a-f0-9]{32}$/.test(token)||!online)throw Error('이 사이트에서 열 수 없는 링크예요.');
@@ -523,8 +540,30 @@ async function openShared(token,turn){
     main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }catch(e){
     if(turn!==routeNumber)return;
+    document.title='공유 코스를 열 수 없어요 — 데이트립';
     main.innerHTML=`<div class="shell subpage"><div class="empty"><h1>공유 코스를 열 수 없어요</h1><p>${esc(e.message)}</p><a href="#" class="button primary">코스 둘러보기</a></div></div>`;
+    main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }
+}
+function prepareDeviceShare(title,url){
+  const send=document.querySelector('#device-share');
+  const message=document.querySelector('#share-feedback');
+  message.textContent=url&&previewHost()?'미리보기 링크는 이 기기에서만 열려요. 다른 기기로 보낼 때는 코스 파일을 이용해 주세요.':'';
+  const data={title,url};
+  let canSend=!!url&&!previewHost()&&typeof navigator!=='undefined'&&typeof navigator.share==='function';
+  if(canSend&&navigator.canShare){
+    try{canSend=navigator.canShare(data)}catch{canSend=false}
+  }
+  send.hidden=!canSend;
+  send.onclick=canSend?async()=>{
+    message.textContent='';
+    send.disabled=true;
+    try{
+      await navigator.share(data);
+    }catch(error){
+      if(error.name!=='AbortError')message.textContent='공유 창을 열지 못했어요. 링크를 복사해 전달해 주세요.';
+    }finally{send.disabled=false}
+  }:null;
 }
 function showLinkOptions(c,token,canControl){
   const dialog=document.querySelector('#share-dialog'),field=document.querySelector('#share-url');
@@ -534,6 +573,7 @@ function showLinkOptions(c,token,canControl){
   intro.textContent=token?'이 사이트에 접근할 수 있는 사람은 링크로 사진, 메모, 위치와 이동 경로를 보고 사본을 저장할 수 있어요.':'링크를 만들면 사진과 메모, 위치가 함께 공유돼요. 링크를 받은 사람은 코스를 읽고 사본을 저장할 수 있어요.';
   note.textContent=canControl?'코스를 수정하거나 공유를 중지하면 기존 링크는 닫혀요. 이미 저장한 사본은 유지됩니다.':'받은 코스를 바꾸려면 먼저 사본으로 저장해 주세요.';
   field.value=token?location.origin+location.pathname+'#s/'+token:'';
+  prepareDeviceShare(c.title,field.value);
   copy.hidden=field.hidden=document.querySelector('label[for="share-url"]').hidden=!token;
   document.querySelector('#export-course').onclick=()=>exportCourse(c);
   actions.innerHTML=canControl?`<button class="button ${token?'outline danger':'primary'}">${token?'공유 중지':'사진 포함 링크 만들기'}</button>`:'';
@@ -622,7 +662,6 @@ function refreshLibrary(){
   mine=Array.isArray(courses)?courses.filter(validCourse):[];
   saved=Array.isArray(bookmarks)?bookmarks.filter(x=>typeof x==='string'):[];
 }
-refreshLibrary();
 function persist(key,value){
   try{localStorage.setItem(key,JSON.stringify(value));return true}
   catch{toast('저장 공간을 확인해 주세요. 나의 코스에서 파일로 백업한 뒤 오래된 코스를 삭제할 수 있어요.');return false}
@@ -695,7 +734,7 @@ async function saveCourse(id){
 }
 window.addEventListener('storage',e=>{
   if(online&&e.key==='datetrip-refresh'){refreshMember();return}
-  if(member)return;
+  if(member||libraryBusy)return;
   if(e.key!==null&&e.key!==courseKey&&e.key!==bookmarkKey)return;
   refreshLibrary();
   syncBookmarks();
@@ -720,7 +759,7 @@ function card(c){
   return `<article class="card">
     <div class="card-cover">
       <a href="${link}" tabindex="-1" aria-hidden="true"><img src="${esc(coursePhoto(c))}" alt="" loading="lazy"></a>
-      <button class="save" data-title="${esc(c.title)}" data-save="${esc(c.id)}" aria-label="${esc(c.title)} ${on?'저장 취소':'저장'}" aria-pressed="${on}">${icon('bookmark')}</button>
+      <button class="save" ${libraryBusy?'disabled':''} data-title="${esc(c.title)}" data-save="${esc(c.id)}" aria-label="${esc(c.title)} ${on?'저장 취소':'저장'}" aria-pressed="${on}">${icon('bookmark')}</button>
       <span class="location-label">${icon('pin')}${esc(c.region)}</span>
     </div>
     <div class="card-info"><span>${badge}</span> · ${esc(c.tag)}</div>
@@ -758,6 +797,12 @@ function renderCards(){
   document.querySelector('#listing-title').textContent=filtered?'검색 결과':mode==='explore'&&!mine.length&&!expanded?'오늘의 추천 코스':'전체 코스';
   document.querySelector('#search-feedback').textContent=filtered?`검색 결과 ${count}개`:'';
 }
+function updateFilters(){
+  const regionNames=[...new Set(['전체 지역',...allCourses().map(c=>c.region),region])];
+  const times=[...new Set(['2시간','3시간','4시간','5시간','하루 종일',...allCourses().map(c=>c.duration),durationFilter])].filter(Boolean);
+  document.querySelector('#region').innerHTML=regionNames.map(t=>`<option ${region===t?'selected':''}>${esc(t)}</option>`).join('');
+  document.querySelector('#duration-filter').innerHTML='<option value="">모든 시간</option>'+times.map(t=>`<option ${durationFilter===t?'selected':''}>${esc(t)}</option>`).join('');
+}
 function home(){
   const discover=mode==='explore';
   const search=`<form role="search" class="search" id="find-course">
@@ -768,20 +813,19 @@ function home(){
     <div class="hero-copy"><h1>오늘은 어디를<br>함께 걸을까요?</h1>
     ${search}<div class="quick-find"><span>추천 지역</span>${recommended.map(c=>`<button data-near="${esc(c.region)}">${esc(c.region)}</button>`).join('')}</div></div>
   </div></section>`:`<div class="shell library"><h1>${listingNames[mode]}</h1>${search}</div>`;
-  const regionNames=[...new Set(['전체 지역',...allCourses().map(c=>c.region),region])];
-  const times=[...new Set(['2시간','3시간','4시간','5시간','하루 종일',...allCourses().map(c=>c.duration),durationFilter])].filter(Boolean);
   main.innerHTML=`${hero}<section id="discover" tabindex="-1" class="shell discovery">
     ${discover?'':accountPanel()}
     <div class="section-heading"><h2><span id="listing-title"></span> <span id="result-count"></span></h2>
     <button id="clear-filters" data-reset hidden>${icon('reset')}초기화</button></div>
     <div class="filters"><div class="chips" role="group" aria-label="코스 분위기">
     ${['전체','가볍게 산책','감성 카페','자연 속으로','문화 한 조각'].map(t=>`<button class="chip" data-category="${t}" aria-label="${t}" aria-pressed="${category===t}"><span>${t}</span><span aria-hidden="true">${shortTags[t]}</span></button>`).join('')}</div>
-    <div class="selects"><label>${icon('pin')}<select id="region" aria-label="지역 선택">${regionNames.map(t=>`<option ${region===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
-    <label>${icon('clock')}<select id="duration-filter" aria-label="소요 시간"><option value="">모든 시간</option>${times.map(t=>`<option ${durationFilter===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div></div>
+    <div class="selects"><label>${icon('pin')}<select id="region" aria-label="지역 선택"></select></label>
+    <label>${icon('clock')}<select id="duration-filter" aria-label="소요 시간"></select></label></div></div>
     ${mode==='mine'?'<details class="import-course"><summary>코스 파일 가져오기</summary><label for="import-course">데이트립에서 내보낸 JSON 파일을 선택하세요.</label><input id="import-course" type="file" accept=".json,application/json"></details>':''}
     <div id="results"></div>
     ${discover||online?'':'<p class="note">이 브라우저에 보관돼요. 다른 기기로 옮길 때는 코스 상세에서 사진 포함 파일을 내려받으세요.</p>'}
   </section>${discover?`<section class="shell invite"><div><h2>나만의 산책길을 기록해 보세요</h2><p>장소마다 사진과 메모를 더하고 함께 갈 사람에게 공유하세요.</p></div><a class="button outline" href="#create">코스 만들기 ${icon('arrow')}</a></section>`:''}`;
+  updateFilters();
   renderCards();
   document.querySelector('#search').addEventListener('input',e=>{query=e.target.value;renderCards()});
   document.querySelector('#find-course').addEventListener('submit',e=>{e.preventDefault();jumpTo('discover')});
@@ -1024,6 +1068,7 @@ function shareCourse(id){
   }
   const fixed=!shared&&samples.includes(c);
   const url=new URL(location.href);
+  url.search='';
   const encoded=fixed?'':encodeCourse(withoutPhotos(c));
   const unavailable=encoded.length>MAX_SHARE_LENGTH||url.protocol==='file:';
   url.hash=fixed?'trip/'+encodeURIComponent(id):'shared/'+encoded;
@@ -1031,6 +1076,7 @@ function shareCourse(id){
   const note=document.querySelector('#share-photo-note');
   document.querySelector('#export-course').onclick=()=>exportCourse(c);
   field.value=unavailable?'':url.href;
+  prepareDeviceShare(c.title,field.value);
   field.hidden=document.querySelector('label[for="share-url"]').hidden=document.querySelector('#copy-link').hidden=unavailable;
   document.querySelector('#share-intro').textContent=unavailable?'코스 파일로 공유해주세요.':'장소 순서와 메모가 담긴 코스 링크예요.';
   note.textContent=unavailable?(url.protocol==='file:'?'이 파일의 주소는 다른 기기에서 열 수 없어요.':'내용이 길어 링크로 전달할 수 없어요.')+' 사진 포함 파일을 보내면 받는 사람이 나의 코스에서 가져올 수 있어요.':fixed?'이 코스의 고정 링크입니다. 같은 데이트립 사이트에서 사진과 함께 볼 수 있어요.':hasPhotos(c)?'링크에는 사진이 포함되지 않아요. 사진까지 전달하려면 코스 파일을 내려받아 공유해주세요.':'링크에는 장소 순서, 메모와 이동 정보가 포함됩니다.';
@@ -1051,8 +1097,17 @@ main.addEventListener('click',e=>{
   const link=e.target.closest('a[href^="#trip/"]');
   if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)rememberListing(decodeURIComponent(link.hash.slice(6)));
 });
+function updateNavigation(){
+  const current=mode==='detail'?originList:mode;
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    const active=a.dataset.nav===current;
+    a.classList.toggle('active',active);
+    if(active)a.setAttribute('aria-current',mode==='detail'?'location':'page');
+    else a.removeAttribute('aria-current');
+  });
+}
 function route(){
-  if(libraryBusy)return;
+  if(libraryBusy){showLibraryLoading();return}
   const turn=++routeNumber;
   shareView=null;showAccountButton();
   const previous=mode,hash=location.hash.slice(1),historyState=window.history?.state;
@@ -1085,13 +1140,7 @@ function route(){
     restoreListing(restore);
     home();
   }
-  const current=mode==='detail'?originList:mode;
-  document.querySelectorAll('[data-nav]').forEach(a=>{
-    const active=a.dataset.nav===current;
-    a.classList.toggle('active',active);
-    if(active)a.setAttribute('aria-current',mode==='detail'?'location':'page');
-    else a.removeAttribute('aria-current');
-  });
+  updateNavigation();
   document.title=(activeCourse?.title||(mode==='create'?(editBase?'코스 수정':'코스 만들기'):mode==='saved'?'저장한 코스':mode==='mine'?'나의 코스':'함께 걷고 싶은 하루'))+' — 데이트립';
   if(hash==='discover')jumpTo('discover');
   else{
@@ -1143,7 +1192,7 @@ function photoField(owner,key,label){
   return `<div class="upload">
     <label for="photo-${key}">${icon('camera')}${label} 선택<input id="photo-${key}" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" data-photo="${key}" aria-describedby="photo-help-${key}"></label>
     <span class="note" id="photo-help-${key}">JPG, PNG, WebP · 최대 10MB</span>
-  </div><div id="preview-${key}">${photoPreview(owner,key)}</div>`;
+  </div><p class="photo-status" id="photo-status-${key}" role="status"></p><div id="preview-${key}">${photoPreview(owner,key)}</div>`;
 }
 function photoPreview(owner,key){
   if(!owner.photo)return '';
@@ -1156,10 +1205,37 @@ function photoPreview(owner,key){
   return `<div class="photo-preview">${preview}<button type="button" class="button outline small" data-clear-photo="${key}">사진 삭제</button></div>`;
 }
 async function compressPhoto(file){
- if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG, PNG 또는 WebP 사진을 선택해주세요.');
- if(file.size>10*1024*1024)throw Error('10MB 이하의 사진을 선택해주세요.');
- const url=URL.createObjectURL(file);const image=new Image();
- try{image.src=url;await image.decode();if(image.naturalWidth*image.naturalHeight>40000000)throw Error('사진 해상도가 너무 큽니다. 4천만 화소 이하로 줄여주세요.');const scale=Math.min(1,1000/Math.max(image.naturalWidth,image.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));const context=canvas.getContext('2d');context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);for(const quality of [.82,.68,.5,.32,.18]){const result=canvas.toDataURL('image/jpeg',quality);if(validPhoto(result))return result}throw Error('이 사진은 압축 후에도 큽니다. 더 작은 사진을 선택해주세요.');}finally{URL.revokeObjectURL(url)}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG, PNG 또는 WebP 사진을 선택해 주세요.');
+  if(file.size>10*1024*1024)throw Error('10MB 이하의 사진을 선택해 주세요.');
+  if(!file.size)throw Error('내용이 없는 파일이에요. 다른 사진을 선택해 주세요.');
+  const url=URL.createObjectURL(file),image=new Image();
+  let canvas;
+  try{
+    image.src=url;
+    try{await image.decode()}catch{throw Error('사진을 읽지 못했어요. 다른 JPG, PNG 또는 WebP 사진을 선택해 주세요.')}
+    const width=image.naturalWidth,height=image.naturalHeight;
+    if(!width||!height||width*height>40000000)throw Error('사진 해상도를 4천만 화소 이하로 줄여 주세요.');
+    canvas=document.createElement('canvas');
+    const context=canvas.getContext('2d');
+    if(!context)throw Error('사진을 처리할 공간이 부족해요. 더 작은 사진을 선택해 주세요.');
+    // Resize again before resorting to very low JPEG quality on detailed photos.
+    for(const edge of [1000,760,540]){
+      const scale=Math.min(1,edge/Math.max(width,height));
+      canvas.width=Math.max(1,Math.round(width*scale));
+      canvas.height=Math.max(1,Math.round(height*scale));
+      context.fillStyle='#fff';
+      context.fillRect(0,0,canvas.width,canvas.height);
+      context.drawImage(image,0,0,canvas.width,canvas.height);
+      for(const quality of [.82,.68,.5,.36]){
+        const result=canvas.toDataURL('image/jpeg',quality);
+        if(result&&validPhoto(result))return result;
+      }
+    }
+    throw Error('사진을 압축하기 어려워요. 더 작은 사진을 선택해 주세요.');
+  }finally{
+    URL.revokeObjectURL(url);
+    if(canvas)canvas.width=canvas.height=0;
+  }
 }
 function remapLegs(c,before){const old=c.legs||[];c.legs=c.stops.slice(0,-1).map((stop,i)=>{const previous=before.findIndex((x,j)=>x===stop&&before[j+1]===c.stops[i+1]);return previous>=0?old[previous]||{mode:'미정',minutes:''}:{mode:'미정',minutes:''}});toast('연결이 바뀐 구간의 이동 수단을 다시 확인해주세요.')}
 function hasPhotos(c){return !!c.photo||c.stops.some(s=>s.photo)}
@@ -1188,18 +1264,53 @@ main.addEventListener('change',async e=>{
  }
  if(!input.dataset.photo||!input.files?.[0]||!draft)return;
  const key=input.dataset.photo,owner=draft,target=key==='cover'?draft:draft.stops[Number(key.slice(5))],file=input.files[0];
- photoJobs++;document.querySelector('#course-form button[type=submit]').disabled=true;input.disabled=true;
- try{const photo=await compressPhoto(file);target.photo=photo;if(draft===owner){scheduleDraft();const el=document.querySelector('#preview-'+key);if(el)el.innerHTML=photoPreview(target,key)}toast('사진을 등록했어요. 코스를 저장하면 보관됩니다.');}catch(error){toast(error.message||'사진을 읽지 못했어요. 다른 사진을 선택해주세요.')}finally{photoJobs--;input.disabled=false;input.value='';const submit=document.querySelector('#course-form button[type=submit]');if(submit)submit.disabled=photoJobs>0}
+ if(photoJobs||!target){input.value='';return}
+ const form=document.querySelector('#course-form');
+ const status=document.querySelector('#photo-status-'+key);
+ const controls=Array.from(form.querySelectorAll('input[data-photo],[data-clear-photo],[data-move],[data-remove],#add-stop,button[type=submit]')).filter(el=>!el.disabled);
+ photoJobs++;
+ controls.forEach(el=>el.disabled=true);
+ status.textContent='사진을 준비하고 있어요…';
+ status.classList.remove('error');
+ try{
+   const photo=await compressPhoto(file);
+   if(draft!==owner||!form.isConnected)return;
+   target.photo=photo;
+   keepDraft();
+   document.querySelector('#preview-'+key).innerHTML=photoPreview(target,key);
+   status.textContent='사진을 등록했어요. 코스를 저장하면 보관됩니다.';
+ }catch(error){
+   if(draft!==owner)return;
+   status.classList.add('error');
+   status.textContent=error.message||'다른 사진을 선택해 주세요.';
+ }finally{
+   photoJobs--;
+   input.value='';
+   controls.forEach(el=>el.disabled=false);
+ }
 });
-main.addEventListener('click',e=>{const button=e.target.closest('[data-clear-photo]');if(!button||!draft)return;const key=button.dataset.clearPhoto,target=key==='cover'?draft:draft.stops[Number(key.slice(5))];delete target.photo;scheduleDraft();document.querySelector('#preview-'+key).innerHTML=''});
+main.addEventListener('click',e=>{const button=e.target.closest('[data-clear-photo]');if(!button||!draft||photoJobs)return;const key=button.dataset.clearPhoto;document.querySelector('#photo-status-'+key).textContent='';const target=key==='cover'?draft:draft.stops[Number(key.slice(5))];delete target.photo;scheduleDraft();document.querySelector('#preview-'+key).innerHTML=''});
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView()});
-document.querySelector('#close-share').addEventListener('click',()=>document.querySelector('#share-dialog').close());document.querySelector('#copy-link').addEventListener('click',async()=>{const input=document.querySelector('#share-url');try{await navigator.clipboard.writeText(input.value);toast('코스 링크를 복사했어요.');document.querySelector('#share-dialog').close()}catch{input.focus();input.select();toast('링크를 선택했어요. 복사 단축키로 복사해주세요.')}});window.addEventListener('hashchange',route);
+document.querySelector('#close-share').addEventListener('click',()=>document.querySelector('#share-dialog').close());
+document.querySelector('#copy-link').addEventListener('click',async()=>{
+  const input=document.querySelector('#share-url');
+  if(!input.value)return;
+  try{
+    await navigator.clipboard.writeText(input.value);
+    document.querySelector('#share-dialog').close();
+    toast('코스 링크를 복사했어요.');
+  }catch{
+    input.focus();input.select();
+    document.querySelector('#share-feedback').textContent='링크를 선택했어요. 길게 누르거나 복사 단축키로 복사해 주세요.';
+  }
+});
+window.addEventListener('hashchange',route);
 if(online){
   window.addEventListener('pageshow',event=>{if(event.persisted)refreshMember()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMember()});
 }
 startLibrary();
-if(storageIssue)toast('브라우저 저장 내용을 읽을 수 없어요. 저장 설정을 확인해주세요.');
+if(!online&&storageIssue)toast('브라우저 저장 내용을 읽을 수 없어요. 저장 설정을 확인해주세요.');
 
 main.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing||e.keyCode===229||e.target.dataset.field!=='name')return;

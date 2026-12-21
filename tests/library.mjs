@@ -242,3 +242,25 @@ test('only selected browser items are copied into the signed-in account',async t
   assert.equal(localData.get('datetrip-courses'),JSON.stringify([device]));
   assert.deepEqual(JSON.parse(localData.get('datetrip-saved')),['recommended-seongsu',device.id]);
 });
+
+test('private travel plans: account isolation, validation, version conflicts, deletion',async t=>{
+ const {send,library}=setup(t);
+ await library('one');await library('two');
+ const id=crypto.randomUUID(),path='/plans/'+id;
+ const plan={title:'부산',start:'2027-04-01',people:2,budget:30000,image:'water',days:[{time:'09:00',stops:[],options:[]}],costs:[{name:'차',amount:5000}],items:[{name:'우산',done:true}],bookings:[{name:'숙소',day:0,time:'15:00',note:'private'}]};
+ const put=(revision,p=plan)=>send('one',path,'PUT',{plan:p,revision});
+ assert.equal((await send('',path)).status,401);
+ assert.equal((await put(0)).status,200);
+ assert.equal((await send('two',path)).status,404);
+ assert.equal((await send('two',path,'DELETE',{revision:1})).status,409);
+ assert.deepEqual((await (await send('two','/plans')).json()).plans,[]);
+ assert.equal((await (await send('one','/plans')).json()).plans[0].count,1);
+ assert.equal(JSON.stringify(await library('one')).includes('private'),false);
+ assert.equal((await put(1,{...plan,start:'2027-02-30'})).status,400);
+ assert.equal((await put(1,{...plan,budget:-1})).status,400);
+ assert.equal((await put(1)).status,200);
+ assert.equal((await put(1)).status,409);
+ assert.deepEqual((await (await send('one',path)).json()).plan,plan);
+ assert.equal((await send('one',path,'DELETE',{revision:2})).status,200);
+ assert.equal((await send('one',path)).status,404);
+});

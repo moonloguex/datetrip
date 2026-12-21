@@ -1,0 +1,8 @@
+CREATE TABLE plans (
+ owner TEXT NOT NULL,
+ id TEXT NOT NULL,
+ revision INTEGER NOT NULL DEFAULT 1,
+ updated INTEGER NOT NULL,
+ details TEXT NOT NULL,
+ PRIMARY KEY (owner,id)
+);

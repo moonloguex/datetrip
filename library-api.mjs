@@ -162,6 +162,7 @@ export async function libraryAPI(request,env){
     if(method!=='GET'){
       checkLibrary(!sharing&&origin===url.origin&&headers.get('x-datetrip-account')===owner,'계정이 바뀌었어요. 새로고침해 주세요.',403);
     }
+    if(area==='plans'&&!action)return await plansAPI(request,db,owner,id);
     if(area==='bookmarks'&&id&&!action){
       checkLibrary(['PUT','DELETE'].includes(method),'지원하지 않는 요청이에요.',405);
       checkLibrary(builtins.has(id)||uuidPattern.test(id));
@@ -208,4 +209,63 @@ export async function libraryAPI(request,env){
     return error instanceof LibraryError?libraryJSON({error:error.message},error.status):
       libraryJSON({error:'계정 저장소에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.'},503);
   }
+}
+
+// A plan is a private snapshot. Never join this table from the shared course API.
+function validatePlan(p){
+  const ok=v=>checkLibrary(v,'여행 정보나 항목 수를 확인해 주세요.');
+  const str=(s,n=100,required=false)=>ok(typeof s==='string'&&s.length<=n&&(!required||s.trim()));
+  const num=(v,max,min=0)=>ok(Number.isSafeInteger(v)&&v>=min&&v<=max);
+  const list=(v,max,each)=>{ok(Array.isArray(v)&&v.length<=max);for(const item of v){ok(item&&typeof item==='object');each(item)}};
+  const time=t=>ok(typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t));
+  ok(p&&typeof p==='object');
+  str(p.title,80,true);str(p.start,10,true);
+  ok(/^20\d\d-\d\d-\d\d$/.test(p.start)&&Number.isFinite(Date.parse(p.start))&&new Date(p.start).toISOString().startsWith(p.start));
+  num(p.people,99,1);num(p.budget,999999999);
+  ok(['forest','water','cafe','coffee'].includes(p.image));
+  const place=s=>{
+    str(s.name,100,true);str(s.note,1000);num(s.stay,1440);num(s.travel,1440);
+    ok(['미정','도보','자전거','자동차','대중교통','택시'].includes(s.mode));
+    if(s.location!=null){
+      const {x,y,address}=s.location;
+      ok(Number.isFinite(x)&&Math.abs(x)<=180&&Number.isFinite(y)&&Math.abs(y)<=90);
+      str(address,300);
+    }
+  };
+  list(p.days,31,d=>{
+    time(d.time);list(d.stops,8,place);list(d.options,20,place);
+  });
+  ok(p.days.length);
+  list(p.costs,300,c=>{str(c.name,80,true);num(c.amount,999999999,1)});
+  list(p.bookings,100,b=>{str(b.name,80,true);str(b.note,300);num(b.day,p.days.length-1);time(b.time)});
+  list(p.items,150,i=>{str(i.name,80,true);ok(typeof i.done==='boolean')});
+  const value=JSON.stringify(p);
+  checkLibrary(new TextEncoder().encode(value).length<=256000,'여행 데이터가 너무 커요. 메모를 줄여 주세요.',413);
+  return value;
+}
+async function plansAPI(request,db,owner,id){
+  const method=request.method;
+  if(!id&&method==='GET'){
+    const rows=await db.prepare("SELECT id, json_extract(details,'$.title') AS title, json_extract(details,'$.start') AS start, json_extract(details,'$.image') AS image, json_array_length(details,'$.days') AS count FROM plans WHERE owner=? ORDER BY updated DESC").bind(owner).all();
+    return libraryJSON({plans:rows.results});
+  }
+  checkLibrary(typeof id==='string'&&uuidPattern.test('custom-'+id));
+  if(method==='GET'){
+    const row=await db.prepare('SELECT details,revision FROM plans WHERE owner=? AND id=?').bind(owner,id).first();
+    checkLibrary(row,'여행을 찾지 못했어요.',404);
+    return libraryJSON({plan:JSON.parse(row.details),revision:row.revision});
+  }
+  checkLibrary(['PUT','DELETE'].includes(method),'지원하지 않는 요청이에요.',405);
+  const body=await readLibraryBody(request),rev=body?.revision;
+  checkLibrary(Number.isSafeInteger(rev)&&rev>=0);
+  let row;
+  if(method==='DELETE'){
+    row=await db.prepare('DELETE FROM plans WHERE owner=? AND id=? AND revision=? RETURNING revision').bind(owner,id,rev).first();
+  }else{
+    const value=validatePlan(body.plan);
+    row=rev?await db.prepare('UPDATE plans SET details=?,updated=?,revision=revision+1 WHERE owner=? AND id=? AND revision=? RETURNING revision').bind(value,Date.now(),owner,id,rev).first():
+      await db.prepare('INSERT INTO plans(owner,id,updated,details) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM plans WHERE owner=?)<200 ON CONFLICT DO NOTHING RETURNING revision').bind(owner,id,Date.now(),value,owner).first();
+  }
+  checkLibrary(row,rev?'다른 기기에서 여행이 변경됐어요. 새로고침 후 다시 시도해 주세요.':'여행은 계정당 200개까지 만들 수 있어요.',409);
+  return libraryJSON({revision:row.revision});
 }

@@ -872,6 +872,7 @@ function detail(c){
         <div class="route-line">${stopNames(c)}</div>
         <div class="detail-meta"><span>${icon('clock')} 체류 포함 ${esc(c.duration)}</span><span>장소 ${c.stops.length}곳</span><span>${esc(c.tag)}</span></div>
         <div class="detail-actions">
+          <button class="button primary" data-add-plan>＋ 내 여행에 담기</button>
           ${hasMap?`<button class="button primary" data-jump="course-map-title">${icon('map')}${mapReady?'전체 지도 보기':'등록 위치 보기'}</button>`:''}
           <button class="button outline detail-save" data-title="${esc(c.title)}" data-save="${esc(c.id)}" ${shared?'data-copy':'aria-pressed="'+saved.includes(c.id)+'"'}>${icon('bookmark')}${shared?'사본으로 저장':saved.includes(c.id)?'저장됨':'코스 저장'}</button>
           <button class="button outline" data-share="${esc(c.id)}">${icon('share')}${photoShare?'링크 공유 · 사진 제외':c._share?'공유 관리':'링크 공유'}</button>
@@ -1119,6 +1120,11 @@ function route(){
   leaveEditor();refreshLibrary();updateCount();
   shared=null;activeCourse=null;
   let restore;
+  document.querySelector('#plan-dialog')?.close?.();
+  if(hash==='plans'||hash.startsWith('plans/')){
+    mode='plans';updateNavigation();document.title='내 여행 — 데이트립';
+    showPlans(hash.split('/')[1],turn);window.scrollTo(0,0);return;
+  }
   if(hash.startsWith('s/')){openShared(hash.slice(2),turn);return}
   if(hash==='create'||hash.startsWith('edit/')){
     mode='create';

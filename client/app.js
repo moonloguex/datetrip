@@ -306,11 +306,12 @@ function showAccount(){
   const dialog=document.querySelector('#account-dialog');
   dialog.innerHTML=`<button class="icon close" aria-label="닫기">${icon('close')}</button>
     <h2>${previewHost()?'미리보기 계정':'내 계정'}</h2>
-    <p class="account-email">${esc(member.email)}</p>
+    <p class="account-email">${esc(window.DateTripBeta?.profile.nickname||member.email)}</p>
     <div class="account-tally"><div>나의 코스<strong>${mine.length}개</strong></div><div>저장한 코스<strong>${saved.length}개</strong></div><div>공유 중<strong>${mine.filter(c=>c._share).length}개</strong></div></div>
     <p>${previewHost()?'로컬 테스트 계정입니다. 이 서버에서만 보관돼요.':'같은 ChatGPT 계정으로 로그인하면 다른 기기에서도 코스와 사진을 열 수 있어요.'}</p>
     <a class="button primary" href="#mine">나의 코스 보기</a>
     ${localCandidates().length?'<button class="button outline" data-bring>이 브라우저의 기록 가져오기</button>':''}
+    <div class="support-links"><a href="#settings">계정 설정</a><a href="#places">저장한 장소</a><a href="#help">문의함</a>${window.DateTripBeta?.admin?'<a href="#manage">운영 관리</a>':''}</div>
     <a class="signout" href="${esc(authPath(true))}" target="_top">로그아웃</a>`;
   dialog.querySelector('.close').onclick=()=>dialog.close();
   dialog.querySelector('a.button').onclick=()=>dialog.close();
@@ -343,14 +344,19 @@ async function startLibrary(){
       member=result.account;mine=result.courses;saved=result.saved;
     }
   }catch{libraryUnavailable=true}
+  await window.DateTripBeta?.init();
   libraryBusy=false;
   if(browseFirst&&!location.hash&&document.querySelector('#search')){
     refreshLibrary();
+    if(window.DateTripBeta?.featured&&document.querySelector('.quick-find')){
+      document.querySelector('.quick-find').innerHTML='<span>추천 지역</span>'+window.DateTripBeta.featured.slice(0,3).map(c=>`<button data-near="${esc(c.region)}">${esc(c.region)}</button>`).join('');
+    }
     showAccountButton();
     updateCount();
     updateFilters();
     renderCards();
   }else route();
+  window.DateTripBeta?.resume();
   if(storageIssue)toast('브라우저 저장 내용을 읽을 수 없어요. 저장 설정을 확인해주세요.');
   else if(libraryUnavailable)toast('계정 연결을 확인할 수 없어 이 브라우저의 기록을 열었어요.');
 }
@@ -426,7 +432,7 @@ function draftSnapshot(owner){
 
 async function resolvePhotos(source,{copyDraft=false}={}){
   const course=structuredClone(source);
-  delete course._share;delete course._revision;
+  delete course._share;delete course._revision;delete course._policy;
   const missing=[];
   await Promise.all([course,...course.stops].map(async (target,i)=>{
     if(!cloudPhoto(target.photo))return;
@@ -577,12 +583,19 @@ function showLinkOptions(c,token,canControl){
   copy.hidden=field.hidden=document.querySelector('label[for="share-url"]').hidden=!token;
   document.querySelector('#export-course').onclick=()=>exportCourse(c);
   actions.innerHTML=canControl?`<button class="button ${token?'outline danger':'primary'}">${token?'공유 중지':'사진 포함 링크 만들기'}</button>`:'';
+  const policy=c._policy;
+  intro.textContent=token?(policy?`${policy.signed?'로그인 필요':'링크 보유자'} · 사진 ${policy.photos?'포함':'제외'} · 장소 메모 ${policy.notes?'포함':'제외'} · ${new Date(policy.expires).toLocaleString('ko-KR')} 만료`:'기존 링크 · 로그인 필요 · 사진과 메모 포함'):'장소, 주소, 할 일, 코스 소개와 경로를 공유해요. 사이트 접근 권한이 필요하며 상대방은 사본을 저장할 수 있어요.';
+  if(canControl&&!token&&actions.insertAdjacentHTML){
+    actions.insertAdjacentHTML('afterbegin','<fieldset class="sharing"><legend>공유 범위</legend><label><input type="checkbox" name="pics"> 사진 포함</label><label><input type="checkbox" name="notes"> 장소 메모 포함</label><label><input type="checkbox" name="login" checked> 로그인한 사람만</label><label>유효 기간 <select name="days"><option value="1">하루</option><option value="7" selected>7일</option><option value="30">30일</option></select></label></fieldset>');
+    actions.querySelector('button').textContent='공유 링크 만들기';
+  }
   const control=actions.querySelector('button');
   if(control)control.onclick=async()=>{
     if(token&&!confirm('공유를 중지할까요? 이 링크로는 코스와 사진을 다시 열 수 없어요.'))return;
     control.disabled=true;
     try{
-      const data=await libraryRequest('/courses/'+c.id+'/share',token?'DELETE':'POST',{revision:c._revision,token});
+      const data=await libraryRequest('/courses/'+c.id+'/share',token?'DELETE':'POST',{revision:c._revision,token,photos:!!actions.querySelector('[name=pics]')?.checked,notes:!!actions.querySelector('[name=notes]')?.checked,signed:actions.querySelector('[name=login]')?.checked!==false,days:Number(actions.querySelector('[name=days]')?.value)});
+      if(!token)window.DateTripBeta?.track('share');
       mine=mine.map(x=>x.id===c.id?data.course:x);
       syncOtherTabs();
       if(activeCourse?.id===c.id&&!shared){
@@ -707,7 +720,7 @@ async function saveCourse(id){
   const page=location.hash;
   if(incoming&&(shareView||member))return duplicateCourse(incoming,true);
   if(member){
-    try{await changeBookmark(id,add);toast(add?'계정에 저장했어요.':'저장을 취소했어요.')}
+    try{await changeBookmark(id,add);if(add)window.DateTripBeta?.track('save_course');toast(add?'계정에 저장했어요.':'저장을 취소했어요.')}
     catch(e){toast(e.message)}
     return;
   }
@@ -779,7 +792,7 @@ function emptyState(filtered){
   return `<div class="empty"><h3>${title}</h3><p>${hint}</p>${filtered?'<button class="button outline" data-reset>검색 조건 초기화</button>':mode==='mine'?'<a class="button primary" href="#create">첫 코스 만들기</a>':'<a class="button outline" href="#">코스 둘러보기</a>'}</div>`;
 }
 function renderCards(){
-  const pool=mode==='mine'?mine:mode==='saved'?allCourses().filter(c=>saved.includes(c.id)):[...recommended,...mine,...samples.filter(isExample)];
+  const pool=mode==='mine'?mine:mode==='saved'?allCourses().filter(c=>saved.includes(c.id)):[...(window.DateTripBeta?.featured||recommended),...mine,...samples.filter(isExample)];
   const filtered=!!(query.trim()||category!=='전체'||region!=='전체 지역'||durationFilter);
   const results=pool.filter(matchesCourse);
   const examples=mode==='explore'?results.filter(isExample):[];
@@ -811,10 +824,10 @@ function home(){
   const hero=discover?`<section class="hero"><div class="shell hero-inner">
     <img class="walk-art" src="/assets/seoul-walk.jpg" alt="" fetchpriority="high">
     <div class="hero-copy"><h1>오늘은 어디를<br>함께 걸을까요?</h1>
-    ${search}<div class="quick-find"><span>추천 지역</span>${recommended.map(c=>`<button data-near="${esc(c.region)}">${esc(c.region)}</button>`).join('')}</div></div>
+    ${search}<div class="quick-find"><span>추천 지역</span>${(window.DateTripBeta?.featured||recommended).slice(0,3).map(c=>`<button data-near="${esc(c.region)}">${esc(c.region)}</button>`).join('')}</div></div>
   </div></section>`:`<div class="shell library"><h1>${listingNames[mode]}</h1>${search}</div>`;
   main.innerHTML=`${hero}<section id="discover" tabindex="-1" class="shell discovery">
-    ${discover?'':accountPanel()}
+    ${discover?'':accountPanel()}${mode==='saved'||mode==='mine'?'<a class="button outline small places-link" href="#places">저장한 장소 보기</a>':''}
     <div class="section-heading"><h2><span id="listing-title"></span> <span id="result-count"></span></h2>
     <button id="clear-filters" data-reset hidden>${icon('reset')}초기화</button></div>
     <div class="filters"><div class="chips" role="group" aria-label="코스 분위기">
@@ -828,7 +841,7 @@ function home(){
   updateFilters();
   renderCards();
   document.querySelector('#search').addEventListener('input',e=>{query=e.target.value;renderCards()});
-  document.querySelector('#find-course').addEventListener('submit',e=>{e.preventDefault();jumpTo('discover')});
+  document.querySelector('#find-course').addEventListener('submit',e=>{e.preventDefault();window.DateTripBeta?.track(document.querySelector('#results .card')?'search':'no_results');jumpTo('discover')});
   document.querySelector('#region').addEventListener('change',e=>{region=e.target.value;renderCards()});
   document.querySelector('#duration-filter').addEventListener('change',e=>{durationFilter=e.target.value;renderCards()});
 }
@@ -850,12 +863,14 @@ function timelineStop(c,s,i){
     ${s.photo&&s.photo!==c.photo?`<img class="stop-photo" src="${esc(s.photo)}" alt="${esc(s.name)} 사진" loading="lazy">`:''}
     ${s.note?`<p>${esc(s.note)}</p>`:''}
     <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${icon('pin')}${esc(s.location?.address||'카카오맵에서 장소 검색')} ${icon('external')}</a>
+    <button class="keep-place" data-keep="${i}">＋ 장소 저장</button>
     ${i<c.stops.length-1?`<div class="travel-summary" data-travel-summary="${i}">다음 장소까지 · ${esc(leg?.mode||'미정')}${leg?.minutes?` · 예상 약 ${esc(leg.minutes)}분`:''}</div>`:''}
   </article>`;
 }
 function detail(c){
   if(!c){notFound();return}
   activeCourse=c;
+  window.DateTripBeta?.track('open_course');
   const credit=coverCredits.get(c),editable=!shared&&mine.includes(c),example=isExample(c);
   const hasMap=c.stops.some(s=>s.location)&&window.DateTripMaps;
   const mapReady=c.stops.every(s=>s.location)&&c.legs?.every(l=>l.mode!=='미정');
@@ -1070,6 +1085,7 @@ function shareCourse(id){
   const fixed=!shared&&samples.includes(c);
   const url=new URL(location.href);
   url.search='';
+  if(online&&!fixed&&!confirm('기기에서 만든 링크는 주소에 장소와 메모가 포함되며 만료나 철회가 불가능해요. 민감한 내용을 제거했나요? 취소 후 로그인하면 제한된 링크를 만들 수 있어요.'))return;
   const encoded=fixed?'':encodeCourse(withoutPhotos(c));
   const unavailable=encoded.length>MAX_SHARE_LENGTH||url.protocol==='file:';
   url.hash=fixed?'trip/'+encodeURIComponent(id):'shared/'+encoded;
@@ -1121,6 +1137,7 @@ function route(){
   shared=null;activeCourse=null;
   let restore;
   document.querySelector('#plan-dialog')?.close?.();
+  if(window.DateTripBeta?.route(hash))return;
   if(hash==='plans'||hash.startsWith('plans/')){
     mode='plans';updateNavigation();document.title='내 여행 — 데이트립';
     showPlans(hash.split('/')[1],turn);window.scrollTo(0,0);return;

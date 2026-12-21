@@ -74,7 +74,7 @@ try{
  b.context.imported=file.course;
  const imported=await b.run('copyToLibrary(imported,true)');
  mark('reimport under another account has fresh ID and bookmark',imported.id!==current.id&&b.run('saved[0]===mine[0].id'));
- const ac=await a.run('libraryRequest("/courses/"+mine[0].id+"/share","POST",{revision:1,token:null})');
+ const ac=await a.run('libraryRequest("/courses/"+mine[0].id+"/share","POST",{photos:true,notes:true,signed:false,revision:1,token:null})');
  const share='/api/library/shared/'+ac.course._share;
  const incoming=(await (await guest.send(share)).json()).course;
  guest.context.source=incoming;
@@ -112,7 +112,7 @@ try{
  const changed={...basic,id:uid()};a.context.source=changed;
  await a.run('putMemberCourse(source)');
  const before=device('qa-a');await before.login();before.editor(changed.id);
- const active=await a.run('libraryRequest("/courses/"+source.id+"/share","POST",{revision:1,token:null})');
+ const active=await a.run('libraryRequest("/courses/"+source.id+"/share","POST",{photos:true,notes:true,signed:false,revision:1,token:null})');
  let warnings=0;
  before.context.confirm=()=>{warnings++;return false};
  before.run("draft.title='수정한 이름'");

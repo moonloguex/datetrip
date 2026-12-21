@@ -44,7 +44,7 @@ export function openLocalStorage(dir){
     },
     async delete(keys){await Promise.all(keys.map(key=>rm(join(dir,key),{force:true})))}
   };
-  return {DB,BUCKET,close:()=>sqlite.close()};
+  return {DB,BUCKET,DATETRIP_ADMIN_EMAIL:'seedy@sites.test',close:()=>sqlite.close()};
 }
 export async function handleLocalLibrary(req,res,url,env){
   const login=url.pathname==='/signin-with-chatgpt',logout=url.pathname==='/signout-with-chatgpt';

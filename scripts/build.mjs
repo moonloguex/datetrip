@@ -7,7 +7,7 @@ const manifest=JSON.parse(await readFile('.openai/hosting.json','utf8'));
 assert.ok(manifest.project_id&&!manifest.static);
 const files={};
 const assets=(await readdir('client/assets')).filter(name=>/^[\w.-]+\.(jpg|woff2|txt)$/.test(name)).sort();
-for(const name of ['index.html','app.js','plans.js','maps.js','style.css',...assets.map(name=>'assets/'+name)]){
+for(const name of ['index.html','app.js','plans.js','beta.js','icon.svg','maps.js','style.css',...assets.map(name=>'assets/'+name)]){
   files['/'+name]=await readFile('client/'+name,/\.(jpg|woff2)$/.test(name)?'base64':'utf8');
 }
 await cp('drizzle','dist/drizzle',{recursive:true});

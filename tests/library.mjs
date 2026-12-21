@@ -60,12 +60,12 @@ test('account separation, link access, private copies, link retirement and photo
   assert.equal((await send('bob',path)).status,404);
   assert.equal((await send('bob',first.photo)).status,404);
   assert.equal((await send('bob',path,'DELETE',{revision:1})).status,409);
-  assert.equal((await send('bob',path+'/share','POST',{revision:1})).status,409);
+  assert.equal((await send('bob',path+'/share','POST',{photos:true,notes:true,signed:false,revision:1})).status,409);
   assert.equal((await send('bob','/bookmarks/'+id,'PUT')).status,404);
   assert.equal((await send('alice','/bookmarks/'+id,'PUT')).status,200);
   assert.equal((await send('alice','/bookmarks/recommended-seongsu','PUT')).status,200);
   assert.equal((await library('alice')).saved.length,2);
-  const data=await (await send('alice',path+'/share','POST',{revision:1})).json();
+  const data=await (await send('alice',path+'/share','POST',{photos:true,notes:true,signed:false,revision:1})).json();
   const token=data.course._share;
   assert.ok(/^[a-f0-9]{32}$/.test(token));
   const sharedPath='/shared/'+token;
@@ -81,7 +81,7 @@ test('account separation, link access, private copies, link retirement and photo
   assert.equal((await send('bob',copy,'PUT',{revision:0,course})).status,201);
   assert.equal((await send('alice',path+'/share','DELETE',{revision:1,token})).status,200);
   for(const p of [sharedPath,shared.photo,shared.stops[0].photo])assert.equal((await send('bob',p)).status,404);
-  const newToken=(await (await send('alice',path+'/share','POST',{revision:1})).json()).course._share;
+  const newToken=(await (await send('alice',path+'/share','POST',{photos:true,notes:true,signed:false,revision:1})).json()).course._share;
   assert.notEqual(token,newToken);
   for(const expectedShare of [null,token]){
     const stale=await send('alice',path,'PUT',{revision:1,expectedShare,course});
@@ -130,7 +130,7 @@ test('a new link created during a photo write blocks replacement and keeps the o
   const put=env.BUCKET.put;
   env.BUCKET.put=async(...args)=>{
     if(!link){
-      const created=await send('alice',path+'/share','POST',{revision:1});
+      const created=await send('alice',path+'/share','POST',{photos:true,notes:true,signed:false,revision:1});
       link=(await created.json()).course._share;
     }
     return put(...args);
@@ -263,4 +263,94 @@ test('private travel plans: account isolation, validation, version conflicts, de
  assert.deepEqual((await (await send('one',path)).json()).plan,plan);
  assert.equal((await send('one',path,'DELETE',{revision:2})).status,200);
  assert.equal((await send('one',path)).status,404);
+});
+
+test('v6 private share defaults, explicit options, legacy and expiry apply to photo reads',async t=>{
+ const {send,library,env}=setup(t);await library('a');await library('b');
+ const id=newId(),path='/courses/'+id;
+ await send('a',path,'PUT',{revision:0,course});
+ const share=async body=>(await (await send('a',path+'/share','POST',{revision:1,...body})).json()).course;
+ const c=await share({});
+ const url='/shared/'+c._share;
+ assert.equal((await send(null,url)).status,404);
+ const redacted=(await (await send('b',url)).json()).course;
+ assert.equal(redacted.photo,undefined);assert.equal(redacted.stops[0].note,'');
+ assert.equal((await send('b',url+'/photo/cover?v=1')).status,404);
+ const full=await share({photos:true,notes:true,token:c._share,days:1});
+ const link='/shared/'+full._share;
+ assert.equal((await send('b',url)).status,404);
+ const visible=(await (await send('b',link)).json()).course;
+ assert.equal(visible.stops[0].note,'동문');
+ assert.equal((await send('b',visible.photo)).status,200);
+ env.DB.prepare("UPDATE courses SET sharing=json_set(sharing,'$.expires',1) WHERE id=?").bind(id).run();
+ assert.equal((await send('b',visible.photo)).status,404);
+ assert.equal((await send('b',link)).status,404);
+ env.DB.prepare('UPDATE courses SET sharing=NULL WHERE id=?').bind(id).run();
+ assert.equal((await send(null,link)).status,404);
+});
+test('v6 account isolation, support, consent, admin, export and erasure',async t=>{
+ const {send,library,env}=setup(t);
+ env.DATETRIP_ADMIN_EMAIL='manager@example.test';
+ for(const u of ['a','b','manager'])await library(u);
+ const post=(u,k,v)=>send(u,'/beta/'+k,'POST',v);
+ const read=async(u,k='me')=>(await send(u,'/beta/'+k)).json();
+ assert.equal((await send('a','/beta/admin')).status,403);
+ assert.equal((await post('b','admin',{entries:[]})).status,403);
+ assert.equal((await post('manager','admin',{entries:[{id:'recommended-seongsu',title:'숲',desc:'산책',visible:true}]})).status,200);
+ assert.equal((await (await send(null,'/catalog')).json()).entries[0].title,'숲');
+ await post('a','event',{name:'open_plan'});
+ assert.deepEqual((await read('manager','admin')).stats,[]);
+ await post('a','profile',{nickname:'하루',analytics:true});
+ await post('a','event',{name:'open_plan'});
+ assert.equal((await read('manager','admin')).stats[0].n,1);
+ assert.equal((await post('a','event',{name:'private memo'})).status,400);
+ for(const u of ['a','b','a'])await post(u,'place',{name:'서울숲',region:'성수'});
+ assert.equal((await read('a')).places.length,1);
+ await post('a','help',{message:'도움'});
+ const ticket=(await read('a')).support[0].id;
+ assert.equal((await read('b')).support.length,0);
+ await post('manager','admin',{ticket,reply:'확인'});
+ assert.equal((await read('a')).support[0].reply,'확인');
+ const c=(await (await send('a','/courses/'+newId(),'PUT',{revision:0,course})).json()).course;
+ await send('a','/bookmarks/recommended-seongsu','PUT');
+ await send('a','/plans/'+crypto.randomUUID(),'PUT',{revision:0,plan:{title:'부산',start:'2027-01-01',people:1,budget:100,image:'water',days:[{time:'09:00',stops:[],options:[]}],costs:[],items:[],bookings:[]}});
+ assert.equal((await read('a','export')).plans.length,1);
+ assert.equal((await read('b','export')).plans.length,0);
+ assert.equal((await send('a','/beta/account','DELETE',{confirm:''})).status,400);
+ assert.equal((await send('a','/beta/account','DELETE',{confirm:'탈퇴합니다'})).status,200);
+ assert.equal((await read('a','export')).plans.length,0);
+ assert.equal((await read('a')).support.length,0);
+ assert.equal((await read('a')).places.length,0);
+ assert.equal((await read('b')).places.length,1);
+ assert.equal((await library('a')).saved.length,0);
+ assert.equal((await send('a',c.photo)).status,404);
+ assert.equal((await read('manager','admin')).cleanup,0);
+});
+test('v6 map limit is enforced before upstream calls and isolated per visitor',async t=>{
+ const {env}=setup(t);
+ const call=user=>worker.fetch(new Request(base+'/api/route?mode=bad',{headers:{'oai-authenticated-user-id':user}}),env);
+ const m=Math.floor(Date.now()/60000);
+ for(let i=0;i<60;i++)await call('a');
+ if(Math.floor(Date.now()/60000)===m)assert.equal((await call('a')).status,429);
+ assert.notEqual((await call('b')).status,429);
+});
+test('v6 recommendation snapshots exclude private fields and support bookmarking',async t=>{
+ const {send,env,library}=setup(t);
+ env.DATETRIP_ADMIN_EMAIL='editor@example.test';
+ await library('editor');await library('reader');
+ const id=newId();
+ await send('editor','/courses/'+id,'PUT',{course,revision:0});
+ assert.equal((await send('reader','/beta/admin','POST',{feature:id})).status,403);
+ assert.equal((await send('editor','/beta/admin','POST',{feature:id})).status,200);
+ const item=(await (await send(null,'/catalog')).json()).additions[0];
+ assert.equal(item.stops[0].note,'');assert.equal(item.photo,undefined);
+ assert.equal(item.stops[0].photo,undefined);assert.notEqual(id,item.id);
+ assert.equal((await send('reader','/bookmarks/'+item.id,'PUT')).status,200);
+});
+test('v6 blocks imported JPEGs containing embedded GPS tags',async t=>{
+ const {library,send}=setup(t);await library('a');
+ const gps='data:image/jpeg;base64,'+Buffer.concat([photo.subarray(0,8),Buffer.from('GPSLatitude'),photo.subarray(8)]).toString('base64');
+ const res=await send('a','/courses/'+newId(),'PUT',{revision:0,course:{...course,photo:gps}});
+ assert.equal(res.status,400);
+ assert.match((await res.json()).error,/위치 정보/);
 });

@@ -59,12 +59,12 @@ function addCourseDay(day,c){
 async function createPlan(q){
   const id=crypto.randomUUID();
   await libraryRequest('/plans/'+id,'PUT',{plan:q,revision:0});
-  location.hash='plans/'+id;
+  window.DateTripBeta?.track('new_plan');location.hash='plans/'+id;
 }
 document.addEventListener('click',async e=>{
   if(!e.target.closest('[data-add-plan]'))return;
   const c=activeCourse;
-  if(!member){planForm('내 여행에 담기',planLogin());return}
+  if(!member){const f=planForm('내 여행에 담기',planLogin());f.querySelector('a').onclick=()=>window.DateTripBeta?.remember('plan');return}
   try{
     const {plans}=await libraryRequest('/plans');
     if(c!==activeCourse)return;
@@ -76,7 +76,7 @@ document.addEventListener('click',async e=>{
         if(!plan.days[day]||plan.start!==plans.find(p=>p.id===id).start)throw Error('여행 날짜가 바뀌었어요. 다시 열어 주세요.');
         addCourseDay(plan.days[day],c);
         await libraryRequest(path,'PUT',{plan,revision});
-        location.hash='plans/'+id+'/'+day;
+        window.DateTripBeta?.track('add_course');location.hash='plans/'+id+'/'+day;
       },'담기');
     const change=()=>{
       const p=plans.find(p=>p.id===form.elements.id.value);
@@ -94,7 +94,7 @@ async function showPlans(id,turn){
     if(id){
       if(!/^[a-f0-9-]{36}$/.test(id))throw Error('여행 주소를 확인해 주세요.');
       const data=await libraryRequest('/plans/'+id);
-      if(turn===routeNumber)planView(el,id,data);
+      if(turn===routeNumber){window.DateTripBeta?.track('open_plan');planView(el,id,data)}
       return;
     }
     const {plans}=await libraryRequest('/plans');

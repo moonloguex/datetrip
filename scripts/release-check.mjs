@@ -45,7 +45,7 @@ async function session(n){
     const view=await send();
     assert.deepEqual(view.saved,[id]);
     assert.deepEqual(view.courses.map(c=>c.id),[id]);
-    const {course:live}=await send(path+'/share','POST',{revision:1,token:null});
+    const {course:live}=await send(path+'/share','POST',{photos:true,notes:true,signed:false,revision:1,token:null});
     const token=live._share;
     assert.match(token,/^[a-f0-9]{32}$/);
     const shared='/shared/'+token;

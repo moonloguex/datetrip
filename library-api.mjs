@@ -43,6 +43,7 @@ function courseRecord(input){
     checkLibrary(typeof value==='string'&&value.length<=160000&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+={0,2}$/.test(value),'JPG 사진을 다시 선택해 주세요.');
     let data;
     try{data=atob(value.slice(23))}catch{throw new LibraryError(400,'사진을 읽을 수 없어요.')}
+    checkLibrary(!data.includes('GPSLatitude')&&!data.includes('GPSLongitude')&&!(data.includes('Exif\0\0')&&(data.includes('\x88\x25\x00\x04')||data.includes('\x25\x88\x04\x00'))),'위치 정보가 포함된 사진은 편집 화면에서 다시 선택해 주세요.');
     checkLibrary(data.startsWith('\xff\xd8\xff')&&data.endsWith('\xff\xd9'),'손상된 JPG 사진이에요.');
     pictures.set(slot,Uint8Array.from(data,ch=>ch.charCodeAt(0)));
   }
@@ -88,7 +89,11 @@ function presentCourse(row,isShared=false){
   if(!isShared){
     course._revision=row.revision;
     course._share=row.share_token;
+    course._policy=row.share_token&&row.sharing?JSON.parse(row.sharing):null;
   }
+  const policy=isShared&&row.sharing?JSON.parse(row.sharing):null;
+  if(policy&&!policy.notes)for(const stop of course.stops)stop.note='';
+  if(policy&&!policy.photos)return course;
   for(const slot of JSON.parse(row.slots)){
     const target=slot==='cover'?course:course.stops[Number(slot)];
     target.photo='/api/library/'+path+'/photo/'+slot+'?v='+row.revision;
@@ -147,6 +152,11 @@ export async function libraryAPI(request,env){
     const owner=session?await accountKey(userId):null;
     const missing='존재하지 않거나 공유가 끝난 코스예요.';
     const db=env.DB;
+    if(area==='catalog'&&method==='GET'){
+      const row=await db.prepare("SELECT body FROM dt_records WHERE owner='public' AND kind='catalog' AND id='home'").bind().first();
+      const additions=await db.prepare("SELECT body FROM dt_records WHERE owner='public' AND kind='feature' ORDER BY updated DESC LIMIT 24").bind().all();
+      return libraryJSON({entries:row?JSON.parse(row.body).entries:[],additions:additions.results.map(r=>JSON.parse(r.body))});
+    }
     if(!area&&method==='GET'){
       if(!owner)return libraryJSON({account:null});
       checkLibrary(db&&env.BUCKET,'계정 저장소를 연결할 수 없어요.',503);
@@ -162,15 +172,17 @@ export async function libraryAPI(request,env){
     if(method!=='GET'){
       checkLibrary(!sharing&&origin===url.origin&&headers.get('x-datetrip-account')===owner,'계정이 바뀌었어요. 새로고침해 주세요.',403);
     }
+    if(area==='beta')return await betaAPI(request,env,owner,email,id,action);
     if(area==='plans'&&!action)return await plansAPI(request,db,owner,id);
     if(area==='bookmarks'&&id&&!action){
       checkLibrary(['PUT','DELETE'].includes(method),'지원하지 않는 요청이에요.',405);
-      checkLibrary(builtins.has(id)||uuidPattern.test(id));
+      const featured=/^feature-[a-f0-9-]{36}$/.test(id)&&await db.prepare("SELECT 1 FROM dt_records WHERE owner='public' AND kind='feature' AND id=?").bind(id).first();
+      checkLibrary(featured||builtins.has(id)||uuidPattern.test(id));
       if(method==='DELETE'){
         await db.prepare('DELETE FROM bookmarks WHERE owner=? AND course=?').bind(owner,id).run();
       }else{
         const row=await db.prepare('INSERT INTO bookmarks(owner,course,created) SELECT ?,?,? WHERE ?=1 OR EXISTS (SELECT 1 FROM courses WHERE owner=? AND id=?) ON CONFLICT(owner,course) DO UPDATE SET created=excluded.created RETURNING course')
-          .bind(owner,id,Date.now(),builtins.has(id)?1:0,owner,id).first();
+          .bind(owner,id,Date.now(),builtins.has(id)||featured?1:0,owner,id).first();
         checkLibrary(row,missing,404);
       }
       return libraryJSON({saved:method==='PUT'});
@@ -180,6 +192,10 @@ export async function libraryAPI(request,env){
       const row=sharing?await db.prepare('SELECT * FROM courses WHERE share_token=?').bind(id).first():
         await db.prepare('SELECT * FROM courses WHERE owner=? AND id=?').bind(owner,id).first();
       checkLibrary(row,missing,404);
+      if(sharing){
+        const policy=row.sharing?JSON.parse(row.sharing):{signed:true,photos:true};
+        checkLibrary((!policy.signed||owner)&&(!policy.expires||policy.expires>Date.now())&&(!action||policy.photos),missing,404);
+      }
       if(!action)return libraryJSON({course:presentCourse(row,sharing)});
       checkLibrary(action==='photo'&&slot&&JSON.parse(row.slots).includes(slot)&&url.searchParams.get('v')===String(row.revision),missing,404);
       const object=await env.BUCKET.get(pictureKey(row.photo_set,slot));
@@ -193,8 +209,10 @@ export async function libraryAPI(request,env){
     checkLibrary(Number.isSafeInteger(rev)&&rev>0);
     if(action==='share'&&['POST','DELETE'].includes(method)){
       const token=method==='POST'?crypto.randomUUID().replaceAll('-',''):null;
-      const row=await db.prepare('UPDATE courses SET share_token=? WHERE owner=? AND id=? AND revision=? AND share_token IS ? RETURNING *')
-        .bind(token,owner,id,rev,body.token??null).first();
+      const days=[1,7,30].includes(body.days)?body.days:7;
+      const policy=token?JSON.stringify({photos:body.photos===true,notes:body.notes===true,signed:body.signed!==false,expires:Date.now()+days*86400000}):null;
+      const row=await db.prepare('UPDATE courses SET share_token=?,sharing=? WHERE owner=? AND id=? AND revision=? AND share_token IS ? RETURNING *')
+        .bind(token,policy,owner,id,rev,body.token??null).first();
       checkLibrary(row,conflictMessage,409);
       return libraryJSON({course:presentCourse(row)});
     }
@@ -268,4 +286,117 @@ async function plansAPI(request,db,owner,id){
   }
   checkLibrary(row,rev?'다른 기기에서 여행이 변경됐어요. 새로고침 후 다시 시도해 주세요.':'여행은 계정당 200개까지 만들 수 있어요.',409);
   return libraryJSON({revision:row.revision});
+}
+// Production identity is supplied by the hosting gateway. Never trust roles from clients.
+const betaEvents=['open_course','save_course','new_plan','add_course','save_place','search','no_results','share','open_plan','ui_error'];
+const dayUTC=()=>new Date().toISOString().slice(0,10);
+async function countBeta(db,bucket,name){
+ return (await db.prepare('INSERT INTO dt_counters(bucket,name,n) VALUES(?,?,1) ON CONFLICT(bucket,name) DO UPDATE SET n=n+1 RETURNING n').bind(bucket,name).first()).n;
+}
+async function allowBeta(request,db,kind,max,total){
+ const minute=Math.floor(Date.now()/60000);
+ const actor=request.headers.get('oai-authenticated-user-id')||request.headers.get('cf-connecting-ip')||'guest';
+ const bucket='rate:'+minute;
+ const name=kind+':'+await accountKey(minute+'|'+actor);
+ if(await countBeta(db,bucket,name)>max)return false;
+ const n=await countBeta(db,bucket,kind);
+ if(n===1)await db.prepare("DELETE FROM dt_counters WHERE bucket LIKE 'rate:%' AND bucket<?").bind('rate:'+(minute-2)).run();
+ return n<=total;
+}
+async function betaCleanup(env){
+ const rows=(await env.DB.prepare('SELECT * FROM dt_cleanup LIMIT 50').bind().all()).results;
+ for(const row of rows){
+   const keys=JSON.parse(row.slots).map(slot=>pictureKey(row.photo_set,slot));
+   if(keys.length)await env.BUCKET.delete(keys);
+   await env.DB.prepare('DELETE FROM dt_cleanup WHERE photo_set=?').bind(row.photo_set).run();
+ }
+ return rows.length;
+}
+async function betaAPI(request,env,owner,email,action,id){
+ const db=env.DB,method=request.method,now=Date.now();
+ const admin=!!env.DATETRIP_ADMIN_EMAIL&&email.toLowerCase()===env.DATETRIP_ADMIN_EMAIL.toLowerCase();
+ const stmt=(sql,...values)=>db.prepare(sql).bind(...values);
+ const list=async(kind,user=owner)=>(await stmt('SELECT id,body,updated FROM dt_records WHERE owner=? AND kind=? ORDER BY updated DESC',user,kind).all()).results.map(r=>({...JSON.parse(r.body),id:r.id,updated:r.updated}));
+ const put=async(kind,key,obj,user=owner,max=500)=>{
+   const row=await stmt('INSERT INTO dt_records(owner,kind,id,body,updated) SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM dt_records WHERE owner=? AND kind=?)<? OR EXISTS(SELECT 1 FROM dt_records WHERE owner=? AND kind=? AND id=?) ON CONFLICT(owner,kind,id) DO UPDATE SET body=excluded.body,updated=excluded.updated RETURNING id',user,kind,key,JSON.stringify(obj),now,user,kind,max,user,kind,key).first();
+   checkLibrary(row,'보관 한도에 도달했어요. 기존 항목을 정리해 주세요.',409);
+ };
+ const out=()=>libraryJSON({ok:true});
+ if(method==='GET'&&action==='me')return libraryJSON({admin,places:await list('place'),profile:(await list('profile'))[0]||{},support:await list('help')});
+ if(method==='GET'&&action==='export'){
+   const rows=await stmt('SELECT details FROM plans WHERE owner=?',owner).all();
+   return libraryJSON({plans:rows.results.map(r=>JSON.parse(r.details))});
+ }
+ if(action==='admin'){
+   checkLibrary(admin,'운영자 전용이에요.',403);
+   if(method==='GET'){
+     const stats=await stmt("SELECT name,sum(n) AS n FROM dt_counters WHERE bucket>=? AND bucket NOT LIKE 'rate:%' GROUP BY name",new Date(now-6*86400000).toISOString().slice(0,10)).all();
+     const tickets=await stmt("SELECT id,body,updated FROM dt_records WHERE kind='help' ORDER BY updated DESC LIMIT 100").all();
+     return libraryJSON({stats:stats.results,tickets:tickets.results.map(r=>({...JSON.parse(r.body),id:r.id,updated:r.updated})),cleanup:(await stmt('SELECT count(*) AS n FROM dt_cleanup').first()).n});
+   }
+ }
+ checkLibrary(['POST','DELETE'].includes(method),'지원하지 않는 요청이에요.',405);
+ const b=await readLibraryBody(request);
+ checkLibrary(b&&typeof b==='object');
+ const text=(v,max,required=false)=>{checkLibrary(typeof v==='string'&&v.length<=max&&(!required||v.trim()),'입력 내용을 확인해 주세요.');return v.trim()};
+ if(action==='account'&&method==='DELETE'){
+   checkLibrary(b.confirm==='탈퇴합니다','확인 문구를 입력해 주세요.');
+   await db.batch([
+    stmt("INSERT OR IGNORE INTO dt_cleanup SELECT photo_set,slots FROM courses WHERE owner=? AND slots!='[]'",owner),
+    ...['courses','bookmarks','plans','dt_records'].map(table=>stmt('DELETE FROM '+table+' WHERE owner=?',owner))
+   ]);
+   try{await betaCleanup(env)}catch{console.warn('Pending media cleanup')}
+   return out();
+ }
+ if(action==='place'){
+   if(method==='DELETE'){
+     await stmt("DELETE FROM dt_records WHERE owner=? AND kind='place' AND id=?",owner,id).run();
+   }else{
+     const name=text(b.name,100,true),region=text(b.region,50),p=b.location;
+     let location=null;
+     if(p){
+       checkLibrary(Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.abs(p.x)<=180&&Math.abs(p.y)<=90);
+       location={name,address:text(p.address,300),x:p.x,y:p.y};
+     }
+     await put('place',await accountKey(JSON.stringify([name,location?.address||region])),{name,region,location});
+   }
+   return libraryJSON({places:await list('place')});
+ }
+ if(action==='profile'){
+   await put('profile','me',{nickname:text(b.nickname,24),analytics:b.analytics===true});return out();
+ }
+ if(action==='event'){
+   checkLibrary(betaEvents.includes(b.name));
+   if((await list('profile'))[0]?.analytics===true)await countBeta(db,dayUTC(),b.name);
+   return out();
+ }
+ if(action==='help'){
+   if(method==='DELETE')await stmt("DELETE FROM dt_records WHERE owner=? AND kind='help' AND id=?",owner,id).run();
+   else await put('help',crypto.randomUUID(),{message:text(b.message,800,true),reply:''},owner,20);
+   return out();
+ }
+ if(action==='admin'&&admin){
+   if(b.cleanup){await betaCleanup(env);return out()}
+   if(b.ticket){
+     const row=await stmt("UPDATE dt_records SET body=json_set(body,'$.reply',?),updated=? WHERE kind='help' AND id=? RETURNING id",text(b.reply,800,true),now,text(b.ticket,36)).first();
+     checkLibrary(row,'삭제된 문의예요.',404);return out();
+   }
+   if(b.feature){
+     const source=await stmt('SELECT details FROM courses WHERE owner=? AND id=?',owner,text(b.feature,50)).first();
+     checkLibrary(source,'내 코스를 선택해 주세요.',404);
+     const c=JSON.parse(source.details),key='feature-'+crypto.randomUUID();
+     const snapshot={id:key,title:c.title,region:c.region,tag:c.tag,desc:c.desc,duration:c.duration,image:c.image,
+       stops:c.stops.map(s=>({name:s.name,kind:s.kind,location:s.location,note:''})),legs:c.legs};
+     await put('feature',key,snapshot,'public',24);return out();
+   }
+   const added=new Set((await list('feature','public')).map(c=>c.id));
+   checkLibrary(Array.isArray(b.entries)&&b.entries.length<=30);
+   const entries=b.entries.map(e=>{
+     checkLibrary(e&&(builtins.has(e.id)||added.has(e.id)));
+     return {id:e.id,visible:e.visible===true,title:text(e.title,70),desc:text(e.desc,250)};
+   });
+   checkLibrary(new Set(entries.map(e=>e.id)).size===entries.length);
+   await put('catalog','home',{entries},'public');return out();
+ }
+ throw new LibraryError(404,'잘못된 요청이에요.');
 }

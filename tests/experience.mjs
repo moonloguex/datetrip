@@ -33,7 +33,7 @@ const initial=history.state;
 function go(hash,state=null){ctx.location.hash=hash;history.state=state;run('route()')}
 go('#trip/recommended-seongsu');
 assert.match(node('main').innerHTML,/서울숲카페거리/);
-assert.equal(node('main').innerHTML.match(/seoul-real.jpg/g).length,1);
+assert.equal(node('main').innerHTML.match(/seoul-real.jpg/g).length,2);
 assert.match(node('main').innerHTML,/Christian Bolz/);
 go('#');
 assert.equal(ctx.window.scrollY,491);

@@ -782,7 +782,7 @@ const recommended=[
         "note": "서호 건너편 2층에서 호수 쪽을 바라보며 디저트를 나눠요."
       }
     ],
-    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,490m, 43분. 식사와 카페 체류를 포함해 약 3시간 38분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 석촌호수 일대의 과거 모습입니다. kallerna · 2022 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,490m, 43분. 식사와 카페 체류를 포함해 약 3시간 38분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진 · 석촌호수 동호 · Christophe95 (2018) · CC BY-SA 4.0 · 크기 축소 및 JPEG 압축.",
     "legs": [
       {
         "mode": "도보",
@@ -823,14 +823,6 @@ const recommended=[
         "url": "https://place.map.kakao.com/7947003"
       },
       {
-        "label": "사진 원본 · kallerna",
-        "url": "https://commons.wikimedia.org/wiki/File:Lotte_World_day_view_10.jpg"
-      },
-      {
-        "label": "사진 이용 조건 · CC BY-SA 4.0",
-        "url": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
         "label": "카카오맵 · 피제리아라고",
         "url": "https://place.map.kakao.com/85237296"
       },
@@ -845,6 +837,14 @@ const recommended=[
       {
         "label": "카페이클립스 · 매장 정보",
         "url": "https://www.diningcode.com/profile.php?rid=xsz15Yw9CGAt"
+      },
+      {
+        "label": "사진 원본 · Christophe95",
+        "url": "https://commons.wikimedia.org/wiki/File:Seokchon_Lake.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -1326,7 +1326,7 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,235m, 23분. 식사와 카페 체류를 포함해 약 3시간 28분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 동대문디자인플라자의 과거 모습입니다. Eugene Lim · 2014 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,235m, 23분. 식사와 카페 체류를 포함해 약 3시간 28분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진 · 흥인지문 · Mark Froelich (2012) · CC BY-SA 3.0 · 크기 축소 및 JPEG 압축.",
     "legs": [
       {
         "mode": "도보",
@@ -1363,14 +1363,6 @@ const recommended=[
         "url": "https://place.map.kakao.com/8638884"
       },
       {
-        "label": "사진 원본 · Eugene Lim",
-        "url": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg"
-      },
-      {
-        "label": "사진 이용 조건 · CC BY 2.0",
-        "url": "https://creativecommons.org/licenses/by/2.0"
-      },
-      {
         "label": "카카오맵 · 대화정진짜해장국",
         "url": "https://place.map.kakao.com/8895765"
       },
@@ -1385,6 +1377,14 @@ const recommended=[
       {
         "label": "이스트만 · 매장 정보",
         "url": "https://www.diningcode.com/profile.php?rid=mfWvRkoq7B8H"
+      },
+      {
+        "label": "사진 원본 · Mark Froelich",
+        "url": "https://commons.wikimedia.org/wiki/File:Heunginjimun_Gate,_Seoul,_South_Korea.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },
@@ -1730,7 +1730,7 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,256m, 38분. 식사와 카페 체류를 포함해 약 4시간 43분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 국립중앙박물관의 과거 모습입니다. Richard Mortel · 2018 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,256m, 38분. 식사와 카페 체류를 포함해 약 4시간 43분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진 · 국립중앙박물관 거울못 · Richard Mortel (2018) · CC BY 2.0 · 크기 축소 및 JPEG 압축.",
     "legs": [
       {
         "mode": "도보",
@@ -1771,14 +1771,6 @@ const recommended=[
         "url": "https://place.map.kakao.com/8471638"
       },
       {
-        "label": "사진 원본 · Richard Mortel",
-        "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea,_Seoul_(2)_(40236586235).jpg"
-      },
-      {
-        "label": "사진 이용 조건 · CC BY 2.0",
-        "url": "https://creativecommons.org/licenses/by/2.0"
-      },
-      {
         "label": "카카오맵 · 스즈란테이 이촌점",
         "url": "https://place.map.kakao.com/16558563"
       },
@@ -1793,6 +1785,14 @@ const recommended=[
       {
         "label": "투썸플레이스 국립중앙박물관3점 · 매장 정보",
         "url": "https://www.diningcode.com/profile.php?rid=ixgf2oQFFNgX"
+      },
+      {
+        "label": "사진 원본 · Richard Mortel",
+        "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea,_Seoul_(2)_(40236586235).jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
   },
@@ -1866,7 +1866,7 @@ const recommended=[
         "note": "문화비축기지 T6에서 커피를 마셔요. 대관 행사나 휴관으로 출입이 제한될 수 있어요."
       }
     ],
-    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 4,253m, 80분. 식사와 카페 체류를 포함해 약 4시간 55분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 월드컵공원 일대의 과거 모습입니다. Vanessaliam · 2013 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 4,253m, 80분. 식사와 카페 체류를 포함해 약 4시간 55분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진 · 평화의공원 · Vanessaliam (2013) · CC BY-SA 3.0 · 크기 축소 및 JPEG 압축.",
     "legs": [
       {
         "mode": "도보",
@@ -1907,14 +1907,6 @@ const recommended=[
         "url": "https://place.map.kakao.com/27459153"
       },
       {
-        "label": "사진 원본 · Vanessaliam",
-        "url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg"
-      },
-      {
-        "label": "사진 이용 조건 · CC BY-SA 3.0",
-        "url": "https://creativecommons.org/licenses/by-sa/3.0"
-      },
-      {
         "label": "카카오맵 · 니뽕내뽕 상암월드컵점",
         "url": "https://place.map.kakao.com/824974012"
       },
@@ -1929,6 +1921,14 @@ const recommended=[
       {
         "label": "카페탱크6 · 매장 정보",
         "url": "https://www.diningcode.com/profile.php?rid=eBgqpsPyVa03"
+      },
+      {
+        "label": "사진 원본 · Vanessaliam",
+        "url": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },
@@ -2678,7 +2678,7 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,903m, 31분. 식사와 카페 체류를 포함해 약 4시간 46분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 봉은사에서 본 코엑스의 과거 모습입니다. Marcin Białek · 2010 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,903m, 31분. 식사와 카페 체류를 포함해 약 4시간 46분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진 · 봉은사 · Gaël Chardon (2008) · CC BY-SA 2.0 · 크기 축소 및 JPEG 압축.",
     "legs": [
       {
         "mode": "도보",
@@ -2723,14 +2723,6 @@ const recommended=[
         "url": "https://place.map.kakao.com/12860036"
       },
       {
-        "label": "사진 원본 · Marcin Białek",
-        "url": "https://commons.wikimedia.org/wiki/File:COEX_as_seen_from_Bongeunsa_temple.jpg"
-      },
-      {
-        "label": "사진 이용 조건 · CC BY-SA 4.0",
-        "url": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
         "label": "카카오맵 · 솥내음 스타필드 코엑스몰",
         "url": "https://place.map.kakao.com/710342577"
       },
@@ -2745,6 +2737,14 @@ const recommended=[
       {
         "label": "%아라비카 코엑스점 · 매장 정보",
         "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN202209081415288625.do"
+      },
+      {
+        "label": "사진 원본 · Gaël Chardon",
+        "url": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Bongeunsa-04.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     ]
   },
@@ -2954,7 +2954,7 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,642m, 45분. 식사와 카페 체류를 포함해 약 3시간 40분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 청계천의 과거 모습입니다. Basile Morin · 2024 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,642m, 45분. 식사와 카페 체류를 포함해 약 3시간 40분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진 · 청계광장 · 서울관광재단 (2022) · KOGL Type 1 · 크기 축소 및 JPEG 압축.",
     "legs": [
       {
         "mode": "도보",
@@ -2995,14 +2995,6 @@ const recommended=[
         "url": "https://place.map.kakao.com/27383851"
       },
       {
-        "label": "사진 원본 · Basile Morin",
-        "url": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg"
-      },
-      {
-        "label": "사진 이용 조건 · CC BY-SA 4.0",
-        "url": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
         "label": "카카오맵 · 무교동북어국집",
         "url": "https://place.map.kakao.com/11064200"
       },
@@ -3017,6 +3009,14 @@ const recommended=[
       {
         "label": "호랑이 · 매장 정보",
         "url": "https://www.diningcode.com/profile.php?rid=ocEeIojJ0jDE"
+      },
+      {
+        "label": "사진 원본 · 서울관광재단",
+        "url": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_Stream_in_sunset.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · KOGL Type 1",
+        "url": "https://www.kogl.or.kr/info/license.do?lCode=1"
       }
     ]
   },
@@ -3626,7 +3626,7 @@ const recommended=[
         "note": "서문에서 산성 마을 쪽으로 내려와 따뜻한 음료로 쉬어요. 해 지기 전에 하산하세요."
       }
     ],
-    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,991m, 65분. 식사와 카페 체류를 포함해 약 4시간 30분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 남한산성 행궁의 과거 모습입니다. Khitai (a flickr user) · 2002 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,991m, 65분. 식사와 카페 체류를 포함해 약 4시간 30분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진 · 남한산성 행궁 · Jocelyndurrey (2015) · CC BY-SA 4.0 · 크기 축소 및 JPEG 압축.",
     "legs": [
       {
         "mode": "도보",
@@ -3667,14 +3667,6 @@ const recommended=[
         "url": "https://place.map.kakao.com/11308262"
       },
       {
-        "label": "사진 원본 · Khitai (a flickr user)",
-        "url": "https://commons.wikimedia.org/wiki/File:Khitai5.jpg"
-      },
-      {
-        "label": "사진 이용 조건 · CC BY-SA 2.0",
-        "url": "https://creativecommons.org/licenses/by-sa/2.0"
-      },
-      {
         "label": "카카오맵 · 두부공방",
         "url": "https://place.map.kakao.com/24875811"
       },
@@ -3689,6 +3681,14 @@ const recommended=[
       {
         "label": "카페 작은 숲 · 매장 정보",
         "url": "https://www.tabling.co.kr/place/677cd21566de5f06988910ad"
+      },
+      {
+        "label": "사진 원본 · Jocelyndurrey",
+        "url": "https://commons.wikimedia.org/wiki/File:%EC%99%B8%ED%96%89%EC%A0%84_(5).jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -4107,32 +4107,691 @@ const coverCredits=new Map([
   [recommended[2],{"url":"/assets/deoksu-real.jpg","author":"Mobius6","year":2024,"license":"CC BY 4.0","subject":"덕수궁","index":1}],
   [recommended[3],{"url":"/assets/palace-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":1,"subject":"경복궁 광화문"}],
   [recommended[4],{"url":"/assets/songdo-real.jpg","author":"José Carioca","year":"2021","license":"CC BY-SA 4.0","index":1,"subject":"송도센트럴파크"}],
-  [recommended[5],{"url":"/assets/jamsil-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":1,"subject":"석촌호수 일대"}],
+  [recommended[5],{"url":"/assets/place-27212955.jpg","author":"Christophe95","year":"2018","license":"CC BY-SA 4.0","index":1,"subject":"석촌호수 동호"}],
   [recommended[6],{"url":"/assets/suwon-real.jpg","author":"잉여빵","year":"2011","license":"CC BY-SA 3.0","index":1,"subject":"화성행궁"}],
   [recommended[7],{"url":"/assets/anguk-real.jpg","author":"Jordan Wooley","year":"2008","license":"CC BY-SA 2.0","index":0,"subject":"창덕궁"}],
   [recommended[8],{"url":"/assets/incheon-real.jpg","author":"Mobius6","year":"2023","license":"CC BY-SA 4.0","index":0,"subject":"인천차이나타운"}],
-  [recommended[9],{"url":"/assets/ddp-real.jpg","author":"Eugene Lim","year":"2014","license":"CC BY 2.0","index":1,"subject":"동대문디자인플라자"}],
+  [recommended[9],{"url":"/assets/place-8638884.jpg","author":"Mark Froelich","year":"2012","license":"CC BY-SA 3.0","index":4,"subject":"흥인지문"}],
   [recommended[10],{"url":"/assets/olympic-real.jpg","author":"Asfreeas","year":"2013","license":"CC BY-SA 3.0","index":3,"subject":"한성백제박물관"}],
   [recommended[11],{"url":"/assets/ilsan-real.jpg","author":"travel oriented","year":"2013","license":"CC BY-SA 2.0","index":0,"subject":"일산호수공원"}],
-  [recommended[12],{"url":"/assets/ichon-real.jpg","author":"Richard Mortel","year":"2018","license":"CC BY 2.0","index":1,"subject":"국립중앙박물관"}],
-  [recommended[13],{"url":"/assets/mapo-real.jpg","author":"Vanessaliam","year":"2013","license":"CC BY-SA 3.0","index":1,"subject":"월드컵공원 일대"}],
+  [recommended[12],{"url":"/assets/ichon-real.jpg","author":"Richard Mortel","year":"2018","license":"CC BY 2.0","index":3,"subject":"국립중앙박물관 거울못"}],
+  [recommended[13],{"url":"/assets/place-8130030.jpg","author":"Vanessaliam","year":"2013","license":"CC BY-SA 3.0","index":1,"subject":"평화의공원"}],
   [recommended[14],{"url":"/assets/gwacheon-real.jpg","author":"Isaac Crumm","year":"2006","license":"Public domain","index":3,"subject":"서울대공원 장미원"}],
   [recommended[15],{"url":"/assets/namsan-real.jpg","author":"Pectus Solentis","year":"2009","license":"CC BY-SA 2.0 kr","index":1,"subject":"남산도서관"}],
   [recommended[16],{"url":"/assets/yeouido-real.jpg","author":"Wpcpey","year":"2016","license":"CC BY 4.0","index":0,"subject":"여의도공원"}],
   [recommended[17],{"url":"/assets/paju-real.jpg","author":"Rbtjd0201","year":"2008","license":"Public domain","index":0,"subject":"임진각관광지"}],
   [recommended[18],{"url":"/assets/hyehwa-real.jpg","author":"서울연구원","year":"2020","license":"CC BY 4.0","index":1,"subject":"마로니에공원"}],
-  [recommended[19],{"url":"/assets/coex-real.jpg","author":"Marcin Białek","year":"2010","license":"CC BY-SA 4.0","index":0,"subject":"봉은사에서 본 코엑스"}],
+  [recommended[19],{"url":"/assets/place-8373155.jpg","author":"Gaël Chardon","year":"2008","license":"CC BY-SA 2.0","index":0,"subject":"봉은사"}],
   [recommended[20],{"url":"/assets/bucheon-real.jpg","author":"hyolee2","year":"2014","license":"CC BY-SA 3.0","index":4,"subject":"한국만화박물관"}],
-  [recommended[21],{"url":"/assets/cheonggye-real.jpg","author":"Basile Morin","year":"2024","license":"CC BY-SA 4.0","index":0,"subject":"청계천"}],
+  [recommended[21],{"url":"/assets/place-11512319.jpg","author":"서울관광재단","year":"2022","license":"KOGL Type 1","index":0,"subject":"청계광장"}],
   [recommended[22],{"url":"/assets/magok-real.jpg","author":"Saewon108","year":"2019","license":"CC BY-SA 4.0","index":0,"subject":"서울식물원 주제원"}],
   [recommended[23],{"url":"/assets/bundang-real.jpg","author":"Jfranklee","year":"2007","license":"Public domain","index":0,"subject":"분당중앙공원"}],
   [recommended[24],{"url":"/assets/seonyu-real.jpg","author":"Nesnad","year":"2005","license":"CC BY 4.0","index":2,"subject":"선유교"}],
   [recommended[25],{"url":"/assets/jongno-real.jpg","author":"Francisco Anzola","year":"2007","license":"CC BY 2.0","index":0,"subject":"조계사"}],
-  [recommended[26],{"url":"/assets/namhan-real.jpg","author":"Khitai (a flickr user)","year":"2002","license":"CC BY-SA 2.0","index":1,"subject":"남한산성 행궁"}],
+  [recommended[26],{"url":"/assets/place-8226318.jpg","author":"Jocelyndurrey","year":"2015","license":"CC BY-SA 4.0","index":1,"subject":"남한산성 행궁"}],
   [recommended[27],{"url":"/assets/children-real.jpg","author":"Integral","year":"2011","license":"CC BY-SA 3.0","index":1,"subject":"서울어린이대공원 정문"}],
   [recommended[28],{"url":"/assets/seodaemun-real.jpg","author":"Rtflakfizer","year":"2016","license":"CC BY-SA 4.0","index":1,"subject":"독립문"}],
   [recommended[29],{"url":"/assets/koreanfolk-real.jpg","author":"Isaac Crumm at English Wikipedia","year":"2006","license":"Public domain","index":1,"subject":"한국민속촌"}]
 ]);
+const placePhotos={
+  "7834307": {
+    "url": "/assets/seodaemun-real.jpg",
+    "author": "Rtflakfizer",
+    "year": "2016",
+    "title": "File:Seodaemun Monument, Seoul.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seodaemun_Monument,_Seoul.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "7936297": {
+    "url": "/assets/place-7936297.jpg",
+    "title": "File:서대문 형무소 전경.jpg",
+    "author": "WaffenSS",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EB%8C%80%EB%AC%B8_%ED%98%95%EB%AC%B4%EC%86%8C_%EC%A0%84%EA%B2%BD.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": "2008"
+  },
+  "7944676": {
+    "url": "/assets/seonyu-real.jpg",
+    "author": "Nesnad",
+    "year": "2005",
+    "title": "File:Seonyudo Park - historical - 2005 June 6 various - 04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seonyudo_Park_-_historical_-_2005_June_6_various_-_04.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "7947003": {
+    "url": "/assets/place-7947003.jpg",
+    "title": "File:20250409 석촌호수공원 6.jpg",
+    "author": "Striker9498",
+    "source": "https://commons.wikimedia.org/wiki/File:20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_6.jpg",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "year": "2025"
+  },
+  "7965620": {
+    "url": "/assets/place-7965620.jpg",
+    "title": "File:수어장대전경.jpg",
+    "author": "Black207",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%88%98%EC%96%B4%EC%9E%A5%EB%8C%80%EC%A0%84%EA%B2%BD.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2015"
+  },
+  "7984319": {
+    "url": "/assets/place-7984319.jpg",
+    "title": "File:Seoul-Insadong-Ssamzie Market-01.jpg",
+    "author": "Gaël Chardon from Paris, France",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul-Insadong-Ssamzie_Market-01.jpg",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "year": "2008"
+  },
+  "8055098": {
+    "url": "/assets/paju-real.jpg",
+    "author": "Rbtjd0201",
+    "year": "2008",
+    "title": "File:Imjingak 001.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Imjingak_001.jpg",
+    "license": "Public domain",
+    "terms": "https://commons.wikimedia.org/wiki/File:Imjingak_001.jpg"
+  },
+  "8128836": {
+    "url": "/assets/tongin-real.jpg",
+    "author": "Luvepoli",
+    "year": 2015,
+    "title": "File:Lunch cafe in Tongin Market.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lunch_cafe_in_Tongin_Market.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "8128910": {
+    "url": "/assets/place-8128910.jpg",
+    "title": "File:Haneul-Park.jpg",
+    "author": "Vanessaliam",
+    "source": "https://commons.wikimedia.org/wiki/File:Haneul-Park.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": "2013"
+  },
+  "8130030": {
+    "url": "/assets/place-8130030.jpg",
+    "title": "File:Pyeonghwa (Peace) Park.jpg",
+    "author": "Vanessaliam",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": "2013"
+  },
+  "8135083": {
+    "url": "/assets/koreanfolk-real.jpg",
+    "author": "Isaac Crumm at English Wikipedia",
+    "year": "2006",
+    "title": "File:TightropewalkerKoreanFolkVillage.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TightropewalkerKoreanFolkVillage.jpg",
+    "license": "Public domain",
+    "terms": "https://commons.wikimedia.org/wiki/File:TightropewalkerKoreanFolkVillage.jpg"
+  },
+  "8143124": {
+    "url": "/assets/place-8143124.jpg",
+    "title": "File:Tree and Snow (나무와 눈) - panoramio.jpg",
+    "author": "골뱅이",
+    "source": "https://commons.wikimedia.org/wiki/File:Tree_and_Snow_(%EB%82%98%EB%AC%B4%EC%99%80_%EB%88%88)_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": "2010"
+  },
+  "8175657": {
+    "url": "/assets/suwon-real.jpg",
+    "author": "잉여빵",
+    "year": "2011",
+    "title": "File:화성행궁 팔달산에서.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%84%B1%ED%96%89%EA%B6%81_%ED%8C%94%EB%8B%AC%EC%82%B0%EC%97%90%EC%84%9C.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "8183302": {
+    "url": "/assets/place-8183302.jpg",
+    "title": "File:황새울공원 (7).jpg",
+    "author": "Jocelyndurrey",
+    "source": "https://commons.wikimedia.org/wiki/File:%ED%99%A9%EC%83%88%EC%9A%B8%EA%B3%B5%EC%9B%90_(7).jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2015"
+  },
+  "8190998": {
+    "url": "/assets/ichon-real.jpg",
+    "author": "Richard Mortel",
+    "year": "2018",
+    "title": "File:National Museum of Korea, Seoul (2) (40236586235).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea,_Seoul_(2)_(40236586235).jpg",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "8193961": {
+    "url": "/assets/place-8193961.jpg",
+    "title": "File:Nightview of the Gwanghwamun Square 2024.jpg",
+    "author": "서울관광재단",
+    "source": "https://commons.wikimedia.org/wiki/File:Nightview_of_the_Gwanghwamun_Square_2024.jpg",
+    "license": "KOGL Type 1",
+    "terms": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "year": "2024"
+  },
+  "8214304": {
+    "url": "/assets/place-8214304.jpg",
+    "title": "File:National Palace Museum of Korea 20240409 004.jpg",
+    "author": "Mobius6",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Palace_Museum_of_Korea_20240409_004.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "year": "2024"
+  },
+  "8218715": {
+    "url": "/assets/place-8218715.jpg",
+    "title": "File:국립현대미술관-야외.jpg",
+    "author": "쟈본",
+    "source": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80-%EC%95%BC%EC%99%B8.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "year": "2006"
+  },
+  "8226318": {
+    "url": "/assets/place-8226318.jpg",
+    "title": "File:외행전 (5).jpg",
+    "author": "Jocelyndurrey",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%99%B8%ED%96%89%EC%A0%84_(5).jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2015"
+  },
+  "8253524": {
+    "url": "/assets/place-8253524.jpg",
+    "title": "File:View of Jongno-gu from Naksan.JPG",
+    "author": "오모군",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Jongno-gu_from_Naksan.JPG",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "year": "2015"
+  },
+  "8373155": {
+    "url": "/assets/place-8373155.jpg",
+    "title": "File:Korea-Seoul-Bongeunsa-04.jpg",
+    "author": "Gaël Chardon",
+    "source": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Bongeunsa-04.jpg",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "year": "2008"
+  },
+  "8465462": {
+    "url": "/assets/place-8465462.jpg",
+    "title": "File:Norak-dang, Unhyeongung - Seoul, Korea.JPG",
+    "author": "Daderot.",
+    "source": "https://commons.wikimedia.org/wiki/File:Norak-dang,_Unhyeongung_-_Seoul,_Korea.JPG",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "year": "2006"
+  },
+  "8471638": {
+    "url": "/assets/place-8471638.jpg",
+    "title": "File:Korea Yongsan Family Park 20140421 01 (13939732142).jpg",
+    "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+    "source": "https://commons.wikimedia.org/wiki/File:Korea_Yongsan_Family_Park_20140421_01_(13939732142).jpg",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "year": "2014"
+  },
+  "8638884": {
+    "url": "/assets/place-8638884.jpg",
+    "title": "File:Heunginjimun Gate, Seoul, South Korea.jpg",
+    "author": "Mark Froelich",
+    "source": "https://commons.wikimedia.org/wiki/File:Heunginjimun_Gate,_Seoul,_South_Korea.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": "2012"
+  },
+  "8830150": {
+    "url": "/assets/place-8830150.jpg",
+    "title": "File:2026년 3월 2일에 찍은 국립중앙박물관 전경.jpg",
+    "author": "Charcoalchoe25",
+    "source": "https://commons.wikimedia.org/wiki/File:2026%EB%85%84_3%EC%9B%94_2%EC%9D%BC%EC%97%90_%EC%B0%8D%EC%9D%80_%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80_%EC%A0%84%EA%B2%BD.jpg",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "year": "2026"
+  },
+  "10159904": {
+    "url": "/assets/place-10159904.jpg",
+    "title": "File:Aram Art Gallery.JPG",
+    "author": "hyolee2",
+    "source": "https://commons.wikimedia.org/wiki/File:Aram_Art_Gallery.JPG",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": ""
+  },
+  "10305191": {
+    "url": "/assets/deoksu-real.jpg",
+    "author": "Mobius6",
+    "year": 2024,
+    "title": "File:Deoksugung Palace 20240409 001.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace_20240409_001.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "10353868": {
+    "url": "/assets/hyehwa-real.jpg",
+    "author": "서울연구원",
+    "year": "2020",
+    "title": "File:마로니에공원.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%A7%88%EB%A1%9C%EB%8B%88%EC%97%90%EA%B3%B5%EC%9B%90.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "10495717": {
+    "url": "/assets/place-10495717.jpg",
+    "title": "File:서대문독립공원의 모습.jpg",
+    "author": "유자차",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EA%B3%B5%EC%9B%90%EC%9D%98_%EB%AA%A8%EC%8A%B5.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2018"
+  },
+  "10507051": {
+    "url": "/assets/place-10507051.jpg",
+    "title": "File:Seoul Museum of Art (2014).jpg",
+    "author": "Seoul Institute",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul_Museum_of_Art_(2014).jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "year": "2014"
+  },
+  "10771162": {
+    "url": "/assets/anguk-real.jpg",
+    "author": "Jordan Wooley",
+    "year": "2008",
+    "title": "File:Changdeokgung-Injeongjeon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Changdeokgung-Injeongjeon.jpg",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "11106477": {
+    "url": "/assets/place-11106477.jpg",
+    "title": "File:안중근의사기념관 사진.jpg",
+    "author": "유상혀니",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%95%88%EC%A4%91%EA%B7%BC%EC%9D%98%EC%82%AC%EA%B8%B0%EB%85%90%EA%B4%80_%EC%82%AC%EC%A7%84.jpg",
+    "license": "CC BY 2.0 kr",
+    "terms": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+    "year": "2019"
+  },
+  "11127467": {
+    "url": "/assets/place-11127467.jpg",
+    "title": "File:Cactus garden ILSan lake - panoramio.jpg",
+    "author": "kykoh",
+    "source": "https://commons.wikimedia.org/wiki/File:Cactus_garden_ILSan_lake_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "year": "2011"
+  },
+  "11308262": {
+    "url": "/assets/place-11308262.jpg",
+    "title": "File:Korea-Namhansanseong-07.jpg",
+    "author": "Steve46814 (talk)",
+    "source": "https://commons.wikimedia.org/wiki/File:Korea-Namhansanseong-07.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": "2008"
+  },
+  "11331488": {
+    "url": "/assets/seoul-real.jpg",
+    "author": "Christian Bolz",
+    "year": 2013,
+    "title": "File:Seoul Forest 서울숲.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul_Forest_서울숲.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "11356267": {
+    "url": "/assets/bucheon-real.jpg",
+    "author": "hyolee2",
+    "year": "2014",
+    "title": "File:Korea Manhwa Museum.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Korea_Manhwa_Museum.JPG",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "11358098": {
+    "url": "/assets/yeouido-real.jpg",
+    "author": "Wpcpey",
+    "year": "2016",
+    "title": "File:Yeouido Park Pond 201604.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yeouido_Park_Pond_201604.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "11387143": {
+    "url": "/assets/place-11387143.jpg",
+    "title": "File:2009-01-24 - North Side of Hwahongmun.JPG",
+    "author": "Jpbarrass",
+    "source": "https://commons.wikimedia.org/wiki/File:2009-01-24_-_North_Side_of_Hwahongmun.JPG",
+    "license": "Public domain",
+    "terms": "https://commons.wikimedia.org/wiki/File:2009-01-24_-_North_Side_of_Hwahongmun.JPG",
+    "year": "2009"
+  },
+  "11512319": {
+    "url": "/assets/place-11512319.jpg",
+    "title": "File:Cheonggyecheon Stream in sunset.jpg",
+    "author": "서울관광재단",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_Stream_in_sunset.jpg",
+    "license": "KOGL Type 1",
+    "terms": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "year": "2022"
+  },
+  "12678223": {
+    "url": "/assets/gwacheon-real.jpg",
+    "author": "Isaac Crumm",
+    "year": "2006",
+    "title": "File:SeoulGrandParkRoseGardenPainter.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:SeoulGrandParkRoseGardenPainter.jpg",
+    "license": "Public domain",
+    "terms": "https://commons.wikimedia.org/wiki/File:SeoulGrandParkRoseGardenPainter.jpg"
+  },
+  "12706268": {
+    "url": "/assets/incheon-real.jpg",
+    "author": "Mobius6",
+    "year": "2023",
+    "title": "File:Chinatown, incheon 20230430 002.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinatown,_incheon_20230430_002.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "12860036": {
+    "url": "/assets/place-12860036.jpg",
+    "title": "File:COEX Aqurium 2016.jpg",
+    "author": "Wpcpey",
+    "source": "https://commons.wikimedia.org/wiki/File:COEX_Aqurium_2016.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2016"
+  },
+  "12960848": {
+    "url": "/assets/place-12960848.jpg",
+    "title": "File:구인천일본제일은행지점2026.jpg",
+    "author": "皓月旗",
+    "source": "https://commons.wikimedia.org/wiki/File:%EA%B5%AC%EC%9D%B8%EC%B2%9C%EC%9D%BC%EB%B3%B8%EC%A0%9C%EC%9D%BC%EC%9D%80%ED%96%89%EC%A7%80%EC%A0%902026.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "year": "2026"
+  },
+  "13577707": {
+    "url": "/assets/songdo-real.jpg",
+    "author": "José Carioca",
+    "year": "2021",
+    "title": "File:Songdo Central Park in 2021.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Songdo_Central_Park_in_2021.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "14876832": {
+    "url": "/assets/jongno-real.jpg",
+    "author": "Francisco Anzola",
+    "year": "2007",
+    "title": "File:Jogyesa Temple (1509839597).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jogyesa_Temple_(1509839597).jpg",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "15163099": {
+    "url": "/assets/place-15163099.jpg",
+    "title": "File:광통교 (2015).jpg",
+    "author": "문화재청",
+    "source": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%86%B5%EA%B5%90_(2015).jpg",
+    "license": "KOGL Type 1",
+    "terms": "https://www.kogl.or.kr/info/license.do?lCode=1",
+    "year": "2015"
+  },
+  "17163566": {
+    "url": "/assets/place-17163566.jpg",
+    "title": "File:Seonyudo Park.jpg",
+    "author": "traveloriented",
+    "source": "https://commons.wikimedia.org/wiki/File:Seonyudo_Park.jpg",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "year": "2014"
+  },
+  "17556470": {
+    "url": "/assets/place-17556470.jpg",
+    "title": "File:Grant's zebra in Seoul Children's Park.jpg",
+    "author": "Handan99",
+    "source": "https://commons.wikimedia.org/wiki/File:Grant%27s_zebra_in_Seoul_Children%27s_Park.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2015"
+  },
+  "17580554": {
+    "url": "/assets/place-17580554.jpg",
+    "title": "File:Local Government Office.jpg",
+    "author": "AnbyG",
+    "source": "https://commons.wikimedia.org/wiki/File:Local_Government_Office.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2019"
+  },
+  "17806970": {
+    "url": "/assets/namsan-real.jpg",
+    "author": "Pectus Solentis",
+    "year": "2009",
+    "title": "File:남산도서관 전경.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%82%A8%EC%82%B0%EB%8F%84%EC%84%9C%EA%B4%80_%EC%A0%84%EA%B2%BD.jpg",
+    "license": "CC BY-SA 2.0 kr",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+  },
+  "17924712": {
+    "url": "/assets/place-17924712.jpg",
+    "title": "File:Hanriver in Seoul.jpg",
+    "author": "Jeong seolah",
+    "source": "https://commons.wikimedia.org/wiki/File:Hanriver_in_Seoul.jpg",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "year": "2024"
+  },
+  "18164729": {
+    "url": "/assets/children-real.jpg",
+    "author": "Integral",
+    "year": "2011",
+    "title": "File:Seoul Childrens Grand Park Main Gate.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul_Childrens_Grand_Park_Main_Gate.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "18619553": {
+    "url": "/assets/palace-real.jpg",
+    "author": "kallerna",
+    "year": "2022",
+    "title": "File:Gwanghwamun from National Museum of Korean Contemporary History.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_from_National_Museum_of_Korean_Contemporary_History.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "19529404": {
+    "url": "/assets/place-19529404.jpg",
+    "title": "File:Jjajangmyeon Museum, 2013.jpg",
+    "author": "PuzzletChung",
+    "source": "https://commons.wikimedia.org/wiki/File:Jjajangmyeon_Museum,_2013.jpg",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "year": "2013"
+  },
+  "20560529": {
+    "url": "/assets/olympic-real.jpg",
+    "author": "Asfreeas",
+    "year": "2013",
+    "title": "File:Seoul Baekje Museum front side2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul_Baekje_Museum_front_side2.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "21385097": {
+    "url": "/assets/bundang-real.jpg",
+    "author": "Jfranklee",
+    "year": "2007",
+    "title": "File:Bundang Central Park.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Bundang_Central_Park.JPG",
+    "license": "Public domain",
+    "terms": "https://commons.wikimedia.org/wiki/File:Bundang_Central_Park.JPG"
+  },
+  "21631695": {
+    "url": "/assets/place-21631695.jpg",
+    "title": "File:Park No-su Art Museum.jpg",
+    "author": "Jjw",
+    "source": "https://commons.wikimedia.org/wiki/File:Park_No-su_Art_Museum.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2016"
+  },
+  "23209304": {
+    "url": "/assets/place-23209304.jpg",
+    "title": "File:Jeongdong-gil (정동길), One of the most popular pedestrian alleys in Seoul by the lovers.jpg",
+    "author": "Joongwon Lee - SKKU DOA",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeongdong-gil_(%EC%A0%95%EB%8F%99%EA%B8%B8),_One_of_the_most_popular_pedestrian_alleys_in_Seoul_by_the_lovers.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2019"
+  },
+  "24725293": {
+    "url": "/assets/place-24725293.jpg",
+    "title": "File:Imun Seolnongtang 01.jpg",
+    "author": "Seefooddiet",
+    "source": "https://commons.wikimedia.org/wiki/File:Imun_Seolnongtang_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2024"
+  },
+  "25049860": {
+    "url": "/assets/place-25049860.jpg",
+    "title": "File:아름다운 방화수류정.jpg",
+    "author": "Seungh",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EB%B0%A9%ED%99%94%EC%88%98%EB%A5%98%EC%A0%95.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2017"
+  },
+  "26298671": {
+    "url": "/assets/ilsan-real.jpg",
+    "author": "travel oriented",
+    "year": "2013",
+    "title": "File:Goyang Lake Park.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Goyang_Lake_Park.jpg",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "26545925": {
+    "url": "/assets/place-26545925.jpg",
+    "title": "File:Malbok Tosokchon Samgyetang 03.jpg",
+    "author": "Korea.net / Jeon Han",
+    "source": "https://commons.wikimedia.org/wiki/File:Malbok_Tosokchon_Samgyetang_03.jpg",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+    "year": "2016"
+  },
+  "26934379": {
+    "url": "/assets/place-26934379.jpg",
+    "title": "File:Autumn Seoul Olympic Park.jpg",
+    "author": "Ziggymaster",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_Seoul_Olympic_Park.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+    "year": "2003"
+  },
+  "27179264": {
+    "url": "/assets/place-27179264.jpg",
+    "title": "File:Imjingak pyunghwanuri.jpg",
+    "author": "한국문화관광연구원",
+    "source": "https://commons.wikimedia.org/wiki/File:Imjingak_pyunghwanuri.jpg",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "year": "2015"
+  },
+  "27212955": {
+    "url": "/assets/place-27212955.jpg",
+    "title": "File:Seokchon Lake.jpg",
+    "author": "Christophe95",
+    "source": "https://commons.wikimedia.org/wiki/File:Seokchon_Lake.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2018"
+  },
+  "27383851": {
+    "url": "/assets/place-27383851.jpg",
+    "title": "File:Gwangjangmarket mainentrance.jpg",
+    "author": "Jocelyndurrey",
+    "source": "https://commons.wikimedia.org/wiki/File:Gwangjangmarket_mainentrance.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2015"
+  },
+  "27459153": {
+    "url": "/assets/place-27459153.jpg",
+    "title": "File:문화비축기지 T1.jpg",
+    "author": "베르니사주",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%AC%B8%ED%99%94%EB%B9%84%EC%B6%95%EA%B8%B0%EC%A7%80_T1.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0",
+    "year": "2026"
+  },
+  "551924482": {
+    "url": "/assets/place-551924482.jpg",
+    "title": "File:Igansumun Gate.JPG",
+    "author": "오모군",
+    "source": "https://commons.wikimedia.org/wiki/File:Igansumun_Gate.JPG",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "year": "2015"
+  },
+  "1128989913": {
+    "url": "/assets/place-1128989913.jpg",
+    "title": "File:성수동 260523 06.jpg",
+    "author": "Aspere",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%84%B1%EC%88%98%EB%8F%99_260523_06.jpg",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "year": "2026"
+  },
+  "1326171540": {
+    "url": "/assets/place-1326171540.jpg",
+    "title": "File:수내동 가옥 (1).jpg",
+    "author": "Jocelyndurrey",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%88%98%EB%82%B4%EB%8F%99_%EA%B0%80%EC%98%A5_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2015"
+  },
+  "1811870430": {
+    "url": "/assets/place-1811870430.jpg",
+    "title": "File:Seoul Museum of Korean Folk Music.jpg",
+    "author": "오모군",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul_Museum_of_Korean_Folk_Music.jpg",
+    "license": "CC BY 3.0",
+    "terms": "https://creativecommons.org/licenses/by/3.0",
+    "year": "2019"
+  },
+  "2034985788": {
+    "url": "/assets/magok-real.jpg",
+    "author": "Saewon108",
+    "year": "2019",
+    "title": "File:서울식물원.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "2104663194": {
+    "url": "/assets/place-2104663194.jpg",
+    "title": "File:별마당도서관.jpg",
+    "author": "Hyerimwon",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%B3%84%EB%A7%88%EB%8B%B9%EB%8F%84%EC%84%9C%EA%B4%80.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+    "year": "2018"
+  }
+};
 const samples=[...recommended,
 {id:'seongsu-slow',title:'서두르지 않는 성수의 오후',region:'성수',tag:'감성 카페',duration:'4시간',desc:'커피 한 잔에서 시작해, 초록빛 산책으로 끝나는 하루.',image:'cafe',stops:[{name:'성수동 카페 거리',kind:'카페',note:'마음에 드는 카페에 들어가 오늘의 첫 커피를 골라요. 창가 자리에 앉아 잠시 쉬어도 좋아요.'},{name:'서울숲',kind:'산책',note:'정해진 길 없이 나무 그늘을 따라 걸어요. 함께 찍고 싶은 순간을 한 장 남겨보세요.'},{name:'뚝섬 한강공원',kind:'노을',note:'해 질 무렵 강변에 앉아 하루를 마무리해요. 돗자리와 가벼운 겉옷을 챙기면 좋아요.'}]},
 {id:'yeonnam-walk',title:'골목마다, 연남의 작은 취향',region:'연남',tag:'가볍게 산책',duration:'3시간',desc:'작은 가게와 커피 향을 따라 걷는 느긋한 골목 여행.',image:'coffee',stops:[{name:'경의선숲길',kind:'산책',note:'숲길 벤치에서 만나 가볍게 산책을 시작해요.'},{name:'연남동 골목',kind:'구경',note:'눈길이 가는 작은 가게들을 천천히 둘러보세요.'},{name:'연남동 카페',kind:'카페',note:'오늘 발견한 것들을 이야기하며 쉬어가요.'}]},
@@ -4734,13 +5393,26 @@ function sourcePanel(c){
   const links=c.sources.slice(0,20).filter(x=>x&&typeof x.label==='string'&&typeof x.url==='string'&&/^https:\/\//.test(x.url));
   return `<details class="course-sources"><summary>코스와 사진 출처</summary><p>${esc(typeof c.sourceNote==='string'?c.sourceNote:'')}</p><div>${links.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)} ${icon('external')}</a>`).join('')}</div></details>`;
 }
+function stopMedia(c,s){
+  if(s.photo&&s.photo!==c.photo)return `<img class="stop-photo" src="${esc(s.photo)}" alt="${esc(s.name)} 사진" loading="lazy">`;
+  if(!coverCredits.has(c)||!s.location)return '';
+  const p=Object.hasOwn(placePhotos,s.location.id)?placePhotos[s.location.id]:null;
+  if(!p){
+    const query=encodeURIComponent(s.location.name+' '+s.location.address);
+    return `<a class="photo-search" href="https://search.naver.com/search.naver?where=image&amp;query=${query}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)} 사진 네이버에서 검색">${icon('camera')} 네이버에서 사진 검색 ${icon('external')}</a>`;
+  }
+  const label=p.license==='KOGL Type 1'?'공공누리 제1유형':p.license;
+  return `<figure class="place-media"><img class="stop-photo" src="${esc(p.url)}" alt="${esc(s.name)}${p.year?' · '+esc(p.year):''}" loading="lazy" decoding="async">
+    <figcaption><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer" title="${esc(p.title)}">${esc(p.author)}${p.year?' · '+esc(p.year):''} ${icon('external')}</a>
+    <a href="${esc(p.terms)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a><span>축소·JPEG 압축</span></figcaption></figure>`;
+}
 function timelineStop(c,s,i){
   const leg=c.legs?.[i],placeId=s.location?.id;
   const storeInfo=coverCredits.has(c)&&c.sources?.find(link=>link.label===s.name+' · 매장 정보'&&link.url.startsWith('https://'));
   const href=typeof placeId==='string'&&/^\d+$/.test(placeId)?'https://place.map.kakao.com/'+placeId:'https://map.kakao.com/?q='+encodeURIComponent(s.location?.name||c.region+' '+s.name);
   return `<article class="stop">
     <span class="stop-number">${i+1}</span><h3>${esc(s.name)}</h3><span class="stop-kind">${esc(s.kind)}</span>
-    ${s.photo&&s.photo!==c.photo?`<img class="stop-photo" src="${esc(s.photo)}" alt="${esc(s.name)} 사진" loading="lazy">`:''}
+    ${stopMedia(c,s)}
     ${s.note?`<p>${esc(s.note)}</p>`:''}
     <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${icon('pin')}${esc(s.location?.address||'카카오맵에서 장소 검색')} ${icon('external')}</a>
     ${storeInfo?`<a href="${esc(storeInfo.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)} 매장 정보">매장 정보 ${icon('external')}</a>`:''}

@@ -484,3 +484,9 @@ input[type=file]::file-selector-button{border:0;border-radius:4px;padding:8px 12
  .support-links{gap:6px 14px}
  .beta input,.beta textarea,.sharing select{font-size:16px}
 }
+
+.place-media{margin:12px 0 6px}
+.place-media .stop-photo{margin:0;max-height:clamp(210px,32vw,340px)}
+.place-media figcaption{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;color:#53655a;font-size:14px;line-height:1.5;padding-top:4px}
+.stop .place-media a{font-size:inherit;min-height:32px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.stop .photo-search{margin-top:6px;font-weight:600}

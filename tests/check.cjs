@@ -38,3 +38,16 @@ for(const c of recommended){
 if(sourcePanel({sources:[{label:'Bad',url:'javascript:alert(1)'}]}).includes('javascript:'))throw Error('Unsafe source link');
 `,ctx);
 console.log('PASS: all 30 researched courses render real photos, estimated walking legs, sources and license credits; unsafe source links excluded.');
+const media=vm.runInContext(`recommended.flatMap(c=>c.stops.map(s=>({html:stopMedia(c,s),photo:placePhotos[s.location.id],location:s.location})))`,ctx);
+assert.equal(media.length,150);
+assert.equal(new Set(media.filter(x=>x.photo).map(x=>x.photo.url)).size,73);
+for(const {photo,html,location} of media){
+ if(!photo){
+  assert.ok(html.includes(encodeURIComponent(location.name+' '+location.address))&&!html.includes('<img'));
+  continue;
+ }
+ assert.ok(html.includes('loading="lazy"')&&html.includes(photo.source)&&html.includes(photo.terms));
+ assert.match(photo.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+ assert.match(photo.license,/^(CC BY(-SA)? [1-4]\.\d( kr)?|Public domain|CC0|KOGL Type 1)$/);
+ assert.ok(photo.author&&fs.statSync('client'+photo.url).size>1000);
+}

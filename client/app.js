@@ -17,7 +17,7 @@ const recommended=[
     "title": "서울숲에서 붉은 벽돌 카페까지",
     "region": "성수",
     "tag": "감성 카페",
-    "duration": "4시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "숲에서 숨을 고르고, 성수의 골목과 오래된 창고의 커피로 이어가는 오후.",
     "stops": [
@@ -34,6 +34,18 @@ const recommended=[
         }
       },
       {
+        "name": "할머니의레시피",
+        "location": {
+          "id": "27373628",
+          "name": "할머니의레시피",
+          "address": "서울 성동구 서울숲2길 44-12",
+          "x": 127.04308654785041,
+          "y": 37.54617281557421
+        },
+        "kind": "식사 · 60분",
+        "note": "서울숲을 나와 서울숲길에서 쌈밥 정식을 먹어요. 점심과 저녁 사이 준비 시간을 확인하세요."
+      },
+      {
         "name": "서울숲카페거리",
         "kind": "골목 구경 · 40분",
         "note": "서울숲 북쪽의 서울숲길로 나와 작은 가게들을 구경해요. 특정 팝업 운영을 전제로 하지 않는 산책 구간입니다.",
@@ -44,6 +56,18 @@ const recommended=[
           "x": 127.043028992489,
           "y": 37.5464440372535
         }
+      },
+      {
+        "name": "로우키",
+        "location": {
+          "id": "1302549042",
+          "name": "로우키",
+          "address": "서울 성동구 연무장3길 6",
+          "x": 127.05157665819107,
+          "y": 37.5441908183721
+        },
+        "kind": "카페 · 25분",
+        "note": "연무장길로 넘어오면 로스터리에서 원두를 골라보세요. 대림창고까지 갈 때는 한 잔을 나눠도 좋아요."
       },
       {
         "name": "대림창고",
@@ -61,11 +85,19 @@ const recommended=[
     "legs": [
       {
         "mode": "도보",
-        "minutes": "12"
+        "minutes": "13"
       },
       {
         "mode": "도보",
-        "minutes": "30"
+        "minutes": "1"
+      },
+      {
+        "mode": "도보",
+        "minutes": "20"
+      },
+      {
+        "mode": "도보",
+        "minutes": "10"
       }
     ],
     "sources": [
@@ -108,23 +140,51 @@ const recommended=[
       {
         "label": "카카오맵 · 성수동대림창고갤러리",
         "url": "https://place.map.kakao.com/1128989913"
+      },
+      {
+        "label": "카카오맵 · 할머니의레시피",
+        "url": "https://place.map.kakao.com/27373628"
+      },
+      {
+        "label": "할머니의레시피 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=OHHZtgfztiGO"
+      },
+      {
+        "label": "카카오맵 · 로우키",
+        "url": "https://place.map.kakao.com/1302549042"
+      },
+      {
+        "label": "로우키 · 매장 정보",
+        "url": "https://www.ktriptips.com/kor/food/2900494"
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,611m, 42분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표·첫 장소 사진: Christian Bolz, 2013년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,726m, 44분. 식사와 카페 체류를 포함해 약 4시간 49분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진: Christian Bolz, 2013년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
   },
   {
     "id": "recommended-seochon",
     "title": "시장 한 입, 서촌의 느린 오르막",
     "region": "서촌",
     "tag": "가볍게 산책",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "통인시장의 먹거리에서 작은 미술관을 지나, 수성동계곡의 바위 풍경까지.",
     "stops": [
       {
+        "name": "잘빠진메밀 서촌점",
+        "location": {
+          "id": "24869605",
+          "name": "잘빠진메밀 서촌점",
+          "address": "서울 종로구 자하문로11길 4",
+          "x": 126.97098201026118,
+          "y": 37.57966895174509
+        },
+        "kind": "식사 · 60분",
+        "note": "메밀국수 한 그릇을 먹고 통인시장에서는 간식 위주로 둘러봐요."
+      },
+      {
         "name": "통인시장",
         "kind": "먹거리 · 50분",
-        "note": "자하문로15길 18. 가볍게 먹고 산책을 시작해요. 도시락카페는 일반 점포와 운영일·시간이 다를 수 있어 방문 전 확인하세요. 사진은 2015년 통인시장 먹거리 모습입니다.",
+        "note": "자하문로15길 18. 식사 뒤 가볍게 시장 골목을 구경해요. 도시락카페는 일반 점포와 운영일·시간이 다를 수 있어 방문 전 확인하세요. 사진은 2015년 통인시장 먹거리 모습입니다.",
         "location": {
           "id": "8128836",
           "name": "통인시장",
@@ -156,9 +216,25 @@ const recommended=[
           "x": 126.96290319667345,
           "y": 37.58224803630631
         }
+      },
+      {
+        "name": "더숲초소책방",
+        "location": {
+          "id": "1693563906",
+          "name": "더숲초소책방",
+          "address": "서울 종로구 인왕산로 172",
+          "x": 126.96426791974277,
+          "y": 37.58594883643918
+        },
+        "kind": "카페 · 40분",
+        "note": "수성동계곡에서 인왕산로를 더 올라 책과 커피를 즐겨요. 경사가 있어 편한 신발이 좋아요."
       }
     ],
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "4"
+      },
       {
         "mode": "도보",
         "minutes": "7"
@@ -166,6 +242,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "9"
+      },
+      {
+        "mode": "도보",
+        "minutes": "15"
       }
     ],
     "sources": [
@@ -200,19 +280,47 @@ const recommended=[
       {
         "label": "카카오맵 · 인왕산 수성동계곡",
         "url": "https://place.map.kakao.com/17990926"
+      },
+      {
+        "label": "카카오맵 · 잘빠진메밀 서촌점",
+        "url": "https://place.map.kakao.com/24869605"
+      },
+      {
+        "label": "잘빠진메밀 서촌점 · 매장 정보",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=60129"
+      },
+      {
+        "label": "카카오맵 · 더숲초소책방",
+        "url": "https://place.map.kakao.com/1693563906"
+      },
+      {
+        "label": "더숲초소책방 · 매장 정보",
+        "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=ceb18d67-0bbb-4cc1-b383-ad8c2433a319"
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 794m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표·첫 장소 사진: Luvepoli, 2015년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,728m, 35분. 식사와 카페 체류를 포함해 약 4시간 35분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진: Luvepoli, 2015년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
   },
   {
     "id": "recommended-jeongdong",
     "title": "궁궐과 돌담, 그림이 있는 정동",
     "region": "정동",
     "tag": "문화 한 조각",
-    "duration": "4시간",
+    "duration": "6시간",
     "image": "forest",
     "desc": "덕수궁의 고요한 마당을 거쳐 돌담길과 미술관으로 이어지는 도심 속 문화 산책.",
     "stops": [
+      {
+        "name": "덕수정",
+        "location": {
+          "id": "10325577",
+          "name": "덕수정",
+          "address": "서울 중구 정동길 41",
+          "x": 126.972540313337,
+          "y": 37.565884101522
+        },
+        "kind": "식사 · 60분",
+        "note": "정동길에서 매콤한 오징어볶음으로 점심을 먹고 덕수궁으로 가요."
+      },
       {
         "name": "덕수궁",
         "kind": "궁궐 산책 · 80분",
@@ -248,9 +356,25 @@ const recommended=[
           "x": 126.9736988634857,
           "y": 37.56410579887691
         }
+      },
+      {
+        "name": "커피앤시가렛",
+        "location": {
+          "id": "1198183678",
+          "name": "커피앤시가렛",
+          "address": "서울 중구 서소문로 116",
+          "x": 126.97408981511032,
+          "y": 37.5627823216139
+        },
+        "kind": "카페 · 40분",
+        "note": "미술관을 나온 뒤 유원빌딩 17층에서 도심을 내려다보며 커피로 마무리해요."
       }
     ],
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "11"
+      },
       {
         "mode": "도보",
         "minutes": "3"
@@ -258,6 +382,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "10"
+      },
+      {
+        "mode": "도보",
+        "minutes": "7"
       }
     ],
     "sources": [
@@ -292,19 +420,47 @@ const recommended=[
       {
         "label": "카카오맵 · 서울시립미술관 서소문본관",
         "url": "https://place.map.kakao.com/10507051"
+      },
+      {
+        "label": "카카오맵 · 덕수정",
+        "url": "https://place.map.kakao.com/10325577"
+      },
+      {
+        "label": "덕수정 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=ynFnW1GEpEBA"
+      },
+      {
+        "label": "카카오맵 · 커피앤시가렛",
+        "url": "https://place.map.kakao.com/1198183678"
+      },
+      {
+        "label": "커피앤시가렛 · 매장 정보",
+        "url": "https://www.coffeeandcigarettes.kr/"
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 762m, 13분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표·첫 장소 사진: Mobius6, 2024년 촬영. 크기 축소·JPEG 압축, CC BY 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,871m, 31분. 식사와 카페 체류를 포함해 약 5시간 21분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진: Mobius6, 2024년 촬영. 크기 축소·JPEG 압축, CC BY 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
   },
   {
     "id": "recommended-palace",
     "title": "궁궐의 지붕과 광장의 하늘",
     "region": "광화문",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "경복궁 처마 밑에서 시작해 왕실의 물건을 보고, 광장에 서서 북악산을 돌아봐요.",
     "stops": [
+      {
+        "name": "토속촌삼계탕",
+        "location": {
+          "id": "26545925",
+          "name": "토속촌삼계탕",
+          "address": "서울 종로구 자하문로5길 5",
+          "x": 126.971494461387,
+          "y": 37.5777229294346
+        },
+        "kind": "식사 · 60분",
+        "note": "뜨끈한 삼계탕으로 든든하게 시작해요. 점심 대기 줄이 길면 경복궁 입장 시간을 먼저 살펴보세요."
+      },
       {
         "name": "경복궁",
         "kind": "궁궐 · 70분",
@@ -340,10 +496,26 @@ const recommended=[
           "x": 126.97691639601517,
           "y": 37.572602860810186
         }
+      },
+      {
+        "name": "테라로사 광화문점",
+        "location": {
+          "id": "24725284",
+          "name": "테라로사 광화문점",
+          "address": "서울 종로구 종로1길 50",
+          "x": 126.97982728286621,
+          "y": 37.57482524736088
+        },
+        "kind": "카페 · 40분",
+        "note": "광장 산책 뒤 더케이트윈타워 B동에서 오늘의 커피를 골라보세요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 949m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 경복궁 광화문의 과거 모습입니다. kallerna · 2022 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,144m, 37분. 식사와 카페 체류를 포함해 약 4시간 42분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 경복궁 광화문의 과거 모습입니다. kallerna · 2022 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "12"
+      },
       {
         "mode": "도보",
         "minutes": "5"
@@ -351,6 +523,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "11"
+      },
+      {
+        "mode": "도보",
+        "minutes": "9"
       }
     ],
     "sources": [
@@ -381,6 +557,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 토속촌삼계탕",
+        "url": "https://place.map.kakao.com/26545925"
+      },
+      {
+        "label": "토속촌삼계탕 · 매장 정보",
+        "url": "https://korean.visitseoul.net/restaurants/TosokchonSamgyetang/KOPywjsmm"
+      },
+      {
+        "label": "카카오맵 · 테라로사 광화문점",
+        "url": "https://place.map.kakao.com/24725284"
+      },
+      {
+        "label": "테라로사 광화문점 · 매장 정보",
+        "url": "https://and.terarosa.com/store/2/detail"
       }
     ]
   },
@@ -389,10 +581,22 @@ const recommended=[
     "title": "송도 수로를 따라 만나는 곡선",
     "region": "인천 송도",
     "tag": "가볍게 산책",
-    "duration": "3시간",
+    "duration": "4시간",
     "image": "water",
     "desc": "빌딩이 비치는 물길과 도시의 옛 사진, 물 위에 뜬 듯한 트라이보울을 이어요.",
     "stops": [
+      {
+        "name": "경복궁 송도한옥마을점",
+        "location": {
+          "id": "26354443",
+          "name": "경복궁 송도한옥마을점",
+          "address": "인천 연수구 테크노파크로 180",
+          "x": 126.63886487344135,
+          "y": 37.39088421513732
+        },
+        "kind": "식사 · 60분",
+        "note": "한옥마을에서 숯불갈비를 곁들인 식사를 즐겨요. 주말에는 예약 가능 여부를 확인하세요."
+      },
       {
         "name": "송도센트럴파크",
         "kind": "산책 · 45분",
@@ -428,9 +632,21 @@ const recommended=[
           "x": 126.635009329215,
           "y": 37.3942043410562
         }
+      },
+      {
+        "name": "기노스코 송도점",
+        "location": {
+          "id": "1748484967",
+          "name": "기노스코 송도점",
+          "address": "인천 연수구 아트센터대로 203",
+          "x": 126.63161916645609,
+          "y": 37.39535974451107
+        },
+        "kind": "카페 · 40분",
+        "note": "수변을 따라 아트센터대로 쪽으로 걸어가 로스터리 커피로 마무리해요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 740m, 12분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 송도센트럴파크의 과거 모습입니다. José Carioca · 2021 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,670m, 28분. 식사와 카페 체류를 포함해 약 3시간 58분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 송도센트럴파크의 과거 모습입니다. José Carioca · 2021 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
       {
         "mode": "도보",
@@ -438,7 +654,15 @@ const recommended=[
       },
       {
         "mode": "도보",
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
         "minutes": "5"
+      },
+      {
+        "mode": "도보",
+        "minutes": "9"
       }
     ],
     "sources": [
@@ -469,6 +693,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 경복궁 송도한옥마을점",
+        "url": "https://place.map.kakao.com/26354443"
+      },
+      {
+        "label": "경복궁 송도한옥마을점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=ter8ei8gfwIu"
+      },
+      {
+        "label": "카카오맵 · 기노스코 송도점",
+        "url": "https://place.map.kakao.com/1748484967"
+      },
+      {
+        "label": "기노스코 송도점 · 매장 정보",
+        "url": "https://access.visitkorea.or.kr/food/detail.do?cotId=152587a7-a127-4610-bd4a-90ad5cb39f9c"
       }
     ]
   },
@@ -477,10 +717,22 @@ const recommended=[
     "title": "석촌호수 두 빛깔 산책",
     "region": "잠실",
     "tag": "가볍게 산책",
-    "duration": "2시간",
+    "duration": "4시간",
     "image": "water",
     "desc": "높은 탑이 비치는 동호에서 공연장을 지나 놀이기구가 보이는 서호로 건너가요.",
     "stops": [
+      {
+        "name": "피제리아라고",
+        "location": {
+          "id": "85237296",
+          "name": "피제리아라고",
+          "address": "서울 송파구 백제고분로41길 39",
+          "x": 127.105881469302,
+          "y": 37.5089479723871
+        },
+        "kind": "식사 · 60분",
+        "note": "화덕 피자를 나눠 먹고 송리단길에서 동호 쪽으로 걸어가요."
+      },
       {
         "name": "석촌호수 동호",
         "kind": "산책 · 30분",
@@ -516,10 +768,26 @@ const recommended=[
           "x": 127.099112837006,
           "y": 37.5076807262772
         }
+      },
+      {
+        "name": "카페이클립스",
+        "location": {
+          "id": "235831720",
+          "name": "카페이클립스",
+          "address": "서울 송파구 송파대로49길 52",
+          "x": 127.09897855784652,
+          "y": 37.50620319113905
+        },
+        "kind": "카페 · 40분",
+        "note": "서호 건너편 2층에서 호수 쪽을 바라보며 디저트를 나눠요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,717m, 28분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 석촌호수 일대의 과거 모습입니다. kallerna · 2022 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,490m, 43분. 식사와 카페 체류를 포함해 약 3시간 38분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 석촌호수 일대의 과거 모습입니다. kallerna · 2022 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "8"
+      },
       {
         "mode": "도보",
         "minutes": "19"
@@ -527,6 +795,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "9"
+      },
+      {
+        "mode": "도보",
+        "minutes": "7"
       }
     ],
     "sources": [
@@ -557,6 +829,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 피제리아라고",
+        "url": "https://place.map.kakao.com/85237296"
+      },
+      {
+        "label": "피제리아라고 · 매장 정보",
+        "url": "https://www.esquirekorea.co.kr/eee/1339"
+      },
+      {
+        "label": "카카오맵 · 카페이클립스",
+        "url": "https://place.map.kakao.com/235831720"
+      },
+      {
+        "label": "카페이클립스 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=xsz15Yw9CGAt"
       }
     ]
   },
@@ -565,10 +853,22 @@ const recommended=[
     "title": "행궁에서 용연까지, 수원의 오후",
     "region": "수원",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "행궁의 넓은 마당부터 물길을 내준 성곽과 정자까지 걸어요.",
     "stops": [
+      {
+        "name": "수원만두",
+        "location": {
+          "id": "7970465",
+          "name": "수원만두",
+          "address": "경기 수원시 팔달구 창룡대로8번길 6",
+          "x": 127.0174555436597,
+          "y": 37.28152659783932
+        },
+        "kind": "식사 · 60분",
+        "note": "행궁에 들어가기 전 군만두와 찐만두의 식감을 비교해 봐요."
+      },
       {
         "name": "화성행궁",
         "kind": "궁궐 · 65분",
@@ -580,6 +880,18 @@ const recommended=[
           "x": 127.014041185109,
           "y": 37.2819144990562
         }
+      },
+      {
+        "name": "콜링우드",
+        "location": {
+          "id": "2142052852",
+          "name": "콜링우드",
+          "address": "경기 수원시 팔달구 정조로 888",
+          "x": 127.01535822357485,
+          "y": 37.28732867895965
+        },
+        "kind": "카페 · 40분",
+        "note": "화홍문으로 가는 길에 케이크와 커피를 나눠요. 케이크 종류는 계절에 따라 달라져요."
       },
       {
         "name": "수원화성 화홍문",
@@ -606,11 +918,19 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,134m, 20분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 화성행궁의 과거 모습입니다. 잉여빵 · 2011 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,681m, 29분. 식사와 카페 체류를 포함해 약 4시간 9분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 화성행궁의 과거 모습입니다. 잉여빵 · 2011 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
     "legs": [
       {
         "mode": "도보",
-        "minutes": "17"
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "14"
+      },
+      {
+        "mode": "도보",
+        "minutes": "5"
       },
       {
         "mode": "도보",
@@ -641,6 +961,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "label": "카카오맵 · 수원만두",
+        "url": "https://place.map.kakao.com/7970465"
+      },
+      {
+        "label": "수원만두 · 매장 정보",
+        "url": "https://www.ktriptips.com/kor/food/2867652"
+      },
+      {
+        "label": "카카오맵 · 콜링우드",
+        "url": "https://place.map.kakao.com/2142052852"
+      },
+      {
+        "label": "콜링우드 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=ay7mnHCsXtWJ"
       }
     ]
   },
@@ -649,7 +985,7 @@ const recommended=[
     "title": "안국에서 듣는 옛 서울",
     "region": "안국",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "창덕궁의 뜰, 민요 한 소절, 운현궁의 작은 마당을 차례로 만나요.",
     "stops": [
@@ -688,9 +1024,33 @@ const recommended=[
           "x": 126.987085596535,
           "y": 37.576226410093
         }
+      },
+      {
+        "name": "깡통만두",
+        "location": {
+          "id": "19158798",
+          "name": "깡통만두",
+          "address": "서울 종로구 북촌로2길 5-6",
+          "x": 126.986084505317,
+          "y": 37.5781652360883
+        },
+        "kind": "식사 · 60분",
+        "note": "운현궁을 나온 뒤 만두와 비빔국수를 나눠요. 점심과 저녁 사이 준비 시간을 확인하세요."
+      },
+      {
+        "name": "어니언 안국",
+        "location": {
+          "id": "853028118",
+          "name": "어니언 안국",
+          "address": "서울 종로구 계동길 5",
+          "x": 126.98657365849033,
+          "y": 37.57763190416756
+        },
+        "kind": "카페 · 40분",
+        "note": "계동길 한옥에서 빵과 커피를 골라요. 주말엔 자리 대기를 예상해 주세요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,004m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 창덕궁의 과거 모습입니다. Jordan Wooley · 2008 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,599m, 26분. 식사와 카페 체류를 포함해 약 4시간 21분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 창덕궁의 과거 모습입니다. Jordan Wooley · 2008 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
     "legs": [
       {
         "mode": "도보",
@@ -699,6 +1059,14 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "9"
+      },
+      {
+        "mode": "도보",
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "3"
       }
     ],
     "sources": [
@@ -733,6 +1101,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 2.0",
         "url": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "label": "카카오맵 · 깡통만두",
+        "url": "https://place.map.kakao.com/19158798"
+      },
+      {
+        "label": "깡통만두 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=Te0e56ZL6lxA"
+      },
+      {
+        "label": "카카오맵 · 어니언 안국",
+        "url": "https://place.map.kakao.com/853028118"
+      },
+      {
+        "label": "어니언 안국 · 매장 정보",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=191156"
       }
     ]
   },
@@ -741,14 +1125,14 @@ const recommended=[
     "title": "차이나타운 한 그릇의 역사",
     "region": "인천 개항장",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "인천역 앞 붉은 패루에서 공화춘의 옛 건물과 개항장 거리로 이어져요.",
     "stops": [
       {
         "name": "인천차이나타운",
         "kind": "먹거리 · 55분",
-        "note": "골목을 한 바퀴 돌고 둘이 나눠 먹을 중국요리를 골라봐요. 주말 대기는 별도예요.",
+        "note": "패루에서 골목을 구경하며 신승반점 본점으로 걸어가요. 주말 대기는 별도예요.",
         "location": {
           "id": "12706268",
           "name": "인천차이나타운",
@@ -756,6 +1140,18 @@ const recommended=[
           "x": 126.61793637378366,
           "y": 37.475603588181436
         }
+      },
+      {
+        "name": "신승반점 본점",
+        "location": {
+          "id": "9175466",
+          "name": "신승반점 본점",
+          "address": "인천 제물포구 차이나타운로44번길 31-3",
+          "x": 126.617805923634,
+          "y": 37.4754680156144
+        },
+        "kind": "식사 · 60분",
+        "note": "박물관에 가기 전 유니짜장 한 그릇을 맛봐요. 본점 대기 시간을 먼저 확인하세요."
       },
       {
         "name": "짜장면박물관",
@@ -770,6 +1166,18 @@ const recommended=[
         }
       },
       {
+        "name": "카페아키라",
+        "location": {
+          "id": "467531375",
+          "name": "카페아키라",
+          "address": "인천 제물포구 차이나타운로44번길 16-24",
+          "x": 126.61875390167974,
+          "y": 37.476239635057894
+        },
+        "kind": "카페 · 40분",
+        "note": "차이나타운 골목 안에서 커피를 마시고 개항장으로 계속 걸어요."
+      },
+      {
         "name": "인천개항박물관",
         "kind": "전시 · 40분",
         "note": "옛 은행 건물에서 인천항의 변화를 따라가요. 두 박물관의 휴관일과 통합권 여부를 확인하세요.",
@@ -782,15 +1190,23 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 474m, 9분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 인천차이나타운의 과거 모습입니다. Mobius6 · 2023 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 849m, 17분. 식사와 카페 체류를 포함해 약 4시간 7분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 인천차이나타운의 과거 모습입니다. Mobius6 · 2023 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "1"
+      },
       {
         "mode": "도보",
         "minutes": "3"
       },
       {
         "mode": "도보",
-        "minutes": "6"
+        "minutes": "4"
+      },
+      {
+        "mode": "도보",
+        "minutes": "9"
       }
     ],
     "sources": [
@@ -821,6 +1237,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 신승반점 본점",
+        "url": "https://place.map.kakao.com/9175466"
+      },
+      {
+        "label": "신승반점 본점 · 매장 정보",
+        "url": "https://ss-chinese.com/layout/res/home.php?go=store.view&mid=40&num=3"
+      },
+      {
+        "label": "카카오맵 · 카페아키라",
+        "url": "https://place.map.kakao.com/467531375"
+      },
+      {
+        "label": "카페아키라 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=wsXgcF5C722x"
       }
     ]
   },
@@ -829,10 +1261,22 @@ const recommended=[
     "title": "은빛 DDP 옆 성곽의 흔적",
     "region": "동대문",
     "tag": "가볍게 산책",
-    "duration": "2시간",
+    "duration": "4시간",
     "image": "forest",
     "desc": "곡면을 따라 걷다 옛 물길을 찾고, 흥인지문 앞에서 걸음을 멈춰요.",
     "stops": [
+      {
+        "name": "대화정진짜해장국",
+        "location": {
+          "id": "8895765",
+          "name": "대화정진짜해장국",
+          "address": "서울 중구 장충단로 249-20",
+          "x": 127.00776494708423,
+          "y": 37.567537664098374
+        },
+        "kind": "식사 · 60분",
+        "note": "DDP를 걷기 전 선지해장국으로 속을 채워요. 선지를 좋아하는 분께 추천해요."
+      },
       {
         "name": "동대문디자인플라자",
         "kind": "건축 · 45분",
@@ -858,6 +1302,18 @@ const recommended=[
         }
       },
       {
+        "name": "이스트만",
+        "location": {
+          "id": "1974789422",
+          "name": "이스트만",
+          "address": "서울 종로구 종로 284",
+          "x": 127.010137881299,
+          "y": 37.5707639492206
+        },
+        "kind": "카페 · 40분",
+        "note": "흥인지문 가까이에서 쑥라떼를 마시며 잠시 쉬어가요."
+      },
+      {
         "name": "흥인지문",
         "kind": "산책 · 20분",
         "note": "도로를 건너지 않고도 문 전체가 보이는 보도에서 지붕과 옹성을 살펴봐요.",
@@ -870,15 +1326,23 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 591m, 12분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 동대문디자인플라자의 과거 모습입니다. Eugene Lim · 2014 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,235m, 23분. 식사와 카페 체류를 포함해 약 3시간 28분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 동대문디자인플라자의 과거 모습입니다. Eugene Lim · 2014 · 축소 및 JPEG 압축 · CC BY 2.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "9"
+      },
       {
         "mode": "도보",
         "minutes": "4"
       },
       {
         "mode": "도보",
-        "minutes": "8"
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "3"
       }
     ],
     "sources": [
@@ -905,6 +1369,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY 2.0",
         "url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "label": "카카오맵 · 대화정진짜해장국",
+        "url": "https://place.map.kakao.com/8895765"
+      },
+      {
+        "label": "대화정진짜해장국 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=szamW2FGIXqT"
+      },
+      {
+        "label": "카카오맵 · 이스트만",
+        "url": "https://place.map.kakao.com/1974789422"
+      },
+      {
+        "label": "이스트만 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=mfWvRkoq7B8H"
       }
     ]
   },
@@ -913,10 +1393,22 @@ const recommended=[
     "title": "평화의 문 너머 백제의 언덕",
     "region": "올림픽공원",
     "tag": "자연 속으로",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "올림픽공원의 넓은 잔디와 낮은 언덕을 지나 백제의 시간을 만나요.",
     "stops": [
+      {
+        "name": "청와옥 본점",
+        "location": {
+          "id": "1677426767",
+          "name": "청와옥 본점",
+          "address": "서울 송파구 위례성대로 48",
+          "x": 127.11744843855288,
+          "y": 37.51539272982253
+        },
+        "kind": "식사 · 60분",
+        "note": "공원으로 들어가기 전에 순댓국 한 그릇을 즐겨요. 대기가 길면 박물관 마감 시간을 확인하세요."
+      },
       {
         "name": "올림픽공원 세계평화의문",
         "kind": "건축 · 15분",
@@ -952,10 +1444,26 @@ const recommended=[
           "x": 127.120895017165,
           "y": 37.5154126785182
         }
+      },
+      {
+        "name": "스톤앤워터",
+        "location": {
+          "id": "810834327",
+          "name": "스톤앤워터",
+          "address": "서울 송파구 가락로 283",
+          "x": 127.11981677986662,
+          "y": 37.51311982247161
+        },
+        "kind": "카페 · 40분",
+        "note": "박물관을 나온 뒤 방이동에서 직접 볶은 커피와 빵을 골라봐요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,298m, 39분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 한성백제박물관의 과거 모습입니다. Asfreeas · 2013 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 3,313m, 57분. 식사와 카페 체류를 포함해 약 4시간 27분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 한성백제박물관의 과거 모습입니다. Asfreeas · 2013 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "9"
+      },
       {
         "mode": "도보",
         "minutes": "17"
@@ -963,6 +1471,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "22"
+      },
+      {
+        "mode": "도보",
+        "minutes": "9"
       }
     ],
     "sources": [
@@ -993,6 +1505,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "label": "카카오맵 · 청와옥 본점",
+        "url": "https://place.map.kakao.com/1677426767"
+      },
+      {
+        "label": "청와옥 본점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=lfRc5T3Ja8m2"
+      },
+      {
+        "label": "카카오맵 · 스톤앤워터",
+        "url": "https://place.map.kakao.com/810834327"
+      },
+      {
+        "label": "스톤앤워터 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=CzNzMSsrCwm7"
       }
     ]
   },
@@ -1001,7 +1529,7 @@ const recommended=[
     "title": "일산 호숫가에서 선인장 정원까지",
     "region": "고양 일산",
     "tag": "자연 속으로",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "water",
     "desc": "호수의 넓은 물빛과 선인장의 작은 가시를 번갈아 보고 아람누리로 걸어요.",
     "stops": [
@@ -1030,6 +1558,30 @@ const recommended=[
         }
       },
       {
+        "name": "양각도 일산본점",
+        "location": {
+          "id": "942504616",
+          "name": "양각도 일산본점",
+          "address": "경기 고양시 일산동구 호수로 640",
+          "x": 126.76710003748015,
+          "y": 37.65918002460308
+        },
+        "kind": "식사 · 60분",
+        "note": "식물원을 나온 뒤 평양냉면과 굴림만두를 나눠 먹어요."
+      },
+      {
+        "name": "피오커피로스터스",
+        "location": {
+          "id": "53717932",
+          "name": "피오커피로스터스",
+          "address": "경기 고양시 일산동구 정발산로 43-7",
+          "x": 126.77313925406469,
+          "y": 37.65774301782518
+        },
+        "kind": "카페 · 40분",
+        "note": "아람누리로 가기 전 정발산로에서 로스팅한 커피 향을 즐겨요."
+      },
+      {
         "name": "고양아람누리",
         "kind": "쉼 · 30분",
         "note": "야외 공간에서 쉬어가요. 전시나 공연을 더하려면 예매와 소요 시간을 따로 확인하세요.",
@@ -1042,7 +1594,7 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,751m, 45분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 일산호수공원의 과거 모습입니다. travel oriented · 2013 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 3,379m, 56분. 식사와 카페 체류를 포함해 약 4시간 21분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 일산호수공원의 과거 모습입니다. travel oriented · 2013 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
     "legs": [
       {
         "mode": "도보",
@@ -1050,7 +1602,15 @@ const recommended=[
       },
       {
         "mode": "도보",
-        "minutes": "30"
+        "minutes": "13"
+      },
+      {
+        "mode": "도보",
+        "minutes": "14"
+      },
+      {
+        "mode": "도보",
+        "minutes": "14"
       }
     ],
     "sources": [
@@ -1081,6 +1641,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 2.0",
         "url": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "label": "카카오맵 · 양각도 일산본점",
+        "url": "https://place.map.kakao.com/942504616"
+      },
+      {
+        "label": "양각도 일산본점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=sRw9LvlHyf2E"
+      },
+      {
+        "label": "카카오맵 · 피오커피로스터스",
+        "url": "https://place.map.kakao.com/53717932"
+      },
+      {
+        "label": "피오커피로스터스 · 매장 정보",
+        "url": "https://www.tabling.co.kr/place/677ccb6066de5f06987d1fb2"
       }
     ]
   },
@@ -1089,10 +1665,22 @@ const recommended=[
     "title": "박물관 창밖으로 이어지는 정원",
     "region": "이촌",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "좋아하는 유물 하나를 골라 보고 거울못과 용산가족공원에서 쉬어요.",
     "stops": [
+      {
+        "name": "스즈란테이 이촌점",
+        "location": {
+          "id": "16558563",
+          "name": "스즈란테이 이촌점",
+          "address": "서울 용산구 이촌로 245",
+          "x": 126.97429919475923,
+          "y": 37.51996235308729
+        },
+        "kind": "식사 · 60분",
+        "note": "이촌동에서 일본식 정식이나 돈가스를 먹고 박물관으로 걸어가요."
+      },
       {
         "name": "국립중앙박물관",
         "kind": "전시 · 90분",
@@ -1104,6 +1692,18 @@ const recommended=[
           "x": 126.98018716127058,
           "y": 37.52392249364415
         }
+      },
+      {
+        "name": "투썸플레이스 국립중앙박물관3점",
+        "location": {
+          "id": "222538046",
+          "name": "투썸플레이스 국립중앙박물관3점",
+          "address": "서울 용산구 서빙고로 137",
+          "x": 126.977889931934,
+          "y": 37.5227228515513
+        },
+        "kind": "카페 · 40분",
+        "note": "박물관 안에서 케이크와 커피를 나눠요. 거울못으로 나오기 전에 3점 위치를 확인하세요."
       },
       {
         "name": "국립중앙박물관 거울못",
@@ -1130,11 +1730,19 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 865m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 국립중앙박물관의 과거 모습입니다. Richard Mortel · 2018 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,256m, 38분. 식사와 카페 체류를 포함해 약 4시간 43분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 국립중앙박물관의 과거 모습입니다. Richard Mortel · 2018 · 축소 및 JPEG 압축 · CC BY 2.0",
     "legs": [
       {
         "mode": "도보",
+        "minutes": "17"
+      },
+      {
+        "mode": "도보",
         "minutes": "6"
+      },
+      {
+        "mode": "도보",
+        "minutes": "5"
       },
       {
         "mode": "도보",
@@ -1169,6 +1777,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY 2.0",
         "url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "label": "카카오맵 · 스즈란테이 이촌점",
+        "url": "https://place.map.kakao.com/16558563"
+      },
+      {
+        "label": "스즈란테이 이촌점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=OO5LERaBlkfV"
+      },
+      {
+        "label": "카카오맵 · 투썸플레이스 국립중앙박물관3점",
+        "url": "https://place.map.kakao.com/222538046"
+      },
+      {
+        "label": "투썸플레이스 국립중앙박물관3점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=ixgf2oQFFNgX"
       }
     ]
   },
@@ -1177,10 +1801,22 @@ const recommended=[
     "title": "상암의 언덕과 오래된 탱크",
     "region": "상암",
     "tag": "자연 속으로",
-    "duration": "4시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "평화의공원에서 하늘공원으로 올라 서울을 보고, 과거 석유 저장소까지 걸어요.",
     "stops": [
+      {
+        "name": "니뽕내뽕 상암월드컵점",
+        "location": {
+          "id": "824974012",
+          "name": "니뽕내뽕 상암월드컵점",
+          "address": "서울 마포구 월드컵로 240",
+          "x": 126.89626518514325,
+          "y": 37.56778516881654
+        },
+        "kind": "식사 · 60분",
+        "note": "월드컵경기장 쪽 푸드코트에서 퓨전 짬뽕으로 출발해요. 마트 휴무일을 확인하세요."
+      },
       {
         "name": "평화의공원",
         "kind": "산책 · 30분",
@@ -1216,10 +1852,26 @@ const recommended=[
           "x": 126.89423666008835,
           "y": 37.57107560511949
         }
+      },
+      {
+        "name": "카페탱크6",
+        "location": {
+          "id": "1924884513",
+          "name": "카페탱크6",
+          "address": "서울 마포구 증산로 87",
+          "x": 126.89322100045725,
+          "y": 37.57127381069546
+        },
+        "kind": "카페 · 40분",
+        "note": "문화비축기지 T6에서 커피를 마셔요. 대관 행사나 휴관으로 출입이 제한될 수 있어요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 3,032m, 59분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 월드컵공원 일대의 과거 모습입니다. Vanessaliam · 2013 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 4,253m, 80분. 식사와 카페 체류를 포함해 약 4시간 55분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 월드컵공원 일대의 과거 모습입니다. Vanessaliam · 2013 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "18"
+      },
       {
         "mode": "도보",
         "minutes": "29"
@@ -1227,6 +1879,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "30"
+      },
+      {
+        "mode": "도보",
+        "minutes": "3"
       }
     ],
     "sources": [
@@ -1257,6 +1913,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "label": "카카오맵 · 니뽕내뽕 상암월드컵점",
+        "url": "https://place.map.kakao.com/824974012"
+      },
+      {
+        "label": "니뽕내뽕 상암월드컵점 · 매장 정보",
+        "url": "https://www.nipongnaepong.co.kr/store/store_list_wd.php?idx=105&keyword=&q_area="
+      },
+      {
+        "label": "카카오맵 · 카페탱크6",
+        "url": "https://place.map.kakao.com/1924884513"
+      },
+      {
+        "label": "카페탱크6 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=eBgqpsPyVa03"
       }
     ]
   },
@@ -1265,10 +1937,34 @@ const recommended=[
     "title": "과천 호숫길과 장미원, 미술관",
     "region": "과천",
     "tag": "자연 속으로",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "서울대공원의 호수와 꽃길을 거쳐 산자락의 미술관에서 쉬어가는 반나절.",
     "stops": [
+      {
+        "name": "봉덕칼국수",
+        "location": {
+          "id": "9029351",
+          "name": "봉덕칼국수",
+          "address": "경기 과천시 궁말로 6",
+          "x": 127.009749563472,
+          "y": 37.4398974662265
+        },
+        "kind": "식사 · 60분",
+        "note": "칼국수와 샤부샤부를 즐긴 뒤 가까운 궁말로 카페로 가요."
+      },
+      {
+        "name": "앞마당",
+        "location": {
+          "id": "1144838175",
+          "name": "앞마당",
+          "address": "경기 과천시 궁말로 11",
+          "x": 127.009695417359,
+          "y": 37.4406218869451
+        },
+        "kind": "카페 · 40분",
+        "note": "공원에 들어가기 전 앞마당에서 커피 한 잔을 즐겨요. 이후 미술관까지 걷는 시간이 길어요."
+      },
       {
         "name": "서울대공원 종합안내소",
         "kind": "출발 · 15분",
@@ -1306,8 +2002,16 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,784m, 31분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 서울대공원 장미원의 과거 모습입니다. Isaac Crumm · 2006 · 축소 및 JPEG 압축 · Public domain",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,963m, 50분. 식사와 카페 체류를 포함해 약 4시간 45분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 서울대공원 장미원의 과거 모습입니다. Isaac Crumm · 2006 · 축소 및 JPEG 압축 · Public domain",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "3"
+      },
+      {
+        "mode": "도보",
+        "minutes": "16"
+      },
       {
         "mode": "도보",
         "minutes": "17"
@@ -1341,6 +2045,22 @@ const recommended=[
       {
         "label": "사진 원본 · Isaac Crumm",
         "url": "https://commons.wikimedia.org/wiki/File:SeoulGrandParkRoseGardenPainter.jpg"
+      },
+      {
+        "label": "카카오맵 · 봉덕칼국수",
+        "url": "https://place.map.kakao.com/9029351"
+      },
+      {
+        "label": "봉덕칼국수 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=mLyLlXsdGELX"
+      },
+      {
+        "label": "카카오맵 · 앞마당",
+        "url": "https://place.map.kakao.com/1144838175"
+      },
+      {
+        "label": "앞마당 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=CLJHWbSurcf2"
       }
     ]
   },
@@ -1349,10 +2069,22 @@ const recommended=[
     "title": "남산 책 한 권과 백범광장",
     "region": "남산",
     "tag": "가볍게 산책",
-    "duration": "2시간",
+    "duration": "4시간",
     "image": "forest",
     "desc": "남산도서관에서 고른 글 한 줄을 품고 기념관과 광장으로 걸어요.",
     "stops": [
+      {
+        "name": "23번지 남산돈까스 본점",
+        "location": {
+          "id": "27244728",
+          "name": "23번지 남산돈까스 본점",
+          "address": "서울 중구 소파로 23",
+          "x": 126.97953468368163,
+          "y": 37.55609799309515
+        },
+        "kind": "식사 · 60분",
+        "note": "소파로 23에 있는 경양식 돈가스집에서 식사한 뒤 남산 오르막을 걸어요."
+      },
       {
         "name": "남산도서관",
         "kind": "독서 · 35분",
@@ -1388,10 +2120,26 @@ const recommended=[
           "x": 126.97924870464,
           "y": 37.5548284375293
         }
+      },
+      {
+        "name": "엘카페커피로스터스",
+        "location": {
+          "id": "13582387",
+          "name": "엘카페커피로스터스",
+          "address": "서울 용산구 후암로 68",
+          "x": 126.97711288346454,
+          "y": 37.55197007737681
+        },
+        "kind": "카페 · 40분",
+        "note": "백범광장에서 후암로 쪽으로 내려가 원두를 골라 커피를 맛봐요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 795m, 14분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 남산도서관의 과거 모습입니다. Pectus Solentis · 2009 · 축소 및 JPEG 압축 · CC BY-SA 2.0 kr",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,285m, 42분. 식사와 카페 체류를 포함해 약 3시간 57분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 남산도서관의 과거 모습입니다. Pectus Solentis · 2009 · 축소 및 JPEG 압축 · CC BY-SA 2.0 kr",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "15"
+      },
       {
         "mode": "도보",
         "minutes": "9"
@@ -1399,6 +2147,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "5"
+      },
+      {
+        "mode": "도보",
+        "minutes": "13"
       }
     ],
     "sources": [
@@ -1433,6 +2185,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 2.0 kr",
         "url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+      },
+      {
+        "label": "카카오맵 · 23번지 남산돈까스 본점",
+        "url": "https://place.map.kakao.com/27244728"
+      },
+      {
+        "label": "23번지 남산돈까스 본점 · 매장 정보",
+        "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=6dc87983-8d11-4295-8c6f-2c6499345ebf"
+      },
+      {
+        "label": "카카오맵 · 엘카페커피로스터스",
+        "url": "https://place.map.kakao.com/13582387"
+      },
+      {
+        "label": "엘카페커피로스터스 · 매장 정보",
+        "url": "https://www.elcafe.co.kr/shopinfo/location.html"
       }
     ]
   },
@@ -1441,7 +2209,7 @@ const recommended=[
     "title": "여의도 나무 그늘에서 한강까지",
     "region": "여의도",
     "tag": "가볍게 산책",
-    "duration": "2시간",
+    "duration": "4시간",
     "image": "water",
     "desc": "공원의 연못을 돌아 한강으로 나가고, 강바람을 맞으며 저녁을 기다려요.",
     "stops": [
@@ -1456,6 +2224,18 @@ const recommended=[
           "x": 126.92234821796,
           "y": 37.5261349157513
         }
+      },
+      {
+        "name": "타마",
+        "location": {
+          "id": "13098122",
+          "name": "타마",
+          "address": "서울 영등포구 은행로 30",
+          "x": 126.92265832184749,
+          "y": 37.52820021526056
+        },
+        "kind": "식사 · 60분",
+        "note": "은행로에서 장어덮밥으로 점심을 먹어요. 주문 마감과 재료 소진 여부를 확인하세요."
       },
       {
         "name": "여의도물빛광장",
@@ -1480,17 +2260,37 @@ const recommended=[
           "x": 126.93338807272929,
           "y": 37.52786617582259
         }
+      },
+      {
+        "name": "스타벅스 여의도한강공원",
+        "location": {
+          "id": "1826762505",
+          "name": "스타벅스 여의도한강공원",
+          "address": "서울 영등포구 여의도동 85-1",
+          "x": 126.93438039739449,
+          "y": 37.52897496334257
+        },
+        "kind": "카페 · 40분",
+        "note": "한강버스 여의도선착장 3층에서 음료를 마시며 강을 바라봐요. 기상 통제를 확인하세요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,488m, 24분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 여의도공원의 과거 모습입니다. Wpcpey · 2016 · 축소 및 JPEG 압축 · CC BY 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,869m, 32분. 식사와 카페 체류를 포함해 약 3시간 32분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 여의도공원의 과거 모습입니다. Wpcpey · 2016 · 축소 및 JPEG 압축 · CC BY 4.0",
     "legs": [
       {
         "mode": "도보",
-        "minutes": "14"
+        "minutes": "6"
+      },
+      {
+        "mode": "도보",
+        "minutes": "13"
       },
       {
         "mode": "도보",
         "minutes": "10"
+      },
+      {
+        "mode": "도보",
+        "minutes": "3"
       }
     ],
     "sources": [
@@ -1521,6 +2321,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "label": "카카오맵 · 타마",
+        "url": "https://place.map.kakao.com/13098122"
+      },
+      {
+        "label": "타마 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=M17Bc1R6IjkU"
+      },
+      {
+        "label": "카카오맵 · 스타벅스 여의도한강공원",
+        "url": "https://place.map.kakao.com/1826762505"
+      },
+      {
+        "label": "스타벅스 여의도한강공원 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=CnFZed7tuO9U"
       }
     ]
   },
@@ -1529,7 +2345,7 @@ const recommended=[
     "title": "임진각 바람을 따라 걷는 기억의 길",
     "region": "파주",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "임진각의 분단 흔적과 평화누리의 넓은 언덕을 거쳐 기념관에 들러요.",
     "stops": [
@@ -1546,6 +2362,18 @@ const recommended=[
         }
       },
       {
+        "name": "임진각두부누리",
+        "location": {
+          "id": "1644791662",
+          "name": "임진각두부누리",
+          "address": "경기 파주시 문산읍 임진각로 148-57",
+          "x": 126.73962663882614,
+          "y": 37.89054991082791
+        },
+        "kind": "식사 · 60분",
+        "note": "임진각에서 두부전골을 나눠 먹고 평화누리로 걸어가요."
+      },
+      {
         "name": "임진각 평화누리공원",
         "kind": "산책 · 45분",
         "note": "바람개비가 있는 언덕을 돌아요. 그늘이 적으니 햇볕을 가릴 모자를 챙기세요.",
@@ -1556,6 +2384,18 @@ const recommended=[
           "x": 126.74392019339928,
           "y": 37.89227562736691
         }
+      },
+      {
+        "name": "포비 DMZ",
+        "location": {
+          "id": "926058545",
+          "name": "포비 DMZ",
+          "address": "경기 파주시 문산읍 임진각로 177",
+          "x": 126.74024221423414,
+          "y": 37.88942418971717
+        },
+        "kind": "카페 · 40분",
+        "note": "기념관 관람 시간을 남겨두고 커피나 베이글을 즐겨요. 이른 주문 마감에 유의하세요."
       },
       {
         "name": "국립6.25전쟁납북자기념관",
@@ -1570,15 +2410,23 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,292m, 20분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 임진각관광지의 과거 모습입니다. Rbtjd0201 · 2008 · 축소 및 JPEG 압축 · Public domain",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,887m, 30분. 식사와 카페 체류를 포함해 약 4시간 15분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 임진각관광지의 과거 모습입니다. Rbtjd0201 · 2008 · 축소 및 JPEG 압축 · Public domain",
     "legs": [
       {
         "mode": "도보",
-        "minutes": "9"
+        "minutes": "3"
+      },
+      {
+        "mode": "도보",
+        "minutes": "10"
       },
       {
         "mode": "도보",
         "minutes": "11"
+      },
+      {
+        "mode": "도보",
+        "minutes": "6"
       }
     ],
     "sources": [
@@ -1605,6 +2453,22 @@ const recommended=[
       {
         "label": "사진 원본 · Rbtjd0201",
         "url": "https://commons.wikimedia.org/wiki/File:Imjingak_001.jpg"
+      },
+      {
+        "label": "카카오맵 · 임진각두부누리",
+        "url": "https://place.map.kakao.com/1644791662"
+      },
+      {
+        "label": "임진각두부누리 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=BNqHkSxuqaQu"
+      },
+      {
+        "label": "카카오맵 · 포비 DMZ",
+        "url": "https://place.map.kakao.com/926058545"
+      },
+      {
+        "label": "포비 DMZ · 매장 정보",
+        "url": "https://www.tabling.co.kr/place/6864cb54e92f62afd74e2bfd"
       }
     ]
   },
@@ -1613,10 +2477,22 @@ const recommended=[
     "title": "대학로 전시 한 편과 낙산의 노을",
     "region": "대학로",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "4시간",
     "image": "coffee",
     "desc": "마로니에공원에서 만나 현대미술을 보고, 골목을 올라 성곽 너머 해를 배웅해요.",
     "stops": [
+      {
+        "name": "정돈 대학로점",
+        "location": {
+          "id": "27306859",
+          "name": "정돈 대학로점",
+          "address": "서울 종로구 대학로9길 12",
+          "x": 127.00109477184937,
+          "y": 37.58178894763119
+        },
+        "kind": "식사 · 60분",
+        "note": "대학로에서 등심과 안심 돈가스를 나눠요. 대기 시간을 고려해 전시 관람을 계획하세요."
+      },
       {
         "name": "마로니에공원",
         "kind": "쉼 · 20분",
@@ -1652,9 +2528,21 @@ const recommended=[
           "x": 127.007521763748,
           "y": 37.58056966858
         }
+      },
+      {
+        "name": "개뿔",
+        "location": {
+          "id": "890843625",
+          "name": "개뿔",
+          "address": "서울 종로구 낙산성곽서1길 26",
+          "x": 127.008069450086,
+          "y": 37.5781910083009
+        },
+        "kind": "카페 · 40분",
+        "note": "낙산 성곽길에서 전망을 즐기며 커피를 마셔요. 주택가에서는 조용히 걸어주세요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 962m, 20분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 마로니에공원의 과거 모습입니다. 서울연구원 · 2020 · 축소 및 JPEG 압축 · CC BY 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,579m, 32분. 식사와 카페 체류를 포함해 약 3시간 57분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 마로니에공원의 과거 모습입니다. 서울연구원 · 2020 · 축소 및 JPEG 압축 · CC BY 4.0",
     "legs": [
       {
         "mode": "도보",
@@ -1662,7 +2550,15 @@ const recommended=[
       },
       {
         "mode": "도보",
+        "minutes": "5"
+      },
+      {
+        "mode": "도보",
         "minutes": "15"
+      },
+      {
+        "mode": "도보",
+        "minutes": "7"
       }
     ],
     "sources": [
@@ -1693,6 +2589,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "label": "카카오맵 · 정돈 대학로점",
+        "url": "https://place.map.kakao.com/27306859"
+      },
+      {
+        "label": "정돈 대학로점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=YltfTH9OOS0u"
+      },
+      {
+        "label": "카카오맵 · 개뿔",
+        "url": "https://place.map.kakao.com/890843625"
+      },
+      {
+        "label": "개뿔 · 매장 정보",
+        "url": "https://korean.visitseoul.net/dongdaemun-around/CafeGaeppul/KOPg5kk8b"
       }
     ]
   },
@@ -1701,7 +2613,7 @@ const recommended=[
     "title": "봉은사 처마에서 푸른 수조까지",
     "region": "삼성동",
     "tag": "문화 한 조각",
-    "duration": "4시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "사찰의 고요한 뜰과 높은 책장, 수조 속 작은 세계를 차례로 만나요.",
     "stops": [
@@ -1718,6 +2630,18 @@ const recommended=[
         }
       },
       {
+        "name": "솥내음 스타필드 코엑스몰",
+        "location": {
+          "id": "710342577",
+          "name": "솥내음 스타필드 코엑스몰",
+          "address": "서울 강남구 삼성동 159",
+          "x": 127.0589678550608,
+          "y": 37.51378936783269
+        },
+        "kind": "식사 · 60분",
+        "note": "봉은사에서 코엑스몰로 들어와 따뜻한 솥밥을 먹어요. 몰 내부 안내도에서 매장을 찾으세요."
+      },
+      {
         "name": "별마당도서관",
         "kind": "독서 · 30분",
         "note": "높은 서가 아래에서 서로에게 권하고 싶은 책을 한 권씩 찾아봐요.",
@@ -1728,6 +2652,18 @@ const recommended=[
           "x": 127.06015941426635,
           "y": 37.510192859355016
         }
+      },
+      {
+        "name": "%아라비카 코엑스점",
+        "location": {
+          "id": "109565743",
+          "name": "%아라비카 코엑스점",
+          "address": "서울 강남구 삼성동 159-9",
+          "x": 127.06030170106231,
+          "y": 37.50991257440908
+        },
+        "kind": "카페 · 40분",
+        "note": "별마당도서관 근처에서 라떼를 맛봐요. 층간 이동과 주문 대기는 별도로 잡으세요."
       },
       {
         "name": "코엑스 아쿠아리움",
@@ -1742,15 +2678,23 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,766m, 27분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 봉은사에서 본 코엑스의 과거 모습입니다. Marcin Białek · 2010 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,903m, 31분. 식사와 카페 체류를 포함해 약 4시간 46분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 봉은사에서 본 코엑스의 과거 모습입니다. Marcin Białek · 2010 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
       {
         "mode": "도보",
-        "minutes": "15"
+        "minutes": "7"
       },
       {
         "mode": "도보",
-        "minutes": "12"
+        "minutes": "10"
+      },
+      {
+        "mode": "도보",
+        "minutes": "1"
+      },
+      {
+        "mode": "도보",
+        "minutes": "13"
       }
     ],
     "sources": [
@@ -1785,6 +2729,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 솥내음 스타필드 코엑스몰",
+        "url": "https://place.map.kakao.com/710342577"
+      },
+      {
+        "label": "솥내음 스타필드 코엑스몰 · 매장 정보",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN202402280954374161.do"
+      },
+      {
+        "label": "카카오맵 · %아라비카 코엑스점",
+        "url": "https://place.map.kakao.com/109565743"
+      },
+      {
+        "label": "%아라비카 코엑스점 · 매장 정보",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN202209081415288625.do"
       }
     ]
   },
@@ -1793,10 +2753,22 @@ const recommended=[
     "title": "부천 호수 옆 온실과 만화책",
     "region": "부천",
     "tag": "자연 속으로",
-    "duration": "4시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "상동호수공원을 돌고 온실 속 초록을 지나 만화 속 추억을 찾아가요.",
     "stops": [
+      {
+        "name": "정선당",
+        "location": {
+          "id": "548781064",
+          "name": "정선당",
+          "address": "경기 부천시 원미구 소향로13번길 14-11",
+          "x": 126.74976321355807,
+          "y": 37.50446412141909
+        },
+        "kind": "식사 · 60분",
+        "note": "상동에서 라멘이나 가츠동을 먹고 공원으로 걸어가요. 수피아 예약 전에 여유를 두세요."
+      },
       {
         "name": "상동호수공원",
         "kind": "산책 · 35분",
@@ -1822,6 +2794,18 @@ const recommended=[
         }
       },
       {
+        "name": "오라델떼",
+        "location": {
+          "id": "774651460",
+          "name": "오라델떼",
+          "address": "경기 부천시 원미구 길주로 1",
+          "x": 126.74369421030251,
+          "y": 37.50751992486609
+        },
+        "kind": "카페 · 40분",
+        "note": "만화박물관으로 향하기 전 길주로에서 플랫화이트를 마시며 쉬어요."
+      },
+      {
         "name": "한국만화박물관",
         "kind": "전시 · 65분",
         "note": "좋아했던 만화의 주인공을 찾아봐요. 공원에서 나가기 전에 박물관 휴관과 발권 마감을 확인하세요.",
@@ -1834,15 +2818,23 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,261m, 22분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 한국만화박물관의 과거 모습입니다. hyolee2 · 2014 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,228m, 39분. 식사와 카페 체류를 포함해 약 4시간 49분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 한국만화박물관의 과거 모습입니다. hyolee2 · 2014 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "17"
+      },
       {
         "mode": "도보",
         "minutes": "6"
       },
       {
         "mode": "도보",
-        "minutes": "16"
+        "minutes": "11"
+      },
+      {
+        "mode": "도보",
+        "minutes": "5"
       }
     ],
     "sources": [
@@ -1873,6 +2865,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "label": "카카오맵 · 정선당",
+        "url": "https://place.map.kakao.com/548781064"
+      },
+      {
+        "label": "정선당 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=PgF22A9C54s0"
+      },
+      {
+        "label": "카카오맵 · 오라델떼",
+        "url": "https://place.map.kakao.com/774651460"
+      },
+      {
+        "label": "오라델떼 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=gOQ7YnGr9Td8"
       }
     ]
   },
@@ -1881,7 +2889,7 @@ const recommended=[
     "title": "청계천 돌다리에서 시장 한 입까지",
     "region": "청계천",
     "tag": "가볍게 산책",
-    "duration": "3시간",
+    "duration": "4시간",
     "image": "water",
     "desc": "물소리를 따라 동쪽으로 걷고 광장시장에 들러 따끈한 간식을 나눠요.",
     "stops": [
@@ -1898,6 +2906,18 @@ const recommended=[
         }
       },
       {
+        "name": "무교동북어국집",
+        "location": {
+          "id": "11064200",
+          "name": "무교동북어국집",
+          "address": "서울 중구 을지로1길 38",
+          "x": 126.9798518336699,
+          "y": 37.56773441926809
+        },
+        "kind": "식사 · 60분",
+        "note": "청계광장에서 잠시 무교동 방향으로 걸어 북엇국과 밥을 먹고 광통교로 향해요."
+      },
+      {
         "name": "광통교",
         "kind": "역사 · 15분",
         "note": "다리 아래의 돌에 새긴 무늬를 살펴본 뒤 물길을 따라 동쪽으로 가요.",
@@ -1908,6 +2928,18 @@ const recommended=[
           "x": 126.9810230415467,
           "y": 37.569030245082345
         }
+      },
+      {
+        "name": "호랑이",
+        "location": {
+          "id": "1709558766",
+          "name": "호랑이",
+          "address": "서울 중구 을지로 157",
+          "x": 126.99544970010409,
+          "y": 37.5674657521006
+        },
+        "kind": "카페 · 40분",
+        "note": "시장에 들어가기 전 대림상가에서 호랑이 라떼를 맛봐요. 상가 층별 안내를 확인하세요."
       },
       {
         "name": "광장시장",
@@ -1922,15 +2954,23 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,101m, 36분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 청계천의 과거 모습입니다. Basile Morin · 2024 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,642m, 45분. 식사와 카페 체류를 포함해 약 3시간 40분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 청계천의 과거 모습입니다. Basile Morin · 2024 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
       {
         "mode": "도보",
-        "minutes": "7"
+        "minutes": "6"
       },
       {
         "mode": "도보",
-        "minutes": "29"
+        "minutes": "5"
+      },
+      {
+        "mode": "도보",
+        "minutes": "24"
+      },
+      {
+        "mode": "도보",
+        "minutes": "10"
       }
     ],
     "sources": [
@@ -1961,6 +3001,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 무교동북어국집",
+        "url": "https://place.map.kakao.com/11064200"
+      },
+      {
+        "label": "무교동북어국집 · 매장 정보",
+        "url": "https://korean.visitseoul.net/restaurants/%EB%AC%B4%EA%B5%90%EB%8F%99%EB%B6%81%EC%96%B4%EA%B5%AD%EC%A7%91/KOP010848"
+      },
+      {
+        "label": "카카오맵 · 호랑이",
+        "url": "https://place.map.kakao.com/1709558766"
+      },
+      {
+        "label": "호랑이 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=ocEeIojJ0jDE"
       }
     ]
   },
@@ -1969,7 +3025,7 @@ const recommended=[
     "title": "마곡 온실에서 겸재의 산수까지",
     "region": "마곡",
     "tag": "자연 속으로",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "온실의 잎맥, 옛 배수장의 벽돌, 그림 속 한강을 가까이 들여다봐요.",
     "stops": [
@@ -1998,6 +3054,30 @@ const recommended=[
         }
       },
       {
+        "name": "소곤면옥 양천향교본점",
+        "location": {
+          "id": "1685201182",
+          "name": "소곤면옥 양천향교본점",
+          "address": "서울 강서구 양천로47길 20",
+          "x": 126.838020182033,
+          "y": 37.5713632449749
+        },
+        "kind": "식사 · 60분",
+        "note": "마곡문화관에서 양천향교 쪽으로 걸어 평양냉면으로 점심을 즐겨요."
+      },
+      {
+        "name": "폴바셋 강서마곡DT점",
+        "location": {
+          "id": "221112768",
+          "name": "폴바셋 강서마곡DT점",
+          "address": "서울 강서구 양천로 300",
+          "x": 126.83683899145633,
+          "y": 37.57057414934931
+        },
+        "kind": "카페 · 40분",
+        "note": "겸재정선미술관으로 가기 전 양천로에서 커피를 마셔요. 관람 마감이 가까우면 짧게 쉬어요."
+      },
+      {
         "name": "겸재정선미술관",
         "kind": "전시 · 45분",
         "note": "겸재가 그린 풍경에서 지금도 남은 지형을 찾아보세요. 미술관의 휴관일도 따로 확인해요.",
@@ -2010,7 +3090,7 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,255m, 21분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 서울식물원 주제원의 과거 모습입니다. Saewon108 · 2019 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,671m, 29분. 식사와 카페 체류를 포함해 약 4시간 24분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 서울식물원 주제원의 과거 모습입니다. Saewon108 · 2019 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
       {
         "mode": "도보",
@@ -2018,7 +3098,15 @@ const recommended=[
       },
       {
         "mode": "도보",
-        "minutes": "9"
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "4"
+      },
+      {
+        "mode": "도보",
+        "minutes": "6"
       }
     ],
     "sources": [
@@ -2049,6 +3137,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 소곤면옥 양천향교본점",
+        "url": "https://place.map.kakao.com/1685201182"
+      },
+      {
+        "label": "소곤면옥 양천향교본점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=qI7UqnET8Gsc"
+      },
+      {
+        "label": "카카오맵 · 폴바셋 강서마곡DT점",
+        "url": "https://place.map.kakao.com/221112768"
+      },
+      {
+        "label": "폴바셋 강서마곡DT점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=ov9DqqPGFxog"
       }
     ]
   },
@@ -2057,7 +3161,7 @@ const recommended=[
     "title": "분당의 오래된 집과 탄천 바람",
     "region": "성남 분당",
     "tag": "가볍게 산책",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "중앙공원 연못에서 기와지붕을 지나 황새울공원까지 느긋하게 걸어요.",
     "stops": [
@@ -2086,6 +3190,18 @@ const recommended=[
         }
       },
       {
+        "name": "호시",
+        "location": {
+          "id": "13693283",
+          "name": "호시",
+          "address": "경기 성남시 분당구 분당로53번길 14",
+          "x": 127.1221964844766,
+          "y": 37.38381654650998
+        },
+        "kind": "식사 · 60분",
+        "note": "수내동 가옥을 본 뒤 서현역 쪽으로 걸어 초밥을 즐겨요. 중간 준비 시간을 확인하세요."
+      },
+      {
         "name": "황새울 공원",
         "kind": "쉼 · 30분",
         "note": "탄천 가까운 공원 벤치에서 다리를 쉬어가세요. 돌아갈 때는 수내역 방향을 확인해요.",
@@ -2096,9 +3212,21 @@ const recommended=[
           "x": 127.118222177095,
           "y": 37.3840043950735
         }
+      },
+      {
+        "name": "올덴브라운",
+        "location": {
+          "id": "977779113",
+          "name": "올덴브라운",
+          "address": "경기 성남시 분당구 동판교로52번길 17-7",
+          "x": 127.11524165045984,
+          "y": 37.38650046821303
+        },
+        "kind": "카페 · 40분",
+        "note": "황새울공원에서 판교 쪽으로 조금 더 걸어 커피와 바나나 푸딩을 나눠요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,538m, 42분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 분당중앙공원의 과거 모습입니다. Jfranklee · 2007 · 축소 및 JPEG 압축 · Public domain",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 4,165m, 70분. 식사와 카페 체류를 포함해 약 4시간 10분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 분당중앙공원의 과거 모습입니다. Jfranklee · 2007 · 축소 및 JPEG 압축 · Public domain",
     "legs": [
       {
         "mode": "도보",
@@ -2107,6 +3235,14 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "25"
+      },
+      {
+        "mode": "도보",
+        "minutes": "11"
+      },
+      {
+        "mode": "도보",
+        "minutes": "17"
       }
     ],
     "sources": [
@@ -2133,6 +3269,22 @@ const recommended=[
       {
         "label": "사진 원본 · Jfranklee",
         "url": "https://commons.wikimedia.org/wiki/File:Bundang_Central_Park.JPG"
+      },
+      {
+        "label": "카카오맵 · 호시",
+        "url": "https://place.map.kakao.com/13693283"
+      },
+      {
+        "label": "호시 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=dVp4GRiqmUdt"
+      },
+      {
+        "label": "카카오맵 · 올덴브라운",
+        "url": "https://place.map.kakao.com/977779113"
+      },
+      {
+        "label": "올덴브라운 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=LNLbO9EMw3MB"
       }
     ]
   },
@@ -2141,10 +3293,22 @@ const recommended=[
     "title": "정수장에서 강 위의 다리로",
     "region": "선유도",
     "tag": "자연 속으로",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "water",
     "desc": "물이 지나던 콘크리트 구조물 사이를 거닐다 선유교를 건너 양화의 강변에 닿아요.",
     "stops": [
+      {
+        "name": "온수반 선유도점",
+        "location": {
+          "id": "1213474277",
+          "name": "온수반 선유도점",
+          "address": "서울 영등포구 양평로22가길 6",
+          "x": 126.89377678225296,
+          "y": 37.538595139230736
+        },
+        "kind": "식사 · 60분",
+        "note": "선유도역 근처에서 따뜻한 온반으로 배를 채우고 섬으로 건너가요."
+      },
       {
         "name": "선유도공원",
         "kind": "정원 · 50분",
@@ -2170,6 +3334,18 @@ const recommended=[
         }
       },
       {
+        "name": "카페진정성 한강편커피하우스",
+        "location": {
+          "id": "169086389",
+          "name": "카페진정성 한강편커피하우스",
+          "address": "서울 영등포구 선유로 313",
+          "x": 126.900869139549,
+          "y": 37.5401149854506
+        },
+        "kind": "카페 · 40분",
+        "note": "양화대교 전망카페에서 한강을 보며 쉬어요. 강변에서 다리 위로 올라가는 진입로를 확인하세요."
+      },
+      {
         "name": "양화한강공원",
         "kind": "산책 · 30분",
         "note": "강변을 따라 걷되 자전거도로와 구분된 보행로를 이용하세요.",
@@ -2182,15 +3358,23 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,834m, 29분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 선유교의 과거 모습입니다. Nesnad · 2005 · 축소 및 JPEG 압축 · CC BY 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 3,218m, 53분. 식사와 카페 체류를 포함해 약 4시간 8분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 선유교의 과거 모습입니다. Nesnad · 2005 · 축소 및 JPEG 압축 · CC BY 4.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "18"
+      },
       {
         "mode": "도보",
         "minutes": "13"
       },
       {
         "mode": "도보",
-        "minutes": "16"
+        "minutes": "12"
+      },
+      {
+        "mode": "도보",
+        "minutes": "10"
       }
     ],
     "sources": [
@@ -2221,6 +3405,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "label": "카카오맵 · 온수반 선유도점",
+        "url": "https://place.map.kakao.com/1213474277"
+      },
+      {
+        "label": "온수반 선유도점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=I2jC22SxxfHb"
+      },
+      {
+        "label": "카카오맵 · 카페진정성 한강편커피하우스",
+        "url": "https://place.map.kakao.com/169086389"
+      },
+      {
+        "label": "카페진정성 한강편커피하우스 · 매장 정보",
+        "url": "https://korean.visitseoul.net/restaurants/cafejinjungsung/KOP7byvis"
       }
     ]
   },
@@ -2229,7 +3429,7 @@ const recommended=[
     "title": "인사동 손길을 따라 걷는 골목",
     "region": "인사동",
     "tag": "가볍게 산책",
-    "duration": "2시간",
+    "duration": "4시간",
     "image": "forest",
     "desc": "조계사의 단청에서 공예품 가게까지, 마음에 드는 색을 하나씩 찾아봐요.",
     "stops": [
@@ -2258,6 +3458,30 @@ const recommended=[
         }
       },
       {
+        "name": "이문설농탕",
+        "location": {
+          "id": "24725293",
+          "name": "이문설농탕",
+          "address": "서울 종로구 우정국로 38-13",
+          "x": 126.983907557385,
+          "y": 37.5727337640939
+        },
+        "kind": "식사 · 60분",
+        "note": "쌈지길을 둘러본 뒤 우정국로 쪽에서 설농탕 한 그릇을 즐겨요."
+      },
+      {
+        "name": "결",
+        "location": {
+          "id": "517442171",
+          "name": "결",
+          "address": "서울 종로구 우정국로 26",
+          "x": 126.9835749364385,
+          "y": 37.57188858492207
+        },
+        "kind": "카페 · 40분",
+        "note": "식당에서 종각 방향으로 조금 걸어 커피와 까눌레를 나눠봐요."
+      },
+      {
         "name": "남인사마당",
         "kind": "산책 · 20분",
         "note": "인사동길 남쪽까지 내려오며 눈에 남은 공예품 이야기를 나눠요.",
@@ -2270,7 +3494,7 @@ const recommended=[
         }
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 764m, 13분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 조계사의 과거 모습입니다. Francisco Anzola · 2007 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,561m, 26분. 식사와 카페 체류를 포함해 약 3시간 36분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 조계사의 과거 모습입니다. Francisco Anzola · 2007 · 축소 및 JPEG 압축 · CC BY 2.0",
     "legs": [
       {
         "mode": "도보",
@@ -2279,6 +3503,14 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "2"
+      },
+      {
+        "mode": "도보",
+        "minutes": "11"
       }
     ],
     "sources": [
@@ -2305,6 +3537,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY 2.0",
         "url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "label": "카카오맵 · 이문설농탕",
+        "url": "https://place.map.kakao.com/24725293"
+      },
+      {
+        "label": "이문설농탕 · 매장 정보",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=352&vcontsId=100222"
+      },
+      {
+        "label": "카카오맵 · 결",
+        "url": "https://place.map.kakao.com/517442171"
+      },
+      {
+        "label": "결 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=jCyby5i6FH4K"
       }
     ]
   },
@@ -2313,10 +3561,22 @@ const recommended=[
     "title": "남한산성 행궁에서 서문 능선까지",
     "region": "경기 광주 남한산성",
     "tag": "자연 속으로",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "forest",
     "desc": "산속 행궁을 둘러보고 수어장대를 거쳐 서문까지 오르는 짧고 가파른 산행이에요.",
     "stops": [
+      {
+        "name": "두부공방",
+        "location": {
+          "id": "24875811",
+          "name": "두부공방",
+          "address": "경기 광주시 남한산성면 남한산성로 769-18",
+          "x": 127.1845264911418,
+          "y": 37.47721968047834
+        },
+        "kind": "식사 · 60분",
+        "note": "행궁에 들어가기 전 두부 요리로 속을 채워요. 산행 전에 물도 준비하세요."
+      },
       {
         "name": "남한산성 행궁",
         "kind": "역사 · 45분",
@@ -2352,10 +3612,26 @@ const recommended=[
           "x": 127.176071559616,
           "y": 37.4846442732564
         }
+      },
+      {
+        "name": "카페 작은 숲",
+        "location": {
+          "id": "857666059",
+          "name": "카페 작은 숲",
+          "address": "경기 광주시 남한산성면 남한산성로780번길 45",
+          "x": 127.18216466854822,
+          "y": 37.481369784607416
+        },
+        "kind": "카페 · 40분",
+        "note": "서문에서 산성 마을 쪽으로 내려와 따뜻한 음료로 쉬어요. 해 지기 전에 하산하세요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,766m, 42분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 남한산성 행궁의 과거 모습입니다. Khitai (a flickr user) · 2002 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,991m, 65분. 식사와 카페 체류를 포함해 약 4시간 30분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 남한산성 행궁의 과거 모습입니다. Khitai (a flickr user) · 2002 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "8"
+      },
       {
         "mode": "도보",
         "minutes": "31"
@@ -2363,6 +3639,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "11"
+      },
+      {
+        "mode": "도보",
+        "minutes": "15"
       }
     ],
     "sources": [
@@ -2393,6 +3673,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 2.0",
         "url": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "label": "카카오맵 · 두부공방",
+        "url": "https://place.map.kakao.com/24875811"
+      },
+      {
+        "label": "두부공방 · 매장 정보",
+        "url": "https://www.tabling.co.kr/place/677cd5de66de5f06988ffaa8"
+      },
+      {
+        "label": "카카오맵 · 카페 작은 숲",
+        "url": "https://place.map.kakao.com/857666059"
+      },
+      {
+        "label": "카페 작은 숲 · 매장 정보",
+        "url": "https://www.tabling.co.kr/place/677cd21566de5f06988910ad"
       }
     ]
   },
@@ -2401,10 +3697,22 @@ const recommended=[
     "title": "능동 숲길에서 만나는 동물 친구들",
     "region": "능동",
     "tag": "자연 속으로",
-    "duration": "2시간",
+    "duration": "4시간",
     "image": "forest",
     "desc": "어린이대공원 정문에서 옛 건축물을 지나 동물원까지 짧게 걸어요.",
     "stops": [
+      {
+        "name": "은혜즉석떡볶이",
+        "location": {
+          "id": "11354357",
+          "name": "은혜즉석떡볶이",
+          "address": "서울 광진구 광나루로 381-1",
+          "x": 127.07232485191693,
+          "y": 37.54813531833237
+        },
+        "kind": "식사 · 60분",
+        "note": "세종대 쪽에서 짜장 양념 즉석떡볶이를 나눠 먹고 정문으로 걸어가요."
+      },
       {
         "name": "서울어린이대공원 정문",
         "kind": "산책 · 20분",
@@ -2440,10 +3748,26 @@ const recommended=[
           "x": 127.082318892024,
           "y": 37.5482386958136
         }
+      },
+      {
+        "name": "데케드파크",
+        "location": {
+          "id": "2078095229",
+          "name": "데케드파크",
+          "address": "서울 광진구 자양로37길 55",
+          "x": 127.085618147096,
+          "y": 37.5487373047983
+        },
+        "kind": "카페 · 40분",
+        "note": "동물원을 본 뒤 아차산역 방향으로 나와 브런치 카페에서 커피를 마셔요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 817m, 14분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 서울어린이대공원 정문의 과거 모습입니다. Integral · 2011 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,119m, 36분. 식사와 카페 체류를 포함해 약 3시간 51분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 서울어린이대공원 정문의 과거 모습입니다. Integral · 2011 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "10"
+      },
       {
         "mode": "도보",
         "minutes": "7"
@@ -2451,6 +3775,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "12"
       }
     ],
     "sources": [
@@ -2464,7 +3792,7 @@ const recommended=[
       },
       {
         "label": "식물원 운영 중단",
-        "url": "https://www.sisul.or.kr/open_content/childrenpark/bbs/bbsMsgDetail.do%3Bjsessionid%3DkygBCt9Xap8JCR06f7AM5iqeKELGhK9lJNU8wwaOEv5c6yQlTbwmmuMUlLvdCRbq.etisw2_servlet_user?bcd=notice&msg_seq=8749"
+        "url": "https://www.sisul.or.kr/open_content/childrenpark/bbs/bbsMsgDetail.do?bcd=notice&msg_seq=8749"
       },
       {
         "label": "카카오맵 · 서울어린이대공원 정문",
@@ -2485,6 +3813,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "label": "카카오맵 · 은혜즉석떡볶이",
+        "url": "https://place.map.kakao.com/11354357"
+      },
+      {
+        "label": "은혜즉석떡볶이 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=j5p9o2fsghKj"
+      },
+      {
+        "label": "카카오맵 · 데케드파크",
+        "url": "https://place.map.kakao.com/2078095229"
+      },
+      {
+        "label": "데케드파크 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=19roYTELUjlx"
       }
     ]
   },
@@ -2493,10 +3837,22 @@ const recommended=[
     "title": "독립문에서 기억을 따라 걷는 길",
     "region": "독립문",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "석조문과 붉은 벽돌 옥사를 지나 공원에서 조용히 생각을 정리해요.",
     "stops": [
+      {
+        "name": "대성집",
+        "location": {
+          "id": "24448306",
+          "name": "대성집",
+          "address": "서울 종로구 사직로 5",
+          "x": 126.96088845235445,
+          "y": 37.572704956161914
+        },
+        "kind": "식사 · 60분",
+        "note": "독립문 가까이에서 도가니탕으로 시작해요. 재료 소진과 휴무를 확인하세요."
+      },
       {
         "name": "독립문",
         "kind": "역사 · 15분",
@@ -2532,10 +3888,26 @@ const recommended=[
           "x": 126.955398396095,
           "y": 37.5744058898155
         }
+      },
+      {
+        "name": "프릳츠 독립문점",
+        "location": {
+          "id": "1078751364",
+          "name": "프릳츠 독립문점",
+          "address": "서울 종로구 통일로12길 24-1",
+          "x": 126.960714682168,
+          "y": 37.5737996072201
+        },
+        "kind": "카페 · 40분",
+        "note": "독립공원에서 통일로 쪽으로 걸어가 빵과 커피를 골라요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 802m, 13분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 독립문의 과거 모습입니다. Rtflakfizer · 2016 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 1,779m, 30분. 식사와 카페 체류를 포함해 약 4시간 5분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 독립문의 과거 모습입니다. Rtflakfizer · 2016 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "4"
+      },
       {
         "mode": "도보",
         "minutes": "11"
@@ -2543,6 +3915,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "2"
+      },
+      {
+        "mode": "도보",
+        "minutes": "13"
       }
     ],
     "sources": [
@@ -2573,6 +3949,22 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "label": "카카오맵 · 대성집",
+        "url": "https://place.map.kakao.com/24448306"
+      },
+      {
+        "label": "대성집 · 매장 정보",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67971"
+      },
+      {
+        "label": "카카오맵 · 프릳츠 독립문점",
+        "url": "https://place.map.kakao.com/1078751364"
+      },
+      {
+        "label": "프릳츠 독립문점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=Fo7alVkHnxc6"
       }
     ]
   },
@@ -2581,10 +3973,22 @@ const recommended=[
     "title": "용인 민속촌에서 옛 마을 한 바퀴",
     "region": "용인",
     "tag": "문화 한 조각",
-    "duration": "3시간",
+    "duration": "5시간",
     "image": "coffee",
     "desc": "마을의 집과 관아를 둘러본 뒤 세계 여러 지역의 생활문화를 만나봐요.",
     "stops": [
+      {
+        "name": "두부마당 민속촌점",
+        "location": {
+          "id": "8942318",
+          "name": "두부마당 민속촌점",
+          "address": "경기 용인시 기흥구 민속촌로 75",
+          "x": 127.11283488689534,
+          "y": 37.256392732039
+        },
+        "kind": "식사 · 60분",
+        "note": "민속촌에 들어가기 전 두부보쌈을 나누고 입구까지 걸어요."
+      },
       {
         "name": "한국민속촌",
         "kind": "민속 · 70분",
@@ -2620,10 +4024,26 @@ const recommended=[
           "x": 127.117528436457,
           "y": 37.2576550322742
         }
+      },
+      {
+        "name": "스타벅스 한국민속촌DT점",
+        "location": {
+          "id": "1762719124",
+          "name": "스타벅스 한국민속촌DT점",
+          "address": "경기 용인시 기흥구 사은로 110",
+          "x": 127.11684032312,
+          "y": 37.2558824611399
+        },
+        "kind": "카페 · 40분",
+        "note": "민속촌 관람을 마치고 밖으로 나와 사은로 매장에서 쉬어가요. 재입장 조건을 먼저 확인하세요."
       }
     ],
-    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,009m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 한국민속촌의 과거 모습입니다. Isaac Crumm at English Wikipedia · 2006 · 축소 및 JPEG 압축 · Public domain",
+    "sourceNote": "2026.12.22 확인 · 카카오맵 도보 약 2,676m, 42분. 식사와 카페 체류를 포함해 약 4시간 47분 예상해요. 대기 시간은 별도예요. 방문 전 휴무일과 주문 마감을 확인하세요. 대표 사진은 한국민속촌의 과거 모습입니다. Isaac Crumm at English Wikipedia · 2006 · 축소 및 JPEG 압축 · Public domain",
     "legs": [
+      {
+        "mode": "도보",
+        "minutes": "13"
+      },
       {
         "mode": "도보",
         "minutes": "5"
@@ -2631,6 +4051,10 @@ const recommended=[
       {
         "mode": "도보",
         "minutes": "11"
+      },
+      {
+        "mode": "도보",
+        "minutes": "13"
       }
     ],
     "sources": [
@@ -2657,42 +4081,58 @@ const recommended=[
       {
         "label": "사진 원본 · Isaac Crumm at English Wikipedia",
         "url": "https://commons.wikimedia.org/wiki/File:TightropewalkerKoreanFolkVillage.jpg"
+      },
+      {
+        "label": "카카오맵 · 두부마당 민속촌점",
+        "url": "https://place.map.kakao.com/8942318"
+      },
+      {
+        "label": "두부마당 민속촌점 · 매장 정보",
+        "url": "https://www.diningcode.com/profile.php?rid=JiaUJZki3mHP"
+      },
+      {
+        "label": "카카오맵 · 스타벅스 한국민속촌DT점",
+        "url": "https://place.map.kakao.com/1762719124"
+      },
+      {
+        "label": "스타벅스 한국민속촌DT점 · 매장 정보",
+        "url": "https://daejeon.ferrorium.com/p/cafe/1458440940"
       }
     ]
   }
 ];
 const coverCredits=new Map([
-  [recommended[0],{url:'/assets/seoul-real.jpg',author:'Christian Bolz',year:2013,license:'CC BY-SA 4.0'}],
-  [recommended[1],{url:'/assets/tongin-real.jpg',author:'Luvepoli',year:2015,license:'CC BY-SA 4.0'}],
-  [recommended[2],{url:'/assets/deoksu-real.jpg',author:'Mobius6',year:2024,license:'CC BY 4.0'}],
+  [recommended[0],{"url":"/assets/seoul-real.jpg","author":"Christian Bolz","year":2013,"license":"CC BY-SA 4.0","subject":"서울숲","index":0}],
+  [recommended[1],{"url":"/assets/tongin-real.jpg","author":"Luvepoli","year":2015,"license":"CC BY-SA 4.0","subject":"통인시장","index":1}],
+  [recommended[2],{"url":"/assets/deoksu-real.jpg","author":"Mobius6","year":2024,"license":"CC BY 4.0","subject":"덕수궁","index":1}],
+  [recommended[3],{"url":"/assets/palace-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":1,"subject":"경복궁 광화문"}],
+  [recommended[4],{"url":"/assets/songdo-real.jpg","author":"José Carioca","year":"2021","license":"CC BY-SA 4.0","index":1,"subject":"송도센트럴파크"}],
+  [recommended[5],{"url":"/assets/jamsil-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":1,"subject":"석촌호수 일대"}],
+  [recommended[6],{"url":"/assets/suwon-real.jpg","author":"잉여빵","year":"2011","license":"CC BY-SA 3.0","index":1,"subject":"화성행궁"}],
+  [recommended[7],{"url":"/assets/anguk-real.jpg","author":"Jordan Wooley","year":"2008","license":"CC BY-SA 2.0","index":0,"subject":"창덕궁"}],
+  [recommended[8],{"url":"/assets/incheon-real.jpg","author":"Mobius6","year":"2023","license":"CC BY-SA 4.0","index":0,"subject":"인천차이나타운"}],
+  [recommended[9],{"url":"/assets/ddp-real.jpg","author":"Eugene Lim","year":"2014","license":"CC BY 2.0","index":1,"subject":"동대문디자인플라자"}],
+  [recommended[10],{"url":"/assets/olympic-real.jpg","author":"Asfreeas","year":"2013","license":"CC BY-SA 3.0","index":3,"subject":"한성백제박물관"}],
+  [recommended[11],{"url":"/assets/ilsan-real.jpg","author":"travel oriented","year":"2013","license":"CC BY-SA 2.0","index":0,"subject":"일산호수공원"}],
+  [recommended[12],{"url":"/assets/ichon-real.jpg","author":"Richard Mortel","year":"2018","license":"CC BY 2.0","index":1,"subject":"국립중앙박물관"}],
+  [recommended[13],{"url":"/assets/mapo-real.jpg","author":"Vanessaliam","year":"2013","license":"CC BY-SA 3.0","index":1,"subject":"월드컵공원 일대"}],
+  [recommended[14],{"url":"/assets/gwacheon-real.jpg","author":"Isaac Crumm","year":"2006","license":"Public domain","index":3,"subject":"서울대공원 장미원"}],
+  [recommended[15],{"url":"/assets/namsan-real.jpg","author":"Pectus Solentis","year":"2009","license":"CC BY-SA 2.0 kr","index":1,"subject":"남산도서관"}],
+  [recommended[16],{"url":"/assets/yeouido-real.jpg","author":"Wpcpey","year":"2016","license":"CC BY 4.0","index":0,"subject":"여의도공원"}],
+  [recommended[17],{"url":"/assets/paju-real.jpg","author":"Rbtjd0201","year":"2008","license":"Public domain","index":0,"subject":"임진각관광지"}],
+  [recommended[18],{"url":"/assets/hyehwa-real.jpg","author":"서울연구원","year":"2020","license":"CC BY 4.0","index":1,"subject":"마로니에공원"}],
+  [recommended[19],{"url":"/assets/coex-real.jpg","author":"Marcin Białek","year":"2010","license":"CC BY-SA 4.0","index":0,"subject":"봉은사에서 본 코엑스"}],
+  [recommended[20],{"url":"/assets/bucheon-real.jpg","author":"hyolee2","year":"2014","license":"CC BY-SA 3.0","index":4,"subject":"한국만화박물관"}],
+  [recommended[21],{"url":"/assets/cheonggye-real.jpg","author":"Basile Morin","year":"2024","license":"CC BY-SA 4.0","index":0,"subject":"청계천"}],
+  [recommended[22],{"url":"/assets/magok-real.jpg","author":"Saewon108","year":"2019","license":"CC BY-SA 4.0","index":0,"subject":"서울식물원 주제원"}],
+  [recommended[23],{"url":"/assets/bundang-real.jpg","author":"Jfranklee","year":"2007","license":"Public domain","index":0,"subject":"분당중앙공원"}],
+  [recommended[24],{"url":"/assets/seonyu-real.jpg","author":"Nesnad","year":"2005","license":"CC BY 4.0","index":2,"subject":"선유교"}],
+  [recommended[25],{"url":"/assets/jongno-real.jpg","author":"Francisco Anzola","year":"2007","license":"CC BY 2.0","index":0,"subject":"조계사"}],
+  [recommended[26],{"url":"/assets/namhan-real.jpg","author":"Khitai (a flickr user)","year":"2002","license":"CC BY-SA 2.0","index":1,"subject":"남한산성 행궁"}],
+  [recommended[27],{"url":"/assets/children-real.jpg","author":"Integral","year":"2011","license":"CC BY-SA 3.0","index":1,"subject":"서울어린이대공원 정문"}],
+  [recommended[28],{"url":"/assets/seodaemun-real.jpg","author":"Rtflakfizer","year":"2016","license":"CC BY-SA 4.0","index":1,"subject":"독립문"}],
+  [recommended[29],{"url":"/assets/koreanfolk-real.jpg","author":"Isaac Crumm at English Wikipedia","year":"2006","license":"Public domain","index":1,"subject":"한국민속촌"}]
 ]);
-coverCredits.set(recommended[3],{"url":"/assets/palace-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":0,"subject":"경복궁 광화문"});
-coverCredits.set(recommended[4],{"url":"/assets/songdo-real.jpg","author":"José Carioca","year":"2021","license":"CC BY-SA 4.0","index":0,"subject":"송도센트럴파크"});
-coverCredits.set(recommended[5],{"url":"/assets/jamsil-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":0,"subject":"석촌호수 일대"});
-coverCredits.set(recommended[6],{"url":"/assets/suwon-real.jpg","author":"잉여빵","year":"2011","license":"CC BY-SA 3.0","index":0,"subject":"화성행궁"});
-coverCredits.set(recommended[7],{"url":"/assets/anguk-real.jpg","author":"Jordan Wooley","year":"2008","license":"CC BY-SA 2.0","index":0,"subject":"창덕궁"});
-coverCredits.set(recommended[8],{"url":"/assets/incheon-real.jpg","author":"Mobius6","year":"2023","license":"CC BY-SA 4.0","index":0,"subject":"인천차이나타운"});
-coverCredits.set(recommended[9],{"url":"/assets/ddp-real.jpg","author":"Eugene Lim","year":"2014","license":"CC BY 2.0","index":0,"subject":"동대문디자인플라자"});
-coverCredits.set(recommended[10],{"url":"/assets/olympic-real.jpg","author":"Asfreeas","year":"2013","license":"CC BY-SA 3.0","index":2,"subject":"한성백제박물관"});
-coverCredits.set(recommended[11],{"url":"/assets/ilsan-real.jpg","author":"travel oriented","year":"2013","license":"CC BY-SA 2.0","index":0,"subject":"일산호수공원"});
-coverCredits.set(recommended[12],{"url":"/assets/ichon-real.jpg","author":"Richard Mortel","year":"2018","license":"CC BY 2.0","index":0,"subject":"국립중앙박물관"});
-coverCredits.set(recommended[13],{"url":"/assets/mapo-real.jpg","author":"Vanessaliam","year":"2013","license":"CC BY-SA 3.0","index":0,"subject":"월드컵공원 일대"});
-coverCredits.set(recommended[14],{"url":"/assets/gwacheon-real.jpg","author":"Isaac Crumm","year":"2006","license":"Public domain","index":1,"subject":"서울대공원 장미원"});
-coverCredits.set(recommended[15],{"url":"/assets/namsan-real.jpg","author":"Pectus Solentis","year":"2009","license":"CC BY-SA 2.0 kr","index":0,"subject":"남산도서관"});
-coverCredits.set(recommended[16],{"url":"/assets/yeouido-real.jpg","author":"Wpcpey","year":"2016","license":"CC BY 4.0","index":0,"subject":"여의도공원"});
-coverCredits.set(recommended[17],{"url":"/assets/paju-real.jpg","author":"Rbtjd0201","year":"2008","license":"Public domain","index":0,"subject":"임진각관광지"});
-coverCredits.set(recommended[18],{"url":"/assets/hyehwa-real.jpg","author":"서울연구원","year":"2020","license":"CC BY 4.0","index":0,"subject":"마로니에공원"});
-coverCredits.set(recommended[19],{"url":"/assets/coex-real.jpg","author":"Marcin Białek","year":"2010","license":"CC BY-SA 4.0","index":0,"subject":"봉은사에서 본 코엑스"});
-coverCredits.set(recommended[20],{"url":"/assets/bucheon-real.jpg","author":"hyolee2","year":"2014","license":"CC BY-SA 3.0","index":2,"subject":"한국만화박물관"});
-coverCredits.set(recommended[21],{"url":"/assets/cheonggye-real.jpg","author":"Basile Morin","year":"2024","license":"CC BY-SA 4.0","index":0,"subject":"청계천"});
-coverCredits.set(recommended[22],{"url":"/assets/magok-real.jpg","author":"Saewon108","year":"2019","license":"CC BY-SA 4.0","index":0,"subject":"서울식물원 주제원"});
-coverCredits.set(recommended[23],{"url":"/assets/bundang-real.jpg","author":"Jfranklee","year":"2007","license":"Public domain","index":0,"subject":"분당중앙공원"});
-coverCredits.set(recommended[24],{"url":"/assets/seonyu-real.jpg","author":"Nesnad","year":"2005","license":"CC BY 4.0","index":1,"subject":"선유교"});
-coverCredits.set(recommended[25],{"url":"/assets/jongno-real.jpg","author":"Francisco Anzola","year":"2007","license":"CC BY 2.0","index":0,"subject":"조계사"});
-coverCredits.set(recommended[26],{"url":"/assets/namhan-real.jpg","author":"Khitai (a flickr user)","year":"2002","license":"CC BY-SA 2.0","index":0,"subject":"남한산성 행궁"});
-coverCredits.set(recommended[27],{"url":"/assets/children-real.jpg","author":"Integral","year":"2011","license":"CC BY-SA 3.0","index":0,"subject":"서울어린이대공원 정문"});
-coverCredits.set(recommended[28],{"url":"/assets/seodaemun-real.jpg","author":"Rtflakfizer","year":"2016","license":"CC BY-SA 4.0","index":0,"subject":"독립문"});
-coverCredits.set(recommended[29],{"url":"/assets/koreanfolk-real.jpg","author":"Isaac Crumm at English Wikipedia","year":"2006","license":"Public domain","index":0,"subject":"한국민속촌"});
 const samples=[...recommended,
 {id:'seongsu-slow',title:'서두르지 않는 성수의 오후',region:'성수',tag:'감성 카페',duration:'4시간',desc:'커피 한 잔에서 시작해, 초록빛 산책으로 끝나는 하루.',image:'cafe',stops:[{name:'성수동 카페 거리',kind:'카페',note:'마음에 드는 카페에 들어가 오늘의 첫 커피를 골라요. 창가 자리에 앉아 잠시 쉬어도 좋아요.'},{name:'서울숲',kind:'산책',note:'정해진 길 없이 나무 그늘을 따라 걸어요. 함께 찍고 싶은 순간을 한 장 남겨보세요.'},{name:'뚝섬 한강공원',kind:'노을',note:'해 질 무렵 강변에 앉아 하루를 마무리해요. 돗자리와 가벼운 겉옷을 챙기면 좋아요.'}]},
 {id:'yeonnam-walk',title:'골목마다, 연남의 작은 취향',region:'연남',tag:'가볍게 산책',duration:'3시간',desc:'작은 가게와 커피 향을 따라 걷는 느긋한 골목 여행.',image:'coffee',stops:[{name:'경의선숲길',kind:'산책',note:'숲길 벤치에서 만나 가볍게 산책을 시작해요.'},{name:'연남동 골목',kind:'구경',note:'눈길이 가는 작은 가게들을 천천히 둘러보세요.'},{name:'연남동 카페',kind:'카페',note:'오늘 발견한 것들을 이야기하며 쉬어가요.'}]},
@@ -3221,7 +4661,7 @@ function card(c){
   </article>`;
 }
 function matchesCourse(c){
-  const haystack=[c.title,c.desc,c.tag,c.region,...c.stops.flatMap(s=>[s.name,s.kind,s.location?.address])].join(' ').toLowerCase().replace(/\s/g,'');
+  const haystack=[c.title,c.desc,c.tag,c.region,...c.stops.flatMap(s=>[s.name,s.kind,s.location?.address,s.kind.startsWith("식사")?"맛집 식당":""])].join(' ').toLowerCase().replace(/\s/g,'');
   return (category==='전체'||c.tag===category)&&(region==='전체 지역'||c.region===region)&&
     (!durationFilter||c.duration===durationFilter)&&query.toLowerCase().trim().split(/\s+/).every(word=>haystack.includes(word));
 }
@@ -3291,17 +4731,19 @@ function jumpTo(id){
 }
 function sourcePanel(c){
   if(!Array.isArray(c.sources))return '';
-  const links=c.sources.slice(0,12).filter(x=>x&&typeof x.label==='string'&&typeof x.url==='string'&&/^https:\/\//.test(x.url));
+  const links=c.sources.slice(0,20).filter(x=>x&&typeof x.label==='string'&&typeof x.url==='string'&&/^https:\/\//.test(x.url));
   return `<details class="course-sources"><summary>코스와 사진 출처</summary><p>${esc(typeof c.sourceNote==='string'?c.sourceNote:'')}</p><div>${links.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)} ${icon('external')}</a>`).join('')}</div></details>`;
 }
 function timelineStop(c,s,i){
   const leg=c.legs?.[i],placeId=s.location?.id;
+  const storeInfo=coverCredits.has(c)&&c.sources?.find(link=>link.label===s.name+' · 매장 정보'&&link.url.startsWith('https://'));
   const href=typeof placeId==='string'&&/^\d+$/.test(placeId)?'https://place.map.kakao.com/'+placeId:'https://map.kakao.com/?q='+encodeURIComponent(s.location?.name||c.region+' '+s.name);
   return `<article class="stop">
     <span class="stop-number">${i+1}</span><h3>${esc(s.name)}</h3><span class="stop-kind">${esc(s.kind)}</span>
     ${s.photo&&s.photo!==c.photo?`<img class="stop-photo" src="${esc(s.photo)}" alt="${esc(s.name)} 사진" loading="lazy">`:''}
     ${s.note?`<p>${esc(s.note)}</p>`:''}
     <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${icon('pin')}${esc(s.location?.address||'카카오맵에서 장소 검색')} ${icon('external')}</a>
+    ${storeInfo?`<a href="${esc(storeInfo.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)} 매장 정보">매장 정보 ${icon('external')}</a>`:''}
     <button class="keep-place" data-keep="${i}">＋ 장소 저장</button>
     ${i<c.stops.length-1?`<div class="travel-summary" data-travel-summary="${i}">다음 장소까지 · ${esc(leg?.mode||'미정')}${leg?.minutes?` · 예상 약 ${esc(leg.minutes)}분`:''}</div>`:''}
   </article>`;

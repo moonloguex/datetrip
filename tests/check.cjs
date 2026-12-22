@@ -12,7 +12,7 @@ location.hash='#trip/%';route();
 for(const asset of ['cafe.jpg','coffee.jpg','forest.jpg','water.jpg','DateTripUI.woff2'])assert.ok(fs.statSync('client/assets/'+asset).size>1000);
 console.log('PASS: all provided course schemas, Unicode share round-trips, invalid/oversized payload rejection, HTML escaping, malformed route recovery, local assets.');
 vm.runInContext(`
-const photoCourse=structuredClone(samples.find(c=>!c.photo));photoCourse.photo='data:image/jpeg;base64,/9j/';photoCourse.stops[0].photo=photoCourse.photo;photoCourse.legs=[{mode:'도보',minutes:'15'},{mode:'대중교통',minutes:'20'}];
+const photoCourse=structuredClone(samples.find(c=>!c.photo));photoCourse.stops=photoCourse.stops.slice(0,3);photoCourse.photo='data:image/jpeg;base64,/9j/';photoCourse.stops[0].photo=photoCourse.photo;photoCourse.legs=[{mode:'도보',minutes:'15'},{mode:'대중교통',minutes:'20'}];
 if(!validCourse(photoCourse))throw Error('Valid photo and transport rejected');
 if(!card(photoCourse).includes(photoCourse.photo))throw Error('Cover not rendered');
 detail(photoCourse);if(!document.querySelector('main').innerHTML.includes('약 15분'))throw Error('Transport detail missing');
@@ -27,9 +27,9 @@ console.log('PASS: photo validation, cover/detail rendering, transport bounds, e
 vm.runInContext(`
 if(recommended.length!==30)throw Error('Missing recommendations');
 if(new Set(recommended.map(c=>c.id)).size!==30 || new Set(recommended.map(coursePhoto)).size!==30)throw Error('Duplicate course or cover');
-if(new Set(recommended.flatMap(c=>c.stops.map(s=>s.location.id))).size!==90)throw Error('Duplicate or missing place');
+if(new Set(recommended.flatMap(c=>c.stops.map(s=>s.location.id))).size!==150)throw Error('Duplicate or missing place');
 for(const c of recommended){
- if(c.stops.length!==3||c.legs.some(l=>l.mode!=='도보'||!Number(l.minutes))||!c.stops.every(s=>c.sources.some(x=>x.url==='https://place.map.kakao.com/'+s.location.id)))throw Error(c.id);
+ if(c.stops.length!==5||!c.stops.some(s=>s.kind.startsWith("식사"))||!c.stops.some(s=>s.kind.startsWith("카페"))||c.sources.length>20||c.legs.some(l=>l.mode!=='도보'||!Number(l.minutes))||!c.stops.every(s=>c.sources.some(x=>x.url==='https://place.map.kakao.com/'+s.location.id)))throw Error(c.id);
  if(!validCourse(c)||!coursePhoto(c).startsWith('/assets/')||c.photo||c.stops[0].photo||c.legs.length!==c.stops.length-1)throw Error('Expected one local photo per recommendation');
  detail(c);const html=document.querySelector('main').innerHTML;
  if(!html.includes('코스와 사진 출처')||!html.includes('추천 코스')||html.includes('서비스 체험을 위한 예시'))throw Error('Wrong course provenance');

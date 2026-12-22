@@ -61,11 +61,11 @@ const recommended=[
     "legs": [
       {
         "mode": "도보",
-        "minutes": "10"
+        "minutes": "12"
       },
       {
         "mode": "도보",
-        "minutes": "20"
+        "minutes": "30"
       }
     ],
     "sources": [
@@ -88,9 +88,29 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "label": "서울숲",
+        "url": "https://parks.seoul.go.kr/park/detailView.do?pIdx=5"
+      },
+      {
+        "label": "대림창고",
+        "url": "https://korean.visitseoul.net/restaurants/daelimchanggo/KOPf8jiyc"
+      },
+      {
+        "label": "카카오맵 · 서울숲",
+        "url": "https://place.map.kakao.com/11331488"
+      },
+      {
+        "label": "카카오맵 · 서울숲카페거리",
+        "url": "https://place.map.kakao.com/1780698606"
+      },
+      {
+        "label": "카카오맵 · 성수동대림창고갤러리",
+        "url": "https://place.map.kakao.com/1128989913"
       }
     ],
-    "sourceNote": "자료 확인: 2026.10.12 · 데이트립이 자료를 바탕으로 재구성한 추천 동선입니다. 이동 시간은 도보 계획용 추정치이며 대기 시간은 별도입니다. 대표·첫 장소 사진: Christian Bolz, 2013년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,611m, 42분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표·첫 장소 사진: Christian Bolz, 2013년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
   },
   {
     "id": "recommended-seochon",
@@ -141,11 +161,11 @@ const recommended=[
     "legs": [
       {
         "mode": "도보",
-        "minutes": "10"
+        "minutes": "7"
       },
       {
         "mode": "도보",
-        "minutes": "10"
+        "minutes": "9"
       }
     ],
     "sources": [
@@ -164,9 +184,25 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "label": "박노수미술관",
+        "url": "https://www.jfac.or.kr/site/main/content/parkns01"
+      },
+      {
+        "label": "카카오맵 · 통인시장",
+        "url": "https://place.map.kakao.com/8128836"
+      },
+      {
+        "label": "카카오맵 · 종로구립 박노수미술관",
+        "url": "https://place.map.kakao.com/21631695"
+      },
+      {
+        "label": "카카오맵 · 인왕산 수성동계곡",
+        "url": "https://place.map.kakao.com/17990926"
       }
     ],
-    "sourceNote": "자료 확인: 2026.10.12 · 데이트립이 자료를 바탕으로 재구성한 추천 동선입니다. 이동 시간은 도보 계획용 추정치이며 대기 시간은 별도입니다. 대표·첫 장소 사진: Luvepoli, 2015년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 794m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표·첫 장소 사진: Luvepoli, 2015년 촬영. 크기 축소·JPEG 압축, CC BY-SA 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
   },
   {
     "id": "recommended-jeongdong",
@@ -217,7 +253,7 @@ const recommended=[
     "legs": [
       {
         "mode": "도보",
-        "minutes": "5"
+        "minutes": "3"
       },
       {
         "mode": "도보",
@@ -234,7 +270,7 @@ const recommended=[
         "url": "https://royal.khs.go.kr/ROYAL/contents/menuInfo-dsg.do?grpCode=dsg"
       },
       {
-        "label": "서울시립미술관 관람 안내",
+        "label": "서소문본관",
         "url": "https://sema.seoul.go.kr/kr/visit/seosomun"
       },
       {
@@ -244,9 +280,2385 @@ const recommended=[
       {
         "label": "사진 이용 조건 · CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "label": "카카오맵 · 덕수궁",
+        "url": "https://place.map.kakao.com/10305191"
+      },
+      {
+        "label": "카카오맵 · 덕수궁돌담길",
+        "url": "https://place.map.kakao.com/23209304"
+      },
+      {
+        "label": "카카오맵 · 서울시립미술관 서소문본관",
+        "url": "https://place.map.kakao.com/10507051"
       }
     ],
-    "sourceNote": "자료 확인: 2026.10.12 · 데이트립이 자료를 바탕으로 재구성한 추천 동선입니다. 이동 시간은 도보 계획용 추정치이며 대기 시간은 별도입니다. 대표·첫 장소 사진: Mobius6, 2024년 촬영. 크기 축소·JPEG 압축, CC BY 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 762m, 13분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표·첫 장소 사진: Mobius6, 2024년 촬영. 크기 축소·JPEG 압축, CC BY 4.0 적용. 촬영 시점과 현재 모습은 다를 수 있습니다."
+  },
+  {
+    "id": "recommended-palace",
+    "title": "궁궐의 지붕과 광장의 하늘",
+    "region": "광화문",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "경복궁 처마 밑에서 시작해 왕실의 물건을 보고, 광장에 서서 북악산을 돌아봐요.",
+    "stops": [
+      {
+        "name": "경복궁",
+        "kind": "궁궐 · 70분",
+        "note": "화요일 정기 휴궁과 매표 마감 시간을 먼저 확인하세요. 근정전 앞마당에서 지붕의 선을 따라가 봐요.",
+        "location": {
+          "id": "18619553",
+          "name": "경복궁",
+          "address": "서울 종로구 사직로 161",
+          "x": 126.97689786832184,
+          "y": 37.577613288258206
+        }
+      },
+      {
+        "name": "국립고궁박물관",
+        "kind": "전시 · 50분",
+        "note": "궁궐에서 본 장식이 전시실의 어떤 유물에 남아 있는지 찾아봐요.",
+        "location": {
+          "id": "8214304",
+          "name": "국립고궁박물관",
+          "address": "서울 종로구 효자로 12",
+          "x": 126.97483446000231,
+          "y": 37.57656320804203
+        }
+      },
+      {
+        "name": "광화문광장",
+        "kind": "산책 · 25분",
+        "note": "광화문을 등지고 걷다 세종대왕상 근처에서 뒤를 돌아보세요.",
+        "location": {
+          "id": "8193961",
+          "name": "광화문광장",
+          "address": "서울 종로구 세종로 1-68",
+          "x": 126.97691639601517,
+          "y": 37.572602860810186
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 949m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 경복궁 광화문의 과거 모습입니다. kallerna · 2022 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "5"
+      },
+      {
+        "mode": "도보",
+        "minutes": "11"
+      }
+    ],
+    "sources": [
+      {
+        "label": "궁궐 관람시간",
+        "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do?grpCode=dsg"
+      },
+      {
+        "label": "국립고궁박물관",
+        "url": "https://www.gogung.go.kr/gogung/main/main.do"
+      },
+      {
+        "label": "카카오맵 · 경복궁",
+        "url": "https://place.map.kakao.com/18619553"
+      },
+      {
+        "label": "카카오맵 · 국립고궁박물관",
+        "url": "https://place.map.kakao.com/8214304"
+      },
+      {
+        "label": "카카오맵 · 광화문광장",
+        "url": "https://place.map.kakao.com/8193961"
+      },
+      {
+        "label": "사진 원본 · kallerna",
+        "url": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_from_National_Museum_of_Korean_Contemporary_History.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-songdo",
+    "title": "송도 수로를 따라 만나는 곡선",
+    "region": "인천 송도",
+    "tag": "가볍게 산책",
+    "duration": "3시간",
+    "image": "water",
+    "desc": "빌딩이 비치는 물길과 도시의 옛 사진, 물 위에 뜬 듯한 트라이보울을 이어요.",
+    "stops": [
+      {
+        "name": "송도센트럴파크",
+        "kind": "산책 · 45분",
+        "note": "센트럴파크역 쪽 수변에서 출발해 물에 비친 건물을 담아보세요.",
+        "location": {
+          "id": "13577707",
+          "name": "송도센트럴파크",
+          "address": "인천 연수구 송도동 24-5",
+          "x": 126.63862968940775,
+          "y": 37.393063959939425
+        }
+      },
+      {
+        "name": "인천도시역사관",
+        "kind": "전시 · 45분",
+        "note": "인천의 옛 지도와 지금 걸어온 송도의 모습을 비교해요. 휴관일을 확인하세요.",
+        "location": {
+          "id": "11682003",
+          "name": "인천도시역사관",
+          "address": "인천 연수구 인천타워대로 238",
+          "x": 126.635951120095,
+          "y": 37.3928124690851
+        }
+      },
+      {
+        "name": "트라이보울",
+        "kind": "건축 · 20분",
+        "note": "수변 보행로에서 굽이치는 외관을 감상해요. 내부는 공연과 행사 일정에 따라 열립니다.",
+        "location": {
+          "id": "14493497",
+          "name": "트라이보울",
+          "address": "인천 연수구 인천타워대로 250",
+          "x": 126.635009329215,
+          "y": 37.3942043410562
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 740m, 12분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 송도센트럴파크의 과거 모습입니다. José Carioca · 2021 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "5"
+      }
+    ],
+    "sources": [
+      {
+        "label": "인천도시역사관",
+        "url": "https://www.incheon.go.kr/museum/MU050102"
+      },
+      {
+        "label": "트라이보울",
+        "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122911025744486"
+      },
+      {
+        "label": "카카오맵 · 송도센트럴파크",
+        "url": "https://place.map.kakao.com/13577707"
+      },
+      {
+        "label": "카카오맵 · 인천도시역사관",
+        "url": "https://place.map.kakao.com/11682003"
+      },
+      {
+        "label": "카카오맵 · 트라이보울",
+        "url": "https://place.map.kakao.com/14493497"
+      },
+      {
+        "label": "사진 원본 · José Carioca",
+        "url": "https://commons.wikimedia.org/wiki/File:Songdo_Central_Park_in_2021.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-jamsil",
+    "title": "석촌호수 두 빛깔 산책",
+    "region": "잠실",
+    "tag": "가볍게 산책",
+    "duration": "2시간",
+    "image": "water",
+    "desc": "높은 탑이 비치는 동호에서 공연장을 지나 놀이기구가 보이는 서호로 건너가요.",
+    "stops": [
+      {
+        "name": "석촌호수 동호",
+        "kind": "산책 · 30분",
+        "note": "동호 물가에서 롯데월드타워가 한눈에 들어오는 지점을 찾아봐요.",
+        "location": {
+          "id": "27212955",
+          "name": "석촌호수 동호",
+          "address": "서울 송파구 신천동 32",
+          "x": 127.105899949393,
+          "y": 37.5116212351376
+        }
+      },
+      {
+        "name": "서울놀이마당",
+        "kind": "쉼 · 15분",
+        "note": "공연이 없는 날에는 놀이마당 바깥에서 잠깐 쉬어요. 관람하려면 편성표를 먼저 확인하세요.",
+        "location": {
+          "id": "7942060",
+          "name": "서울놀이마당",
+          "address": "서울 송파구 잠실로 124",
+          "x": 127.098201204291,
+          "y": 37.5093789801021
+        }
+      },
+      {
+        "name": "석촌호수 서호",
+        "kind": "산책 · 30분",
+        "note": "놀이공원 쪽 호숫가를 따라 걸으며 물 건너 풍경을 담아보세요.",
+        "location": {
+          "id": "7947003",
+          "name": "석촌호수 서호",
+          "address": "서울 송파구 잠실동 47",
+          "x": 127.099112837006,
+          "y": 37.5076807262772
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,717m, 28분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 석촌호수 일대의 과거 모습입니다. kallerna · 2022 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "19"
+      },
+      {
+        "mode": "도보",
+        "minutes": "9"
+      }
+    ],
+    "sources": [
+      {
+        "label": "석촌호수",
+        "url": "https://www.songpa.go.kr/culture/detailInfo.do?key=3822&resrceCd=TR0147-1000053&sc1=TR0147"
+      },
+      {
+        "label": "서울놀이마당",
+        "url": "https://www.songpa.go.kr/culture/detailInfo.do?key=3799&resrceCd=CT0161-1082798&sc1=CT0153"
+      },
+      {
+        "label": "카카오맵 · 석촌호수 동호",
+        "url": "https://place.map.kakao.com/27212955"
+      },
+      {
+        "label": "카카오맵 · 서울놀이마당",
+        "url": "https://place.map.kakao.com/7942060"
+      },
+      {
+        "label": "카카오맵 · 석촌호수 서호",
+        "url": "https://place.map.kakao.com/7947003"
+      },
+      {
+        "label": "사진 원본 · kallerna",
+        "url": "https://commons.wikimedia.org/wiki/File:Lotte_World_day_view_10.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-suwon",
+    "title": "행궁에서 용연까지, 수원의 오후",
+    "region": "수원",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "행궁의 넓은 마당부터 물길을 내준 성곽과 정자까지 걸어요.",
+    "stops": [
+      {
+        "name": "화성행궁",
+        "kind": "궁궐 · 65분",
+        "note": "행궁 매표와 입장 마감 시간을 확인하고 봉수당 일대를 둘러봐요.",
+        "location": {
+          "id": "8175657",
+          "name": "화성행궁",
+          "address": "경기 수원시 팔달구 정조로 825",
+          "x": 127.014041185109,
+          "y": 37.2819144990562
+        }
+      },
+      {
+        "name": "수원화성 화홍문",
+        "kind": "성곽 · 20분",
+        "note": "수원천 쪽으로 내려가 물이 흐르는 홍예의 개수를 세어보세요.",
+        "location": {
+          "id": "11387143",
+          "name": "수원화성 화홍문",
+          "address": "경기 수원시 팔달구 북수동 9000-1",
+          "x": 127.01762609024438,
+          "y": 37.28754551327953
+        }
+      },
+      {
+        "name": "방화수류정",
+        "kind": "전망 · 35분",
+        "note": "바깥에서 정자를 감상한 뒤 용연 가장자리를 돌아보세요. 돌계단이 젖었을 때는 호숫가에서 바라봐요.",
+        "location": {
+          "id": "25049860",
+          "name": "방화수류정",
+          "address": "경기 수원시 팔달구 화성성곽길 233",
+          "x": 127.01813356571698,
+          "y": 37.28757246777094
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,134m, 20분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 화성행궁의 과거 모습입니다. 잉여빵 · 2011 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "17"
+      },
+      {
+        "mode": "도보",
+        "minutes": "3"
+      }
+    ],
+    "sources": [
+      {
+        "label": "수원화성 관람 안내",
+        "url": "https://www.swcf.or.kr/?p=65"
+      },
+      {
+        "label": "카카오맵 · 화성행궁",
+        "url": "https://place.map.kakao.com/8175657"
+      },
+      {
+        "label": "카카오맵 · 수원화성 화홍문",
+        "url": "https://place.map.kakao.com/11387143"
+      },
+      {
+        "label": "카카오맵 · 방화수류정",
+        "url": "https://place.map.kakao.com/25049860"
+      },
+      {
+        "label": "사진 원본 · 잉여빵",
+        "url": "https://commons.wikimedia.org/wiki/File:%ED%99%94%EC%84%B1%ED%96%89%EA%B6%81_%ED%8C%94%EB%8B%AC%EC%82%B0%EC%97%90%EC%84%9C.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-anguk",
+    "title": "안국에서 듣는 옛 서울",
+    "region": "안국",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "창덕궁의 뜰, 민요 한 소절, 운현궁의 작은 마당을 차례로 만나요.",
+    "stops": [
+      {
+        "name": "창덕궁",
+        "kind": "궁궐 · 70분",
+        "note": "인정전 일대를 중심으로 걸어요. 월요일 휴궁을 확인하고 별도 관람인 후원은 시간에 포함하지 마세요.",
+        "location": {
+          "id": "10771162",
+          "name": "창덕궁",
+          "address": "서울 종로구 율곡로 99",
+          "x": 126.99099980677127,
+          "y": 37.57964694739535
+        }
+      },
+      {
+        "name": "서울우리소리박물관",
+        "kind": "감상 · 35분",
+        "note": "소리 자료 중 서로의 고향에 가까운 지역의 노래를 골라 들어요.",
+        "location": {
+          "id": "1811870430",
+          "name": "서울우리소리박물관",
+          "address": "서울 종로구 율곡로 96",
+          "x": 126.98961899281221,
+          "y": 37.57714207035938
+        }
+      },
+      {
+        "name": "운현궁",
+        "kind": "고택 · 30분",
+        "note": "대문 안쪽에서 마당마다 다른 집의 규모를 살펴보세요. 입장 마감 전에 도착하세요.",
+        "location": {
+          "id": "8465462",
+          "name": "운현궁",
+          "address": "서울 종로구 삼일대로 464",
+          "x": 126.987085596535,
+          "y": 37.576226410093
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,004m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 창덕궁의 과거 모습입니다. Jordan Wooley · 2008 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "9"
+      }
+    ],
+    "sources": [
+      {
+        "label": "궁궐 관람시간",
+        "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do?grpCode=dsg"
+      },
+      {
+        "label": "서울우리소리박물관",
+        "url": "https://museum.seoul.go.kr/sekm/front/use/see.do?locale=KO"
+      },
+      {
+        "label": "운현궁",
+        "url": "https://www.unhyeongung.or.kr/"
+      },
+      {
+        "label": "카카오맵 · 창덕궁",
+        "url": "https://place.map.kakao.com/10771162"
+      },
+      {
+        "label": "카카오맵 · 서울우리소리박물관",
+        "url": "https://place.map.kakao.com/1811870430"
+      },
+      {
+        "label": "카카오맵 · 운현궁",
+        "url": "https://place.map.kakao.com/8465462"
+      },
+      {
+        "label": "사진 원본 · Jordan Wooley",
+        "url": "https://commons.wikimedia.org/wiki/File:Changdeokgung-Injeongjeon.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-incheon",
+    "title": "차이나타운 한 그릇의 역사",
+    "region": "인천 개항장",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "인천역 앞 붉은 패루에서 공화춘의 옛 건물과 개항장 거리로 이어져요.",
+    "stops": [
+      {
+        "name": "인천차이나타운",
+        "kind": "먹거리 · 55분",
+        "note": "골목을 한 바퀴 돌고 둘이 나눠 먹을 중국요리를 골라봐요. 주말 대기는 별도예요.",
+        "location": {
+          "id": "12706268",
+          "name": "인천차이나타운",
+          "address": "인천 제물포구 북성동2가 14",
+          "x": 126.61793637378366,
+          "y": 37.475603588181436
+        }
+      },
+      {
+        "name": "짜장면박물관",
+        "kind": "전시 · 35분",
+        "note": "짜장면이 어떻게 바뀌어 왔는지 옛 식당 건물 안에서 살펴봐요.",
+        "location": {
+          "id": "19529404",
+          "name": "짜장면박물관",
+          "address": "인천 제물포구 차이나타운로 56-14",
+          "x": 126.618188998904,
+          "y": 37.4748349467982
+        }
+      },
+      {
+        "name": "인천개항박물관",
+        "kind": "전시 · 40분",
+        "note": "옛 은행 건물에서 인천항의 변화를 따라가요. 두 박물관의 휴관일과 통합권 여부를 확인하세요.",
+        "location": {
+          "id": "12960848",
+          "name": "인천개항박물관",
+          "address": "인천 제물포구 신포로23번길 89",
+          "x": 126.620584468426,
+          "y": 37.4732857266212
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 474m, 9분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 인천차이나타운의 과거 모습입니다. Mobius6 · 2023 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "3"
+      },
+      {
+        "mode": "도보",
+        "minutes": "6"
+      }
+    ],
+    "sources": [
+      {
+        "label": "짜장면박물관",
+        "url": "https://www.jcf.or.kr/main/space/museum4.jsp"
+      },
+      {
+        "label": "인천개항박물관",
+        "url": "https://www.jcf.or.kr/main/space/museum2.jsp"
+      },
+      {
+        "label": "카카오맵 · 인천차이나타운",
+        "url": "https://place.map.kakao.com/12706268"
+      },
+      {
+        "label": "카카오맵 · 짜장면박물관",
+        "url": "https://place.map.kakao.com/19529404"
+      },
+      {
+        "label": "카카오맵 · 인천개항박물관",
+        "url": "https://place.map.kakao.com/12960848"
+      },
+      {
+        "label": "사진 원본 · Mobius6",
+        "url": "https://commons.wikimedia.org/wiki/File:Chinatown,_incheon_20230430_002.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-ddp",
+    "title": "은빛 DDP 옆 성곽의 흔적",
+    "region": "동대문",
+    "tag": "가볍게 산책",
+    "duration": "2시간",
+    "image": "forest",
+    "desc": "곡면을 따라 걷다 옛 물길을 찾고, 흥인지문 앞에서 걸음을 멈춰요.",
+    "stops": [
+      {
+        "name": "동대문디자인플라자",
+        "kind": "건축 · 45분",
+        "note": "외부 보행로에서 보는 각도에 따라 달라지는 건물을 감상해요.",
+        "location": {
+          "id": "25022134",
+          "name": "동대문디자인플라자",
+          "address": "서울 중구 을지로 281",
+          "x": 127.00992120255088,
+          "y": 37.56719512417004
+        }
+      },
+      {
+        "name": "이간수문",
+        "kind": "유적 · 20분",
+        "note": "동대문역사문화공원 안에서 성벽 아래로 물을 빼던 수문을 찾아요.",
+        "location": {
+          "id": "551924482",
+          "name": "이간수문",
+          "address": "서울 중구 을지로 281",
+          "x": 127.01039109467449,
+          "y": 37.56826726870434
+        }
+      },
+      {
+        "name": "흥인지문",
+        "kind": "산책 · 20분",
+        "note": "도로를 건너지 않고도 문 전체가 보이는 보도에서 지붕과 옹성을 살펴봐요.",
+        "location": {
+          "id": "8638884",
+          "name": "흥인지문",
+          "address": "서울 종로구 종로 288",
+          "x": 127.009571946966,
+          "y": 37.571141513487
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 591m, 12분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 동대문디자인플라자의 과거 모습입니다. Eugene Lim · 2014 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "4"
+      },
+      {
+        "mode": "도보",
+        "minutes": "8"
+      }
+    ],
+    "sources": [
+      {
+        "label": "한양도성 동대문 구간",
+        "url": "https://seoulcitywall.seoul.go.kr/content/134.do"
+      },
+      {
+        "label": "카카오맵 · 동대문디자인플라자",
+        "url": "https://place.map.kakao.com/25022134"
+      },
+      {
+        "label": "카카오맵 · 이간수문",
+        "url": "https://place.map.kakao.com/551924482"
+      },
+      {
+        "label": "카카오맵 · 흥인지문",
+        "url": "https://place.map.kakao.com/8638884"
+      },
+      {
+        "label": "사진 원본 · Eugene Lim",
+        "url": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-olympic",
+    "title": "평화의 문 너머 백제의 언덕",
+    "region": "올림픽공원",
+    "tag": "자연 속으로",
+    "duration": "3시간",
+    "image": "forest",
+    "desc": "올림픽공원의 넓은 잔디와 낮은 언덕을 지나 백제의 시간을 만나요.",
+    "stops": [
+      {
+        "name": "올림픽공원 세계평화의문",
+        "kind": "건축 · 15분",
+        "note": "문 아래에서 천장 그림을 올려다본 뒤 공원 안으로 들어가요.",
+        "location": {
+          "id": "7945712",
+          "name": "올림픽공원 세계평화의문",
+          "address": "서울 송파구 올림픽로 424",
+          "x": 127.115592319437,
+          "y": 37.5183660689817
+        }
+      },
+      {
+        "name": "나홀로나무",
+        "kind": "산책 · 35분",
+        "note": "산책로에서 나무와 언덕의 윤곽을 담아보세요. 잔디 보호선을 지켜주세요.",
+        "location": {
+          "id": "26934379",
+          "name": "나홀로나무",
+          "address": "서울 송파구 올림픽로 424",
+          "x": 127.120354818249,
+          "y": 37.5227546001024
+        }
+      },
+      {
+        "name": "한성백제박물관",
+        "kind": "전시 · 60분",
+        "note": "송파의 옛 모습을 유물로 만나보세요. 박물관 입장 마감에 맞춰 공원에서 출발하세요.",
+        "location": {
+          "id": "20560529",
+          "name": "한성백제박물관",
+          "address": "서울 송파구 위례성대로 71",
+          "x": 127.120895017165,
+          "y": 37.5154126785182
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,298m, 39분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 한성백제박물관의 과거 모습입니다. Asfreeas · 2013 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "17"
+      },
+      {
+        "mode": "도보",
+        "minutes": "22"
+      }
+    ],
+    "sources": [
+      {
+        "label": "올림픽공원 9경",
+        "url": "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20107010000"
+      },
+      {
+        "label": "한성백제박물관",
+        "url": "https://baekjemuseum.seoul.go.kr/contents.jsp?mpid=SBM0101000000"
+      },
+      {
+        "label": "카카오맵 · 올림픽공원 세계평화의문",
+        "url": "https://place.map.kakao.com/7945712"
+      },
+      {
+        "label": "카카오맵 · 나홀로나무",
+        "url": "https://place.map.kakao.com/26934379"
+      },
+      {
+        "label": "카카오맵 · 한성백제박물관",
+        "url": "https://place.map.kakao.com/20560529"
+      },
+      {
+        "label": "사진 원본 · Asfreeas",
+        "url": "https://commons.wikimedia.org/wiki/File:Seoul_Baekje_Museum_front_side2.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-ilsan",
+    "title": "일산 호숫가에서 선인장 정원까지",
+    "region": "고양 일산",
+    "tag": "자연 속으로",
+    "duration": "3시간",
+    "image": "water",
+    "desc": "호수의 넓은 물빛과 선인장의 작은 가시를 번갈아 보고 아람누리로 걸어요.",
+    "stops": [
+      {
+        "name": "일산호수공원",
+        "kind": "산책 · 45분",
+        "note": "물가를 따라 걷되 호수 전체를 돌지 않고 식물원 방향으로 가요.",
+        "location": {
+          "id": "26298671",
+          "name": "일산호수공원",
+          "address": "경기 고양시 일산동구 호수로 595",
+          "x": 126.764141543966,
+          "y": 37.6561360415672
+        }
+      },
+      {
+        "name": "고양시선인장식물원",
+        "kind": "식물 · 30분",
+        "note": "선인장의 모양을 비교해 보세요. 휴관 시에는 호숫가 산책을 조금 더 이어가요.",
+        "location": {
+          "id": "11127467",
+          "name": "고양시선인장식물원",
+          "address": "경기 고양시 일산동구 호수로 595",
+          "x": 126.76138788452418,
+          "y": 37.65750359743355
+        }
+      },
+      {
+        "name": "고양아람누리",
+        "kind": "쉼 · 30분",
+        "note": "야외 공간에서 쉬어가요. 전시나 공연을 더하려면 예매와 소요 시간을 따로 확인하세요.",
+        "location": {
+          "id": "10159904",
+          "name": "고양아람누리",
+          "address": "경기 고양시 일산동구 중앙로 1286",
+          "x": 126.77446520851335,
+          "y": 37.66148462704847
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,751m, 45분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 일산호수공원의 과거 모습입니다. travel oriented · 2013 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "15"
+      },
+      {
+        "mode": "도보",
+        "minutes": "30"
+      }
+    ],
+    "sources": [
+      {
+        "label": "일산호수공원 전시관",
+        "url": "https://www.goyang.go.kr/park/park02/park02_3.jsp"
+      },
+      {
+        "label": "고양아람누리",
+        "url": "https://artgy.or.kr/page.aspx?id=location"
+      },
+      {
+        "label": "카카오맵 · 일산호수공원",
+        "url": "https://place.map.kakao.com/26298671"
+      },
+      {
+        "label": "카카오맵 · 고양시선인장식물원",
+        "url": "https://place.map.kakao.com/11127467"
+      },
+      {
+        "label": "카카오맵 · 고양아람누리",
+        "url": "https://place.map.kakao.com/10159904"
+      },
+      {
+        "label": "사진 원본 · travel oriented",
+        "url": "https://commons.wikimedia.org/wiki/File:Goyang_Lake_Park.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-ichon",
+    "title": "박물관 창밖으로 이어지는 정원",
+    "region": "이촌",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "좋아하는 유물 하나를 골라 보고 거울못과 용산가족공원에서 쉬어요.",
+    "stops": [
+      {
+        "name": "국립중앙박물관",
+        "kind": "전시 · 90분",
+        "note": "상설전시실 한두 곳을 골라 집중해서 둘러봐요. 특별전은 별도 예약을 확인하세요.",
+        "location": {
+          "id": "8830150",
+          "name": "국립중앙박물관",
+          "address": "서울 용산구 서빙고로 137",
+          "x": 126.98018716127058,
+          "y": 37.52392249364415
+        }
+      },
+      {
+        "name": "국립중앙박물관 거울못",
+        "kind": "산책 · 20분",
+        "note": "연못 둘레를 천천히 걸으며 물에 비치는 박물관을 바라봐요.",
+        "location": {
+          "id": "8190998",
+          "name": "국립중앙박물관 거울못",
+          "address": "서울 용산구 용산동6가",
+          "x": 126.979452174755,
+          "y": 37.5227168266626
+        }
+      },
+      {
+        "name": "용산가족공원",
+        "kind": "쉼 · 35분",
+        "note": "숲길 옆 벤치에서 오늘 기억에 남은 작품 이야기를 나눠요.",
+        "location": {
+          "id": "8471638",
+          "name": "용산가족공원",
+          "address": "서울 용산구 서빙고로 137",
+          "x": 126.9828336430597,
+          "y": 37.52186591898916
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 865m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 국립중앙박물관의 과거 모습입니다. Richard Mortel · 2018 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "6"
+      },
+      {
+        "mode": "도보",
+        "minutes": "10"
+      }
+    ],
+    "sources": [
+      {
+        "label": "국립중앙박물관",
+        "url": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do?menuId=tour-guidance"
+      },
+      {
+        "label": "용산가족공원",
+        "url": "https://mediahub.seoul.go.kr/archives/2019124"
+      },
+      {
+        "label": "카카오맵 · 국립중앙박물관",
+        "url": "https://place.map.kakao.com/8830150"
+      },
+      {
+        "label": "카카오맵 · 국립중앙박물관 거울못",
+        "url": "https://place.map.kakao.com/8190998"
+      },
+      {
+        "label": "카카오맵 · 용산가족공원",
+        "url": "https://place.map.kakao.com/8471638"
+      },
+      {
+        "label": "사진 원본 · Richard Mortel",
+        "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea,_Seoul_(2)_(40236586235).jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-mapo",
+    "title": "상암의 언덕과 오래된 탱크",
+    "region": "상암",
+    "tag": "자연 속으로",
+    "duration": "4시간",
+    "image": "forest",
+    "desc": "평화의공원에서 하늘공원으로 올라 서울을 보고, 과거 석유 저장소까지 걸어요.",
+    "stops": [
+      {
+        "name": "평화의공원",
+        "kind": "산책 · 30분",
+        "note": "연못 주변에서 가볍게 몸을 풀고 계단을 오르기 전에 물을 준비하세요.",
+        "location": {
+          "id": "8130030",
+          "name": "평화의공원",
+          "address": "서울 마포구 상암동 1535",
+          "x": 126.89494717019,
+          "y": 37.5624708313012
+        }
+      },
+      {
+        "name": "하늘공원",
+        "kind": "전망 · 50분",
+        "note": "오르막과 계단이 길어요. 일몰 무렵에는 공원 출입 마감부터 확인하세요.",
+        "location": {
+          "id": "8128910",
+          "name": "하늘공원",
+          "address": "서울 마포구 상암동 481-72",
+          "x": 126.886883825534,
+          "y": 37.5685396959502
+        }
+      },
+      {
+        "name": "문화비축기지",
+        "kind": "건축 · 35분",
+        "note": "탱크 사이 야외 길을 걸어요. 실내 전시는 공간별 개방 일정을 확인하세요.",
+        "location": {
+          "id": "27459153",
+          "name": "문화비축기지",
+          "address": "서울 마포구 증산로 87",
+          "x": 126.89423666008835,
+          "y": 37.57107560511949
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 3,032m, 59분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 월드컵공원 일대의 과거 모습입니다. Vanessaliam · 2013 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "29"
+      },
+      {
+        "mode": "도보",
+        "minutes": "30"
+      }
+    ],
+    "sources": [
+      {
+        "label": "월드컵공원",
+        "url": "https://parks.seoul.go.kr/park/detailView.do?pIdx=6"
+      },
+      {
+        "label": "문화비축기지",
+        "url": "https://parks.seoul.go.kr/content.do?key=2604300014"
+      },
+      {
+        "label": "카카오맵 · 평화의공원",
+        "url": "https://place.map.kakao.com/8130030"
+      },
+      {
+        "label": "카카오맵 · 하늘공원",
+        "url": "https://place.map.kakao.com/8128910"
+      },
+      {
+        "label": "카카오맵 · 문화비축기지",
+        "url": "https://place.map.kakao.com/27459153"
+      },
+      {
+        "label": "사진 원본 · Vanessaliam",
+        "url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-gwacheon",
+    "title": "과천 호숫길과 장미원, 미술관",
+    "region": "과천",
+    "tag": "자연 속으로",
+    "duration": "3시간",
+    "image": "forest",
+    "desc": "서울대공원의 호수와 꽃길을 거쳐 산자락의 미술관에서 쉬어가는 반나절.",
+    "stops": [
+      {
+        "name": "서울대공원 종합안내소",
+        "kind": "출발 · 15분",
+        "note": "종합안내소에서 테마가든 개방과 입장권을 확인해요.",
+        "location": {
+          "id": "17573721",
+          "name": "서울대공원 종합안내소",
+          "address": "경기 과천시 대공원광장로 80",
+          "x": 127.011154368953,
+          "y": 37.4338100794341
+        }
+      },
+      {
+        "name": "서울대공원 장미원",
+        "kind": "정원 · 40분",
+        "note": "장미가 피는 계절에 추천해요. 휴장 때는 호숫길에서 풍경을 즐기세요.",
+        "location": {
+          "id": "12678223",
+          "name": "서울대공원 장미원",
+          "address": "경기 과천시 막계동 산 56-1",
+          "x": 127.015203330581,
+          "y": 37.4308506899516
+        }
+      },
+      {
+        "name": "국립현대미술관 과천",
+        "kind": "전시 · 80분",
+        "note": "전시와 휴관일을 미리 확인하고 돌아갈 셔틀이나 도보 시간도 남겨두세요.",
+        "location": {
+          "id": "8218715",
+          "name": "국립현대미술관 과천",
+          "address": "경기 과천시 광명로 313",
+          "x": 127.020079902514,
+          "y": 37.4312896582898
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,784m, 31분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 서울대공원 장미원의 과거 모습입니다. Isaac Crumm · 2006 · 축소 및 JPEG 압축 · Public domain",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "17"
+      },
+      {
+        "mode": "도보",
+        "minutes": "14"
+      }
+    ],
+    "sources": [
+      {
+        "label": "서울대공원",
+        "url": "https://grandpark.seoul.go.kr/conts/contsView/ko/S001001001001.do"
+      },
+      {
+        "label": "국립현대미술관 과천",
+        "url": "https://www.mmca.go.kr/visitingInfo/gwacheonInfo.do"
+      },
+      {
+        "label": "카카오맵 · 서울대공원 종합안내소",
+        "url": "https://place.map.kakao.com/17573721"
+      },
+      {
+        "label": "카카오맵 · 서울대공원 장미원",
+        "url": "https://place.map.kakao.com/12678223"
+      },
+      {
+        "label": "카카오맵 · 국립현대미술관 과천",
+        "url": "https://place.map.kakao.com/8218715"
+      },
+      {
+        "label": "사진 원본 · Isaac Crumm",
+        "url": "https://commons.wikimedia.org/wiki/File:SeoulGrandParkRoseGardenPainter.jpg"
+      }
+    ]
+  },
+  {
+    "id": "recommended-namsan",
+    "title": "남산 책 한 권과 백범광장",
+    "region": "남산",
+    "tag": "가볍게 산책",
+    "duration": "2시간",
+    "image": "forest",
+    "desc": "남산도서관에서 고른 글 한 줄을 품고 기념관과 광장으로 걸어요.",
+    "stops": [
+      {
+        "name": "남산도서관",
+        "kind": "독서 · 35분",
+        "note": "자료실에서 서울에 관한 책을 찾아봐요. 정기 휴관일에는 도서관 앞에서 출발하세요.",
+        "location": {
+          "id": "17806970",
+          "name": "서울특별시교육청 남산도서관",
+          "address": "서울 용산구 소월로 109",
+          "x": 126.98134963959883,
+          "y": 37.553003366396936
+        }
+      },
+      {
+        "name": "안중근의사기념관",
+        "kind": "전시 · 40분",
+        "note": "안중근 의사의 생애를 따라 전시실을 둘러봐요. 관람일을 먼저 확인하세요.",
+        "location": {
+          "id": "11106477",
+          "name": "안중근의사기념관",
+          "address": "서울 중구 소월로 91",
+          "x": 126.9803988894174,
+          "y": 37.55348074131232
+        }
+      },
+      {
+        "name": "백범광장",
+        "kind": "산책 · 20분",
+        "note": "성곽을 따라 걸으며 남산 아래 도심을 내려다봐요.",
+        "location": {
+          "id": "8381397",
+          "name": "백범광장",
+          "address": "서울 중구 회현동1가 100-115",
+          "x": 126.97924870464,
+          "y": 37.5548284375293
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 795m, 14분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 남산도서관의 과거 모습입니다. Pectus Solentis · 2009 · 축소 및 JPEG 압축 · CC BY-SA 2.0 kr",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "9"
+      },
+      {
+        "mode": "도보",
+        "minutes": "5"
+      }
+    ],
+    "sources": [
+      {
+        "label": "남산 산책길",
+        "url": "https://mediahub.seoul.go.kr/archives/2000705"
+      },
+      {
+        "label": "남산도서관",
+        "url": "https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=404"
+      },
+      {
+        "label": "안중근의사기념관",
+        "url": "https://www.ahnjunggeun.or.kr/kwa-47034-48?PB_1300322733=5&pc=m"
+      },
+      {
+        "label": "카카오맵 · 서울특별시교육청 남산도서관",
+        "url": "https://place.map.kakao.com/17806970"
+      },
+      {
+        "label": "카카오맵 · 안중근의사기념관",
+        "url": "https://place.map.kakao.com/11106477"
+      },
+      {
+        "label": "카카오맵 · 백범광장",
+        "url": "https://place.map.kakao.com/8381397"
+      },
+      {
+        "label": "사진 원본 · Pectus Solentis",
+        "url": "https://commons.wikimedia.org/wiki/File:%EB%82%A8%EC%82%B0%EB%8F%84%EC%84%9C%EA%B4%80_%EC%A0%84%EA%B2%BD.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 2.0 kr",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+      }
+    ]
+  },
+  {
+    "id": "recommended-yeouido",
+    "title": "여의도 나무 그늘에서 한강까지",
+    "region": "여의도",
+    "tag": "가볍게 산책",
+    "duration": "2시간",
+    "image": "water",
+    "desc": "공원의 연못을 돌아 한강으로 나가고, 강바람을 맞으며 저녁을 기다려요.",
+    "stops": [
+      {
+        "name": "여의도공원",
+        "kind": "산책 · 35분",
+        "note": "숲길과 연못 주변을 돌아 한강 방향으로 나가요.",
+        "location": {
+          "id": "11358098",
+          "name": "여의도공원",
+          "address": "서울 영등포구 여의공원로 68",
+          "x": 126.92234821796,
+          "y": 37.5261349157513
+        }
+      },
+      {
+        "name": "여의도물빛광장",
+        "kind": "쉼 · 20분",
+        "note": "분수는 계절과 날씨에 따라 쉬어요. 가동하지 않는 날은 강변에서 쉬어가요.",
+        "location": {
+          "id": "26974731",
+          "name": "여의도물빛광장",
+          "address": "서울 영등포구 여의도동 84-9",
+          "x": 126.92883750358,
+          "y": 37.5306836561511
+        }
+      },
+      {
+        "name": "여의도한강공원 이벤트광장",
+        "kind": "노을 · 25분",
+        "note": "행사로 붐비면 광장 가장자리에서 강 건너 불빛을 감상하세요.",
+        "location": {
+          "id": "17924712",
+          "name": "여의도한강공원 이벤트광장",
+          "address": "서울 영등포구 여의도동 84-4",
+          "x": 126.93338807272929,
+          "y": 37.52786617582259
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,488m, 24분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 여의도공원의 과거 모습입니다. Wpcpey · 2016 · 축소 및 JPEG 압축 · CC BY 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "14"
+      },
+      {
+        "mode": "도보",
+        "minutes": "10"
+      }
+    ],
+    "sources": [
+      {
+        "label": "물빛광장 분수",
+        "url": "https://hangang.seoul.go.kr/www/contents/861.do?mid=622"
+      },
+      {
+        "label": "여의도공원",
+        "url": "https://parks.seoul.go.kr/park/detailView.do?key=2604070019&pIdx=21&tabTarget=2"
+      },
+      {
+        "label": "카카오맵 · 여의도공원",
+        "url": "https://place.map.kakao.com/11358098"
+      },
+      {
+        "label": "카카오맵 · 여의도물빛광장",
+        "url": "https://place.map.kakao.com/26974731"
+      },
+      {
+        "label": "카카오맵 · 여의도한강공원 이벤트광장",
+        "url": "https://place.map.kakao.com/17924712"
+      },
+      {
+        "label": "사진 원본 · Wpcpey",
+        "url": "https://commons.wikimedia.org/wiki/File:Yeouido_Park_Pond_201604.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-paju",
+    "title": "임진각 바람을 따라 걷는 기억의 길",
+    "region": "파주",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "임진각의 분단 흔적과 평화누리의 넓은 언덕을 거쳐 기념관에 들러요.",
+    "stops": [
+      {
+        "name": "임진각관광지",
+        "kind": "역사 · 35분",
+        "note": "자유의 다리 주변에서 안내판을 읽어봐요. 별도 신청이 필요한 안보관광은 제외했어요.",
+        "location": {
+          "id": "8055098",
+          "name": "임진각관광지",
+          "address": "경기 파주시 문산읍 마정리 1325-2",
+          "x": 126.74054022766998,
+          "y": 37.89002487572572
+        }
+      },
+      {
+        "name": "임진각 평화누리공원",
+        "kind": "산책 · 45분",
+        "note": "바람개비가 있는 언덕을 돌아요. 그늘이 적으니 햇볕을 가릴 모자를 챙기세요.",
+        "location": {
+          "id": "27179264",
+          "name": "임진각 평화누리공원",
+          "address": "경기 파주시 문산읍 임진각로 148-40",
+          "x": 126.74392019339928,
+          "y": 37.89227562736691
+        }
+      },
+      {
+        "name": "국립6.25전쟁납북자기념관",
+        "kind": "전시 · 45분",
+        "note": "전시를 보며 전쟁이 가족들에게 남긴 이야기를 들어요. 휴관일과 마지막 입장을 확인하세요.",
+        "location": {
+          "id": "704798149",
+          "name": "국립6.25전쟁납북자기념관",
+          "address": "경기 파주시 문산읍 임진각로 153",
+          "x": 126.743520089823,
+          "y": 37.8889773010847
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,292m, 20분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 임진각관광지의 과거 모습입니다. Rbtjd0201 · 2008 · 축소 및 JPEG 압축 · Public domain",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "9"
+      },
+      {
+        "mode": "도보",
+        "minutes": "11"
+      }
+    ],
+    "sources": [
+      {
+        "label": "임진각",
+        "url": "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?cntntsSn=878&menuCode="
+      },
+      {
+        "label": "국립6·25전쟁납북자기념관",
+        "url": "https://www.abductions625.go.kr/home/memorialGuidance/memorialIntrcn.jsp"
+      },
+      {
+        "label": "카카오맵 · 임진각관광지",
+        "url": "https://place.map.kakao.com/8055098"
+      },
+      {
+        "label": "카카오맵 · 임진각 평화누리공원",
+        "url": "https://place.map.kakao.com/27179264"
+      },
+      {
+        "label": "카카오맵 · 국립6.25전쟁납북자기념관",
+        "url": "https://place.map.kakao.com/704798149"
+      },
+      {
+        "label": "사진 원본 · Rbtjd0201",
+        "url": "https://commons.wikimedia.org/wiki/File:Imjingak_001.jpg"
+      }
+    ]
+  },
+  {
+    "id": "recommended-hyehwa",
+    "title": "대학로 전시 한 편과 낙산의 노을",
+    "region": "대학로",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "마로니에공원에서 만나 현대미술을 보고, 골목을 올라 성곽 너머 해를 배웅해요.",
+    "stops": [
+      {
+        "name": "마로니에공원",
+        "kind": "쉼 · 20분",
+        "note": "공연 포스터를 구경하며 오늘 보고 싶은 작품을 골라봐요.",
+        "location": {
+          "id": "10353868",
+          "name": "마로니에공원",
+          "address": "서울 종로구 대학로 104",
+          "x": 127.002825745303,
+          "y": 37.5802887643268
+        }
+      },
+      {
+        "name": "아르코미술관",
+        "kind": "전시 · 45분",
+        "note": "전시 교체 기간을 확인하세요. 쉬는 날에는 공원 쪽에서 붉은 벽돌 외관을 살펴봐요.",
+        "location": {
+          "id": "7991363",
+          "name": "아르코미술관",
+          "address": "서울 종로구 동숭길 3",
+          "x": 127.00323784065,
+          "y": 37.5804617445584
+        }
+      },
+      {
+        "name": "낙산공원",
+        "kind": "전망 · 40분",
+        "note": "대학로 쪽 오르막과 계단을 지나 성곽에 닿아요. 해가 지기 전에 전망을 볼 시간을 남겨두세요.",
+        "location": {
+          "id": "8253524",
+          "name": "낙산공원",
+          "address": "서울 종로구 낙산길 41",
+          "x": 127.007521763748,
+          "y": 37.58056966858
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 962m, 20분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 마로니에공원의 과거 모습입니다. 서울연구원 · 2020 · 축소 및 JPEG 압축 · CC BY 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "5"
+      },
+      {
+        "mode": "도보",
+        "minutes": "15"
+      }
+    ],
+    "sources": [
+      {
+        "label": "아르코미술관",
+        "url": "https://www.arko.or.kr/artcenter/content/500"
+      },
+      {
+        "label": "낙산공원",
+        "url": "https://parks.seoul.go.kr/content.do?key=2604070017"
+      },
+      {
+        "label": "카카오맵 · 마로니에공원",
+        "url": "https://place.map.kakao.com/10353868"
+      },
+      {
+        "label": "카카오맵 · 아르코미술관",
+        "url": "https://place.map.kakao.com/7991363"
+      },
+      {
+        "label": "카카오맵 · 낙산공원",
+        "url": "https://place.map.kakao.com/8253524"
+      },
+      {
+        "label": "사진 원본 · 서울연구원",
+        "url": "https://commons.wikimedia.org/wiki/File:%EB%A7%88%EB%A1%9C%EB%8B%88%EC%97%90%EA%B3%B5%EC%9B%90.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-coex",
+    "title": "봉은사 처마에서 푸른 수조까지",
+    "region": "삼성동",
+    "tag": "문화 한 조각",
+    "duration": "4시간",
+    "image": "coffee",
+    "desc": "사찰의 고요한 뜰과 높은 책장, 수조 속 작은 세계를 차례로 만나요.",
+    "stops": [
+      {
+        "name": "봉은사",
+        "kind": "사찰 · 35분",
+        "note": "법회 중에는 건물 밖에서 조용히 둘러보고 촬영 안내를 지켜주세요.",
+        "location": {
+          "id": "8373155",
+          "name": "대한불교조계종 봉은사",
+          "address": "서울 강남구 봉은사로 531",
+          "x": 127.05771026736103,
+          "y": 37.51551811418552
+        }
+      },
+      {
+        "name": "별마당도서관",
+        "kind": "독서 · 30분",
+        "note": "높은 서가 아래에서 서로에게 권하고 싶은 책을 한 권씩 찾아봐요.",
+        "location": {
+          "id": "2104663194",
+          "name": "별마당도서관 스타필드코엑스몰",
+          "address": "서울 강남구 삼성동 159-9",
+          "x": 127.06015941426635,
+          "y": 37.510192859355016
+        }
+      },
+      {
+        "name": "코엑스 아쿠아리움",
+        "kind": "관람 · 90분",
+        "note": "유료 입장권과 마지막 입장 시간을 확인하세요. 코엑스 내부에서는 층별 안내판을 따라가세요.",
+        "location": {
+          "id": "12860036",
+          "name": "코엑스 아쿠아리움",
+          "address": "서울 강남구 영동대로 513",
+          "x": 127.05848344600409,
+          "y": 37.513409385014874
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,766m, 27분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 봉은사에서 본 코엑스의 과거 모습입니다. Marcin Białek · 2010 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "15"
+      },
+      {
+        "mode": "도보",
+        "minutes": "12"
+      }
+    ],
+    "sources": [
+      {
+        "label": "별마당도서관",
+        "url": "https://www.starfield.co.kr/coexmall/starfieldLibrary/library.do"
+      },
+      {
+        "label": "코엑스 아쿠아리움",
+        "url": "https://www.visitsealife.com/coex-seoul/coex-seoul/plan-your-visit/before-you-visit/opening-hours/"
+      },
+      {
+        "label": "봉은사",
+        "url": "https://korean.visitseoul.net/attractions/%EB%B4%89%EC%9D%80%EC%82%AC_/411"
+      },
+      {
+        "label": "카카오맵 · 대한불교조계종 봉은사",
+        "url": "https://place.map.kakao.com/8373155"
+      },
+      {
+        "label": "카카오맵 · 별마당도서관 스타필드코엑스몰",
+        "url": "https://place.map.kakao.com/2104663194"
+      },
+      {
+        "label": "카카오맵 · 코엑스 아쿠아리움",
+        "url": "https://place.map.kakao.com/12860036"
+      },
+      {
+        "label": "사진 원본 · Marcin Białek",
+        "url": "https://commons.wikimedia.org/wiki/File:COEX_as_seen_from_Bongeunsa_temple.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-bucheon",
+    "title": "부천 호수 옆 온실과 만화책",
+    "region": "부천",
+    "tag": "자연 속으로",
+    "duration": "4시간",
+    "image": "forest",
+    "desc": "상동호수공원을 돌고 온실 속 초록을 지나 만화 속 추억을 찾아가요.",
+    "stops": [
+      {
+        "name": "상동호수공원",
+        "kind": "산책 · 35분",
+        "note": "식물원 예약 시간에 맞춰 호숫가를 짧게 돌아보세요.",
+        "location": {
+          "id": "7923766",
+          "name": "상동호수공원",
+          "address": "경기 부천시 원미구 조마루로 15",
+          "x": 126.74505219709738,
+          "y": 37.50296739249593
+        }
+      },
+      {
+        "name": "부천호수식물원 수피아",
+        "kind": "식물 · 50분",
+        "note": "수피아 입장 회차와 예약 가능 여부를 먼저 확인해요. 매진이면 호수 산책을 늘려보세요.",
+        "location": {
+          "id": "1629419905",
+          "name": "부천호수식물원 수피아",
+          "address": "경기 부천시 원미구 조마루로 15",
+          "x": 126.74636165306458,
+          "y": 37.50535786976324
+        }
+      },
+      {
+        "name": "한국만화박물관",
+        "kind": "전시 · 65분",
+        "note": "좋아했던 만화의 주인공을 찾아봐요. 공원에서 나가기 전에 박물관 휴관과 발권 마감을 확인하세요.",
+        "location": {
+          "id": "11356267",
+          "name": "한국만화박물관",
+          "address": "경기 부천시 원미구 길주로 1",
+          "x": 126.742139781118,
+          "y": 37.5086301809277
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,261m, 22분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 한국만화박물관의 과거 모습입니다. hyolee2 · 2014 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "6"
+      },
+      {
+        "mode": "도보",
+        "minutes": "16"
+      }
+    ],
+    "sources": [
+      {
+        "label": "수피아 예약 안내",
+        "url": "https://bucheon.go.kr/site/homepage/menu/viewMenu?menuid=167003002"
+      },
+      {
+        "label": "한국만화박물관",
+        "url": "https://www.komacon.kr/comicsmuseum/etc/museum_schedule.asp"
+      },
+      {
+        "label": "카카오맵 · 상동호수공원",
+        "url": "https://place.map.kakao.com/7923766"
+      },
+      {
+        "label": "카카오맵 · 부천호수식물원 수피아",
+        "url": "https://place.map.kakao.com/1629419905"
+      },
+      {
+        "label": "카카오맵 · 한국만화박물관",
+        "url": "https://place.map.kakao.com/11356267"
+      },
+      {
+        "label": "사진 원본 · hyolee2",
+        "url": "https://commons.wikimedia.org/wiki/File:Korea_Manhwa_Museum.JPG"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-cheonggye",
+    "title": "청계천 돌다리에서 시장 한 입까지",
+    "region": "청계천",
+    "tag": "가볍게 산책",
+    "duration": "3시간",
+    "image": "water",
+    "desc": "물소리를 따라 동쪽으로 걷고 광장시장에 들러 따끈한 간식을 나눠요.",
+    "stops": [
+      {
+        "name": "청계광장",
+        "kind": "출발 · 15분",
+        "note": "광장에서 하천 진입 안내를 확인해요. 비로 통제되면 지상 보도로 걸으세요.",
+        "location": {
+          "id": "11512319",
+          "name": "청계광장",
+          "address": "서울 중구 태평로1가 1",
+          "x": 126.97759212096156,
+          "y": 37.569074693516065
+        }
+      },
+      {
+        "name": "광통교",
+        "kind": "역사 · 15분",
+        "note": "다리 아래의 돌에 새긴 무늬를 살펴본 뒤 물길을 따라 동쪽으로 가요.",
+        "location": {
+          "id": "15163099",
+          "name": "광통교",
+          "address": "서울 종로구 서린동 43-3",
+          "x": 126.9810230415467,
+          "y": 37.569030245082345
+        }
+      },
+      {
+        "name": "광장시장",
+        "kind": "먹거리 · 45분",
+        "note": "시장에서 빈대떡이나 국수를 나눠 먹어요. 점포마다 쉬는 날과 영업시간이 달라요.",
+        "location": {
+          "id": "27383851",
+          "name": "광장시장",
+          "address": "서울 종로구 창경궁로 88",
+          "x": 126.99894728223626,
+          "y": 37.57005529646949
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,101m, 36분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 청계천의 과거 모습입니다. Basile Morin · 2024 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "29"
+      }
+    ],
+    "sources": [
+      {
+        "label": "청계천 지도",
+        "url": "https://www.sisul.or.kr/open_content/cheonggye/enjoy/guide.jsp?bridge=gwangtong"
+      },
+      {
+        "label": "광장시장",
+        "url": "https://korean.visitseoul.net/Tourist-Attractions-list1/%EA%B4%91%EC%9E%A5%EC%8B%9C%EC%9E%A5/KOP000286"
+      },
+      {
+        "label": "카카오맵 · 청계광장",
+        "url": "https://place.map.kakao.com/11512319"
+      },
+      {
+        "label": "카카오맵 · 광통교",
+        "url": "https://place.map.kakao.com/15163099"
+      },
+      {
+        "label": "카카오맵 · 광장시장",
+        "url": "https://place.map.kakao.com/27383851"
+      },
+      {
+        "label": "사진 원본 · Basile Morin",
+        "url": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-magok",
+    "title": "마곡 온실에서 겸재의 산수까지",
+    "region": "마곡",
+    "tag": "자연 속으로",
+    "duration": "3시간",
+    "image": "forest",
+    "desc": "온실의 잎맥, 옛 배수장의 벽돌, 그림 속 한강을 가까이 들여다봐요.",
+    "stops": [
+      {
+        "name": "서울식물원 주제원",
+        "kind": "식물 · 65분",
+        "note": "주제원 입장권과 온실 입장 마감을 확인하고 기후대별 식물을 비교해요.",
+        "location": {
+          "id": "2034985788",
+          "name": "서울식물원 주제원",
+          "address": "서울 강서구 마곡동로 161",
+          "x": 126.83361825323617,
+          "y": 37.56816850372361
+        }
+      },
+      {
+        "name": "마곡문화관",
+        "kind": "건축 · 25분",
+        "note": "옛 양천수리조합 배수펌프장 건물을 살펴봐요. 문이 닫혀 있으면 바깥의 벽돌을 감상하세요.",
+        "location": {
+          "id": "1640960626",
+          "name": "마곡문화관",
+          "address": "서울 강서구 양천로 282",
+          "x": 126.834994079093,
+          "y": 37.57151672816
+        }
+      },
+      {
+        "name": "겸재정선미술관",
+        "kind": "전시 · 45분",
+        "note": "겸재가 그린 풍경에서 지금도 남은 지형을 찾아보세요. 미술관의 휴관일도 따로 확인해요.",
+        "location": {
+          "id": "8651724",
+          "name": "겸재정선미술관",
+          "address": "서울 강서구 양천로47길 36",
+          "x": 126.838474523164,
+          "y": 37.5722171090187
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,255m, 21분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 서울식물원 주제원의 과거 모습입니다. Saewon108 · 2019 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "12"
+      },
+      {
+        "mode": "도보",
+        "minutes": "9"
+      }
+    ],
+    "sources": [
+      {
+        "label": "겸재정선미술관",
+        "url": "https://culture.gangseo.seoul.kr/gsfc/main/contents.do?menuNo=800056"
+      },
+      {
+        "label": "서울식물원",
+        "url": "https://botanicpark.seoul.go.kr/"
+      },
+      {
+        "label": "카카오맵 · 서울식물원 주제원",
+        "url": "https://place.map.kakao.com/2034985788"
+      },
+      {
+        "label": "카카오맵 · 마곡문화관",
+        "url": "https://place.map.kakao.com/1640960626"
+      },
+      {
+        "label": "카카오맵 · 겸재정선미술관",
+        "url": "https://place.map.kakao.com/8651724"
+      },
+      {
+        "label": "사진 원본 · Saewon108",
+        "url": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-bundang",
+    "title": "분당의 오래된 집과 탄천 바람",
+    "region": "성남 분당",
+    "tag": "가볍게 산책",
+    "duration": "3시간",
+    "image": "forest",
+    "desc": "중앙공원 연못에서 기와지붕을 지나 황새울공원까지 느긋하게 걸어요.",
+    "stops": [
+      {
+        "name": "분당중앙공원",
+        "kind": "산책 · 30분",
+        "note": "연못과 정자가 함께 보이는 길을 골라 걸어요.",
+        "location": {
+          "id": "21385097",
+          "name": "분당중앙공원",
+          "address": "경기 성남시 분당구 수내동 65",
+          "x": 127.124430949164,
+          "y": 37.3775935483033
+        }
+      },
+      {
+        "name": "수내동가옥",
+        "kind": "고택 · 20분",
+        "note": "수내동 가옥의 지붕과 돌담을 길에서 바라봐요. 내부 개방 여부는 현장 안내를 따라주세요.",
+        "location": {
+          "id": "1326171540",
+          "name": "수내동가옥",
+          "address": "경기 성남시 분당구 수내동 84",
+          "x": 127.124314343972,
+          "y": 37.3753519221218
+        }
+      },
+      {
+        "name": "황새울 공원",
+        "kind": "쉼 · 30분",
+        "note": "탄천 가까운 공원 벤치에서 다리를 쉬어가세요. 돌아갈 때는 수내역 방향을 확인해요.",
+        "location": {
+          "id": "8183302",
+          "name": "황새울 공원",
+          "address": "경기 성남시 분당구 황새울로 287",
+          "x": 127.118222177095,
+          "y": 37.3840043950735
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 2,538m, 42분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 분당중앙공원의 과거 모습입니다. Jfranklee · 2007 · 축소 및 JPEG 압축 · Public domain",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "17"
+      },
+      {
+        "mode": "도보",
+        "minutes": "25"
+      }
+    ],
+    "sources": [
+      {
+        "label": "수내동 가옥",
+        "url": "https://snvision.seongnam.go.kr/ins_photo.html?f_uid=4389&mode=view&psc="
+      },
+      {
+        "label": "분당중앙공원",
+        "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=ee150592-b6c4-4a17-bbfc-23e0f87acd7b"
+      },
+      {
+        "label": "카카오맵 · 분당중앙공원",
+        "url": "https://place.map.kakao.com/21385097"
+      },
+      {
+        "label": "카카오맵 · 수내동가옥",
+        "url": "https://place.map.kakao.com/1326171540"
+      },
+      {
+        "label": "카카오맵 · 황새울 공원",
+        "url": "https://place.map.kakao.com/8183302"
+      },
+      {
+        "label": "사진 원본 · Jfranklee",
+        "url": "https://commons.wikimedia.org/wiki/File:Bundang_Central_Park.JPG"
+      }
+    ]
+  },
+  {
+    "id": "recommended-seonyu",
+    "title": "정수장에서 강 위의 다리로",
+    "region": "선유도",
+    "tag": "자연 속으로",
+    "duration": "3시간",
+    "image": "water",
+    "desc": "물이 지나던 콘크리트 구조물 사이를 거닐다 선유교를 건너 양화의 강변에 닿아요.",
+    "stops": [
+      {
+        "name": "선유도공원",
+        "kind": "정원 · 50분",
+        "note": "수생식물과 옛 정수 시설이 어우러진 정원 길을 따라가요.",
+        "location": {
+          "id": "17163566",
+          "name": "선유도공원",
+          "address": "서울 영등포구 선유로 343",
+          "x": 126.89985734444757,
+          "y": 37.543673079231255
+        }
+      },
+      {
+        "name": "선유교",
+        "kind": "전망 · 15분",
+        "note": "다리 위에서 한강의 흐름을 바라봐요. 강풍이나 점검 시에는 통제 안내를 확인하세요.",
+        "location": {
+          "id": "7944676",
+          "name": "선유교",
+          "address": "서울 영등포구 양화동",
+          "x": 126.896888509682,
+          "y": 37.54340743245
+        }
+      },
+      {
+        "name": "양화한강공원",
+        "kind": "산책 · 30분",
+        "note": "강변을 따라 걷되 자전거도로와 구분된 보행로를 이용하세요.",
+        "location": {
+          "id": "8143124",
+          "name": "양화한강공원",
+          "address": "서울 영등포구 노들로 221",
+          "x": 126.90293825104,
+          "y": 37.5378083426973
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,834m, 29분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 선유교의 과거 모습입니다. Nesnad · 2005 · 축소 및 JPEG 압축 · CC BY 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "13"
+      },
+      {
+        "mode": "도보",
+        "minutes": "16"
+      }
+    ],
+    "sources": [
+      {
+        "label": "양화한강공원",
+        "url": "https://hangang.seoul.go.kr/www/contents/678.do?mid=486"
+      },
+      {
+        "label": "선유교",
+        "url": "https://parks.seoul.go.kr/story/news/detailView.do?bIdx=3252&key=2604070028"
+      },
+      {
+        "label": "카카오맵 · 선유도공원",
+        "url": "https://place.map.kakao.com/17163566"
+      },
+      {
+        "label": "카카오맵 · 선유교",
+        "url": "https://place.map.kakao.com/7944676"
+      },
+      {
+        "label": "카카오맵 · 양화한강공원",
+        "url": "https://place.map.kakao.com/8143124"
+      },
+      {
+        "label": "사진 원본 · Nesnad",
+        "url": "https://commons.wikimedia.org/wiki/File:Seonyudo_Park_-_historical_-_2005_June_6_various_-_04.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-jongno",
+    "title": "인사동 손길을 따라 걷는 골목",
+    "region": "인사동",
+    "tag": "가볍게 산책",
+    "duration": "2시간",
+    "image": "forest",
+    "desc": "조계사의 단청에서 공예품 가게까지, 마음에 드는 색을 하나씩 찾아봐요.",
+    "stops": [
+      {
+        "name": "조계사",
+        "kind": "사찰 · 25분",
+        "note": "대웅전 앞마당에서 단청과 나무를 바라봐요. 예불과 기도를 방해하지 않도록 조용히 걸어요.",
+        "location": {
+          "id": "14876832",
+          "name": "조계사",
+          "address": "서울 종로구 우정국로 55",
+          "x": 126.98185608504004,
+          "y": 37.57395881968132
+        }
+      },
+      {
+        "name": "쌈지길",
+        "kind": "공예 · 45분",
+        "note": "완만하게 이어지는 길을 따라 작은 공방과 가게를 구경해요. 매장마다 운영시간이 달라요.",
+        "location": {
+          "id": "7984319",
+          "name": "쌈지길",
+          "address": "서울 종로구 인사동길 44",
+          "x": 126.984731319433,
+          "y": 37.5743520602942
+        }
+      },
+      {
+        "name": "남인사마당",
+        "kind": "산책 · 20분",
+        "note": "인사동길 남쪽까지 내려오며 눈에 남은 공예품 이야기를 나눠요.",
+        "location": {
+          "id": "24941134",
+          "name": "남인사마당",
+          "address": "서울 종로구 인사동길 6",
+          "x": 126.98736374801648,
+          "y": 37.571493514391584
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 764m, 13분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 조계사의 과거 모습입니다. Francisco Anzola · 2007 · 축소 및 JPEG 압축 · CC BY 2.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "6"
+      },
+      {
+        "mode": "도보",
+        "minutes": "7"
+      }
+    ],
+    "sources": [
+      {
+        "label": "인사동",
+        "url": "https://korean.visitseoul.net/palace/%EC%9D%B8%EC%82%AC%EB%8F%99-%EC%9A%B4%ED%98%84%EA%B6%81-%EC%BD%94%EC%8A%A4/KON000653"
+      },
+      {
+        "label": "카카오맵 · 조계사",
+        "url": "https://place.map.kakao.com/14876832"
+      },
+      {
+        "label": "카카오맵 · 쌈지길",
+        "url": "https://place.map.kakao.com/7984319"
+      },
+      {
+        "label": "카카오맵 · 남인사마당",
+        "url": "https://place.map.kakao.com/24941134"
+      },
+      {
+        "label": "사진 원본 · Francisco Anzola",
+        "url": "https://commons.wikimedia.org/wiki/File:Jogyesa_Temple_(1509839597).jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-namhan",
+    "title": "남한산성 행궁에서 서문 능선까지",
+    "region": "경기 광주 남한산성",
+    "tag": "자연 속으로",
+    "duration": "3시간",
+    "image": "forest",
+    "desc": "산속 행궁을 둘러보고 수어장대를 거쳐 서문까지 오르는 짧고 가파른 산행이에요.",
+    "stops": [
+      {
+        "name": "남한산성 행궁",
+        "kind": "역사 · 45분",
+        "note": "유료 관람과 휴궁일을 확인해요. 해 지기 전 내려올 수 있게 오전 출발을 권해요.",
+        "location": {
+          "id": "8226318",
+          "name": "남한산성 행궁",
+          "address": "경기 광주시 남한산성면 산성리 935-1",
+          "x": 127.18126133399002,
+          "y": 37.479040266271404
+        }
+      },
+      {
+        "name": "수어장대",
+        "kind": "산행 · 35분",
+        "note": "경사가 큰 흙길과 계단이 있어요. 미끄럽거나 결빙된 날은 오르지 마세요.",
+        "location": {
+          "id": "7965620",
+          "name": "수어장대",
+          "address": "경기 광주시 남한산성면 산성리 815-1",
+          "x": 127.176557778944,
+          "y": 37.4798537906359
+        }
+      },
+      {
+        "name": "남한산성 서문",
+        "kind": "전망 · 25분",
+        "note": "성벽 안쪽에서 시야가 트이는 곳을 찾아봐요. 서문에서 출발지로 돌아가는 시간은 별도예요.",
+        "location": {
+          "id": "11308262",
+          "name": "남한산성 서문",
+          "address": "경기 광주시 남한산성면 남한산성로780번길 105",
+          "x": 127.176071559616,
+          "y": 37.4846442732564
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,766m, 42분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 남한산성 행궁의 과거 모습입니다. Khitai (a flickr user) · 2002 · 축소 및 JPEG 압축 · CC BY-SA 2.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "31"
+      },
+      {
+        "mode": "도보",
+        "minutes": "11"
+      }
+    ],
+    "sources": [
+      {
+        "label": "남한산성 탐방로",
+        "url": "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1280&menuId=3494"
+      },
+      {
+        "label": "행궁 관람",
+        "url": "https://www.gg.go.kr/namhansansung-2/contents/contents.do?ciIdx=1274&menuId=3486"
+      },
+      {
+        "label": "카카오맵 · 남한산성 행궁",
+        "url": "https://place.map.kakao.com/8226318"
+      },
+      {
+        "label": "카카오맵 · 수어장대",
+        "url": "https://place.map.kakao.com/7965620"
+      },
+      {
+        "label": "카카오맵 · 남한산성 서문",
+        "url": "https://place.map.kakao.com/11308262"
+      },
+      {
+        "label": "사진 원본 · Khitai (a flickr user)",
+        "url": "https://commons.wikimedia.org/wiki/File:Khitai5.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-children",
+    "title": "능동 숲길에서 만나는 동물 친구들",
+    "region": "능동",
+    "tag": "자연 속으로",
+    "duration": "2시간",
+    "image": "forest",
+    "desc": "어린이대공원 정문에서 옛 건축물을 지나 동물원까지 짧게 걸어요.",
+    "stops": [
+      {
+        "name": "서울어린이대공원 정문",
+        "kind": "산책 · 20분",
+        "note": "어린이대공원역 쪽 정문에서 안내도를 보고 동물원 관람 시간을 확인하세요.",
+        "location": {
+          "id": "18164729",
+          "name": "서울어린이대공원 정문",
+          "address": "서울 광진구 능동로 216",
+          "x": 127.07630660918782,
+          "y": 37.54938520021207
+        }
+      },
+      {
+        "name": "어린이대공원 꿈마루",
+        "kind": "건축 · 20분",
+        "note": "꿈마루의 넓은 지붕과 기둥을 바깥에서 바라봐요. 운영 중단이 공지된 식물원은 제외했어요.",
+        "location": {
+          "id": "17558625",
+          "name": "어린이대공원 꿈마루",
+          "address": "서울 광진구 능동로 216",
+          "x": 127.07928272923,
+          "y": 37.5492931396026
+        }
+      },
+      {
+        "name": "서울어린이대공원 동물원",
+        "kind": "관람 · 55분",
+        "note": "동물별 관람 가능 시간은 달라요. 먹이를 주지 말고 관람선 밖에서 지켜봐요.",
+        "location": {
+          "id": "17556470",
+          "name": "서울어린이대공원 동물원",
+          "address": "서울 광진구 능동 18",
+          "x": 127.082318892024,
+          "y": 37.5482386958136
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 817m, 14분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 서울어린이대공원 정문의 과거 모습입니다. Integral · 2011 · 축소 및 JPEG 압축 · CC BY-SA 3.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "7"
+      },
+      {
+        "mode": "도보",
+        "minutes": "7"
+      }
+    ],
+    "sources": [
+      {
+        "label": "꿈마루",
+        "url": "https://culture.seoul.go.kr/night/sub/viewSpot/view.do?listType=list&pageIndex=3&viewId=57"
+      },
+      {
+        "label": "동물원",
+        "url": "https://www.sisul.or.kr/open_content/childrenpark/guidance/animal/guide.jsp"
+      },
+      {
+        "label": "식물원 운영 중단",
+        "url": "https://www.sisul.or.kr/open_content/childrenpark/bbs/bbsMsgDetail.do%3Bjsessionid%3DkygBCt9Xap8JCR06f7AM5iqeKELGhK9lJNU8wwaOEv5c6yQlTbwmmuMUlLvdCRbq.etisw2_servlet_user?bcd=notice&msg_seq=8749"
+      },
+      {
+        "label": "카카오맵 · 서울어린이대공원 정문",
+        "url": "https://place.map.kakao.com/18164729"
+      },
+      {
+        "label": "카카오맵 · 어린이대공원 꿈마루",
+        "url": "https://place.map.kakao.com/17558625"
+      },
+      {
+        "label": "카카오맵 · 서울어린이대공원 동물원",
+        "url": "https://place.map.kakao.com/17556470"
+      },
+      {
+        "label": "사진 원본 · Integral",
+        "url": "https://commons.wikimedia.org/wiki/File:Seoul_Childrens_Grand_Park_Main_Gate.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-seodaemun",
+    "title": "독립문에서 기억을 따라 걷는 길",
+    "region": "독립문",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "석조문과 붉은 벽돌 옥사를 지나 공원에서 조용히 생각을 정리해요.",
+    "stops": [
+      {
+        "name": "독립문",
+        "kind": "역사 · 15분",
+        "note": "독립문 앞에서 양쪽에 남은 영은문 주초를 찾아보세요.",
+        "location": {
+          "id": "7834307",
+          "name": "독립문",
+          "address": "서울 서대문구 통일로 251",
+          "x": 126.959542648447,
+          "y": 37.5724504220421
+        }
+      },
+      {
+        "name": "서대문형무소역사관",
+        "kind": "전시 · 75분",
+        "note": "관람권과 휴관일을 확인하고 전시관과 옥사를 차분히 둘러보세요.",
+        "location": {
+          "id": "7936297",
+          "name": "서대문형무소역사관",
+          "address": "서울 서대문구 통일로 251",
+          "x": 126.95561222756633,
+          "y": 37.574608694202475
+        }
+      },
+      {
+        "name": "서대문독립공원",
+        "kind": "산책 · 25분",
+        "note": "역사관에서 나와 공원 길을 걸으며 기억에 남는 이름을 되새겨봐요.",
+        "location": {
+          "id": "10495717",
+          "name": "서대문독립공원",
+          "address": "서울 서대문구 통일로 251",
+          "x": 126.955398396095,
+          "y": 37.5744058898155
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 802m, 13분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 독립문의 과거 모습입니다. Rtflakfizer · 2016 · 축소 및 JPEG 압축 · CC BY-SA 4.0",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "11"
+      },
+      {
+        "mode": "도보",
+        "minutes": "2"
+      }
+    ],
+    "sources": [
+      {
+        "label": "서대문형무소역사관",
+        "url": "https://www.much.go.kr/cooperation/net/sscm.do"
+      },
+      {
+        "label": "서대문독립공원",
+        "url": "https://parks.seoul.go.kr/park/detailView.do?key=2604070019&pIdx=30&tabTarget=1"
+      },
+      {
+        "label": "카카오맵 · 독립문",
+        "url": "https://place.map.kakao.com/7834307"
+      },
+      {
+        "label": "카카오맵 · 서대문형무소역사관",
+        "url": "https://place.map.kakao.com/7936297"
+      },
+      {
+        "label": "카카오맵 · 서대문독립공원",
+        "url": "https://place.map.kakao.com/10495717"
+      },
+      {
+        "label": "사진 원본 · Rtflakfizer",
+        "url": "https://commons.wikimedia.org/wiki/File:Seodaemun_Monument,_Seoul.jpg"
+      },
+      {
+        "label": "사진 이용 조건 · CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "recommended-koreanfolk",
+    "title": "용인 민속촌에서 옛 마을 한 바퀴",
+    "region": "용인",
+    "tag": "문화 한 조각",
+    "duration": "3시간",
+    "image": "coffee",
+    "desc": "마을의 집과 관아를 둘러본 뒤 세계 여러 지역의 생활문화를 만나봐요.",
+    "stops": [
+      {
+        "name": "한국민속촌",
+        "kind": "민속 · 70분",
+        "note": "입장권과 당일 운영표를 확인하고 초가와 기와집을 비교하며 걸어요.",
+        "location": {
+          "id": "8135083",
+          "name": "한국민속촌",
+          "address": "경기 용인시 기흥구 민속촌로 90",
+          "x": 127.11980072025162,
+          "y": 37.25961522542851
+        }
+      },
+      {
+        "name": "한국민속촌 관아",
+        "kind": "건축 · 30분",
+        "note": "관아의 마당을 둘러봐요. 행사로 동선이 달라질 수 있어 현장 표지를 따라주세요.",
+        "location": {
+          "id": "17580554",
+          "name": "한국민속촌 관아",
+          "address": "경기 용인시 기흥구 민속촌로 90",
+          "x": 127.120834283342,
+          "y": 37.2609242904852
+        }
+      },
+      {
+        "name": "한국민속촌 세계민속관",
+        "kind": "전시 · 45분",
+        "note": "세계민속관의 개방 시간을 먼저 확인해요. 문이 닫힌 날은 마을 안 전통 가옥을 더 둘러보세요.",
+        "location": {
+          "id": "19197283",
+          "name": "한국 민속촌 세계민속관",
+          "address": "경기 용인시 기흥구 민속촌로 90",
+          "x": 127.117528436457,
+          "y": 37.2576550322742
+        }
+      }
+    ],
+    "sourceNote": "2026.12.21–22 자료 확인 · 카카오맵 장소 간 도보 약 1,009m, 16분. 관람과 대기는 별도이며 당일 휴관·통제 여부를 확인하세요. 대표 사진은 한국민속촌의 과거 모습입니다. Isaac Crumm at English Wikipedia · 2006 · 축소 및 JPEG 압축 · Public domain",
+    "legs": [
+      {
+        "mode": "도보",
+        "minutes": "5"
+      },
+      {
+        "mode": "도보",
+        "minutes": "11"
+      }
+    ],
+    "sources": [
+      {
+        "label": "세계민속관",
+        "url": "https://www.koreanfolk.co.kr/entertainment/exhibition/cmdeus7d3000x8gcwhomuhy8t"
+      },
+      {
+        "label": "민속촌 운영 안내",
+        "url": "https://koreanfolk.co.kr/operation"
+      },
+      {
+        "label": "카카오맵 · 한국민속촌",
+        "url": "https://place.map.kakao.com/8135083"
+      },
+      {
+        "label": "카카오맵 · 한국민속촌 관아",
+        "url": "https://place.map.kakao.com/17580554"
+      },
+      {
+        "label": "카카오맵 · 한국 민속촌 세계민속관",
+        "url": "https://place.map.kakao.com/19197283"
+      },
+      {
+        "label": "사진 원본 · Isaac Crumm at English Wikipedia",
+        "url": "https://commons.wikimedia.org/wiki/File:TightropewalkerKoreanFolkVillage.jpg"
+      }
+    ]
   }
 ];
 const coverCredits=new Map([
@@ -254,6 +2666,33 @@ const coverCredits=new Map([
   [recommended[1],{url:'/assets/tongin-real.jpg',author:'Luvepoli',year:2015,license:'CC BY-SA 4.0'}],
   [recommended[2],{url:'/assets/deoksu-real.jpg',author:'Mobius6',year:2024,license:'CC BY 4.0'}],
 ]);
+coverCredits.set(recommended[3],{"url":"/assets/palace-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":0,"subject":"경복궁 광화문"});
+coverCredits.set(recommended[4],{"url":"/assets/songdo-real.jpg","author":"José Carioca","year":"2021","license":"CC BY-SA 4.0","index":0,"subject":"송도센트럴파크"});
+coverCredits.set(recommended[5],{"url":"/assets/jamsil-real.jpg","author":"kallerna","year":"2022","license":"CC BY-SA 4.0","index":0,"subject":"석촌호수 일대"});
+coverCredits.set(recommended[6],{"url":"/assets/suwon-real.jpg","author":"잉여빵","year":"2011","license":"CC BY-SA 3.0","index":0,"subject":"화성행궁"});
+coverCredits.set(recommended[7],{"url":"/assets/anguk-real.jpg","author":"Jordan Wooley","year":"2008","license":"CC BY-SA 2.0","index":0,"subject":"창덕궁"});
+coverCredits.set(recommended[8],{"url":"/assets/incheon-real.jpg","author":"Mobius6","year":"2023","license":"CC BY-SA 4.0","index":0,"subject":"인천차이나타운"});
+coverCredits.set(recommended[9],{"url":"/assets/ddp-real.jpg","author":"Eugene Lim","year":"2014","license":"CC BY 2.0","index":0,"subject":"동대문디자인플라자"});
+coverCredits.set(recommended[10],{"url":"/assets/olympic-real.jpg","author":"Asfreeas","year":"2013","license":"CC BY-SA 3.0","index":2,"subject":"한성백제박물관"});
+coverCredits.set(recommended[11],{"url":"/assets/ilsan-real.jpg","author":"travel oriented","year":"2013","license":"CC BY-SA 2.0","index":0,"subject":"일산호수공원"});
+coverCredits.set(recommended[12],{"url":"/assets/ichon-real.jpg","author":"Richard Mortel","year":"2018","license":"CC BY 2.0","index":0,"subject":"국립중앙박물관"});
+coverCredits.set(recommended[13],{"url":"/assets/mapo-real.jpg","author":"Vanessaliam","year":"2013","license":"CC BY-SA 3.0","index":0,"subject":"월드컵공원 일대"});
+coverCredits.set(recommended[14],{"url":"/assets/gwacheon-real.jpg","author":"Isaac Crumm","year":"2006","license":"Public domain","index":1,"subject":"서울대공원 장미원"});
+coverCredits.set(recommended[15],{"url":"/assets/namsan-real.jpg","author":"Pectus Solentis","year":"2009","license":"CC BY-SA 2.0 kr","index":0,"subject":"남산도서관"});
+coverCredits.set(recommended[16],{"url":"/assets/yeouido-real.jpg","author":"Wpcpey","year":"2016","license":"CC BY 4.0","index":0,"subject":"여의도공원"});
+coverCredits.set(recommended[17],{"url":"/assets/paju-real.jpg","author":"Rbtjd0201","year":"2008","license":"Public domain","index":0,"subject":"임진각관광지"});
+coverCredits.set(recommended[18],{"url":"/assets/hyehwa-real.jpg","author":"서울연구원","year":"2020","license":"CC BY 4.0","index":0,"subject":"마로니에공원"});
+coverCredits.set(recommended[19],{"url":"/assets/coex-real.jpg","author":"Marcin Białek","year":"2010","license":"CC BY-SA 4.0","index":0,"subject":"봉은사에서 본 코엑스"});
+coverCredits.set(recommended[20],{"url":"/assets/bucheon-real.jpg","author":"hyolee2","year":"2014","license":"CC BY-SA 3.0","index":2,"subject":"한국만화박물관"});
+coverCredits.set(recommended[21],{"url":"/assets/cheonggye-real.jpg","author":"Basile Morin","year":"2024","license":"CC BY-SA 4.0","index":0,"subject":"청계천"});
+coverCredits.set(recommended[22],{"url":"/assets/magok-real.jpg","author":"Saewon108","year":"2019","license":"CC BY-SA 4.0","index":0,"subject":"서울식물원 주제원"});
+coverCredits.set(recommended[23],{"url":"/assets/bundang-real.jpg","author":"Jfranklee","year":"2007","license":"Public domain","index":0,"subject":"분당중앙공원"});
+coverCredits.set(recommended[24],{"url":"/assets/seonyu-real.jpg","author":"Nesnad","year":"2005","license":"CC BY 4.0","index":1,"subject":"선유교"});
+coverCredits.set(recommended[25],{"url":"/assets/jongno-real.jpg","author":"Francisco Anzola","year":"2007","license":"CC BY 2.0","index":0,"subject":"조계사"});
+coverCredits.set(recommended[26],{"url":"/assets/namhan-real.jpg","author":"Khitai (a flickr user)","year":"2002","license":"CC BY-SA 2.0","index":0,"subject":"남한산성 행궁"});
+coverCredits.set(recommended[27],{"url":"/assets/children-real.jpg","author":"Integral","year":"2011","license":"CC BY-SA 3.0","index":0,"subject":"서울어린이대공원 정문"});
+coverCredits.set(recommended[28],{"url":"/assets/seodaemun-real.jpg","author":"Rtflakfizer","year":"2016","license":"CC BY-SA 4.0","index":0,"subject":"독립문"});
+coverCredits.set(recommended[29],{"url":"/assets/koreanfolk-real.jpg","author":"Isaac Crumm at English Wikipedia","year":"2006","license":"Public domain","index":0,"subject":"한국민속촌"});
 const samples=[...recommended,
 {id:'seongsu-slow',title:'서두르지 않는 성수의 오후',region:'성수',tag:'감성 카페',duration:'4시간',desc:'커피 한 잔에서 시작해, 초록빛 산책으로 끝나는 하루.',image:'cafe',stops:[{name:'성수동 카페 거리',kind:'카페',note:'마음에 드는 카페에 들어가 오늘의 첫 커피를 골라요. 창가 자리에 앉아 잠시 쉬어도 좋아요.'},{name:'서울숲',kind:'산책',note:'정해진 길 없이 나무 그늘을 따라 걸어요. 함께 찍고 싶은 순간을 한 장 남겨보세요.'},{name:'뚝섬 한강공원',kind:'노을',note:'해 질 무렵 강변에 앉아 하루를 마무리해요. 돗자리와 가벼운 겉옷을 챙기면 좋아요.'}]},
 {id:'yeonnam-walk',title:'골목마다, 연남의 작은 취향',region:'연남',tag:'가볍게 산책',duration:'3시간',desc:'작은 가게와 커피 향을 따라 걷는 느긋한 골목 여행.',image:'coffee',stops:[{name:'경의선숲길',kind:'산책',note:'숲길 벤치에서 만나 가볍게 산책을 시작해요.'},{name:'연남동 골목',kind:'구경',note:'눈길이 가는 작은 가게들을 천천히 둘러보세요.'},{name:'연남동 카페',kind:'카페',note:'오늘 발견한 것들을 이야기하며 쉬어가요.'}]},
@@ -876,12 +3315,12 @@ function detail(c){
   const mapReady=c.stops.every(s=>s.location)&&c.legs?.every(l=>l.mode!=='미정');
   const photoShare=!member&&!shareView&&!samples.includes(c)&&hasPhotos(c);
   const label=credit?'추천 코스':example?'예시 코스':shared?'공유받은 코스':'나의 코스';
-  const attribution=credit?`${esc(c.stops[0].name)} · ${credit.author}, ${credit.year} · ${credit.license}`:c.photo?'등록한 대표 사진':'분위기 참고 사진';
+  const attribution=credit?`${esc(credit?.subject||c.stops[0].name)} · ${esc(credit.author)}, ${esc(credit.year)} · ${esc(credit.license)}`:c.photo?'등록한 대표 사진':'분위기 참고 사진';
   main.innerHTML=`<section class="shell subpage">
     <a class="back" href="${listHash(originList)}">${icon('back')}${listingNames[originList]}${originList==='explore'?'으로':'로'} 돌아가기</a>
     <div class="detail-grid">
       <div class="overview">
-        <figure class="detail-photo"><img class="detail-image" src="${esc(coursePhoto(c))}" alt="${credit?esc(c.stops[0].name):c.photo?esc(c.title)+' 대표 사진':''}"><figcaption>${attribution}</figcaption></figure>
+        <figure class="detail-photo"><img class="detail-image" src="${esc(coursePhoto(c))}" alt="${credit?esc(credit?.subject||c.stops[0].name):c.photo?esc(c.title)+' 대표 사진':''}"><figcaption>${attribution}</figcaption></figure>
         <div class="detail-region">${icon('pin')}${esc(c.region)} <span>${label}</span></div>
         <h1 class="page-title" tabindex="-1" id="course-title">${esc(c.title)}</h1>
         <div class="route-line">${stopNames(c)}</div>
@@ -1275,7 +3714,7 @@ async function exportCourse(c){
       const data=await response.arrayBuffer();
       const photo='data:image/jpeg;base64,'+btoa(Array.from(new Uint8Array(data),byte=>String.fromCharCode(byte)).join(''));
       if(!validPhoto(photo))throw Error();
-      c=structuredClone(c);c.photo=photo;c.stops[0].photo=photo;
+      c=structuredClone(c);c.photo=photo;c.stops[credit.index??0].photo=photo;
     }catch{toast('대표 사진을 불러오지 못했어요. 잠시 후 다시 내려받아 주세요.');return}
   }
   const url=URL.createObjectURL(new Blob([JSON.stringify({format:'datetrip-course-v1',course:c})],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='datetrip-course.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}

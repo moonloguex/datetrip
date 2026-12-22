@@ -23,7 +23,7 @@ test('day view imports a snapshot, redraws the selected map, swaps a candidate a
  assert.match(el.innerHTML,/7,000원/);
  await click('open:1');
  assert.equal(map.stops.length,3);
- assert.match(el.innerHTML,/11:10/);
+ assert.match(el.innerHTML,/11:12/);
  assert.match(el.innerHTML,/2027-02-01/);
  await click('park:0');
  assert.equal(map.stops.length,2);

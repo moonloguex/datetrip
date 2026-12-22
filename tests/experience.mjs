@@ -21,7 +21,7 @@ const ctx=createContext({
 const run=js=>runInContext(js,ctx);
 run(readFileSync('client/app.js','utf8'));
 const list=()=>node('#results').innerHTML;
-assert.equal(node('#result-count').textContent,'3개');
+assert.equal(node('#result-count').textContent,'30개');
 assert.doesNotMatch(list(),/trip\/seongsu-slow/);
 run("showExamples=true;renderCards()");
 assert.match(list(),/trip\/seongsu-slow/);
@@ -51,10 +51,10 @@ run("rememberListing(recommended[0].id)");
 go('#trip/recommended-seongsu');
 assert.match(node('main').innerHTML,/저장한 코스로 돌아가기/);
 
-for(let i=0;i<3;i++){
+for(let i=0;i<30;i++){
   await run('exportCourse(recommended['+i+'])');
   const file=JSON.parse(await download.text());
-  assert.equal(file.course.photo,file.course.stops[0].photo);
+  assert.equal(file.course.photo,file.course.stops.find(s=>s.photo)?.photo);
   assert.equal(file.course.photo,'data:image/jpeg;base64,'+readFileSync('client'+run('coursePhoto(recommended['+i+'])'),'base64'));
   ctx.imported=file.course;
   assert.ok(run('validCourse(imported)'));

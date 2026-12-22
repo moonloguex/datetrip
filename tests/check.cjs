@@ -25,8 +25,11 @@ const restored=JSON.parse(JSON.stringify({format:'datetrip-course-v1',course:pho
 `,ctx);
 console.log('PASS: photo validation, cover/detail rendering, transport bounds, edge remapping, photo-free link preserves source, photo file round-trip.');
 vm.runInContext(`
-if(recommended.length!==3)throw Error('Missing recommendations');
+if(recommended.length!==30)throw Error('Missing recommendations');
+if(new Set(recommended.map(c=>c.id)).size!==30 || new Set(recommended.map(coursePhoto)).size!==30)throw Error('Duplicate course or cover');
+if(new Set(recommended.flatMap(c=>c.stops.map(s=>s.location.id))).size!==90)throw Error('Duplicate or missing place');
 for(const c of recommended){
+ if(c.stops.length!==3||c.legs.some(l=>l.mode!=='도보'||!Number(l.minutes))||!c.stops.every(s=>c.sources.some(x=>x.url==='https://place.map.kakao.com/'+s.location.id)))throw Error(c.id);
  if(!validCourse(c)||!coursePhoto(c).startsWith('/assets/')||c.photo||c.stops[0].photo||c.legs.length!==c.stops.length-1)throw Error('Expected one local photo per recommendation');
  detail(c);const html=document.querySelector('main').innerHTML;
  if(!html.includes('코스와 사진 출처')||!html.includes('추천 코스')||html.includes('서비스 체험을 위한 예시'))throw Error('Wrong course provenance');
@@ -34,4 +37,4 @@ for(const c of recommended){
 }
 if(sourcePanel({sources:[{label:'Bad',url:'javascript:alert(1)'}]}).includes('javascript:'))throw Error('Unsafe source link');
 `,ctx);
-console.log('PASS: all 3 researched courses render real photos, estimated walking legs, sources and license credits; unsafe source links excluded.');
+console.log('PASS: all 30 researched courses render real photos, estimated walking legs, sources and license credits; unsafe source links excluded.');

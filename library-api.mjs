@@ -1,7 +1,7 @@
 // The Sites gateway owns identity. Never take an owner or a storage key from JSON.
 const libraryHeaders={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const libraryJSON=(value,status=200)=>Response.json(value,{status,headers:libraryHeaders});
-const builtins=new Set(['recommended-seongsu','recommended-seochon','recommended-jeongdong','seongsu-slow','yeonnam-walk','seoul-forest','bukchon-art','hangang-evening','seochon-coffee']);
+const builtins=new Set(["recommended-palace","recommended-songdo","recommended-jamsil","recommended-suwon","recommended-anguk","recommended-incheon","recommended-ddp","recommended-olympic","recommended-ilsan","recommended-ichon","recommended-mapo","recommended-gwacheon","recommended-namsan","recommended-yeouido","recommended-paju","recommended-hyehwa","recommended-coex","recommended-bucheon","recommended-cheonggye","recommended-magok","recommended-bundang","recommended-seonyu","recommended-jongno","recommended-namhan","recommended-children","recommended-seodaemun","recommended-koreanfolk",'recommended-seongsu','recommended-seochon','recommended-jeongdong','seongsu-slow','yeonnam-walk','seoul-forest','bukchon-art','hangang-evening','seochon-coffee']);
 const uuidPattern=/^custom-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const tokenPattern=/^[0-9a-f]{32}$/;
 const conflictMessage='다른 탭이나 기기에서 코스가 변경됐어요. 새로고침한 뒤 확인해 주세요.';
@@ -390,7 +390,7 @@ async function betaAPI(request,env,owner,email,action,id){
      await put('feature',key,snapshot,'public',24);return out();
    }
    const added=new Set((await list('feature','public')).map(c=>c.id));
-   checkLibrary(Array.isArray(b.entries)&&b.entries.length<=30);
+   checkLibrary(Array.isArray(b.entries)&&b.entries.length<=54);
    const entries=b.entries.map(e=>{
      checkLibrary(e&&(builtins.has(e.id)||added.has(e.id)));
      return {id:e.id,visible:e.visible===true,title:text(e.title,70),desc:text(e.desc,250)};

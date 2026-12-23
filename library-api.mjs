@@ -170,6 +170,10 @@ export async function libraryAPI(request,env){
       ]);
       return libraryJSON({account:{key:owner,email},courses:courses.results.map(r=>presentCourse(r)),saved:marks.results.map(r=>r.course)});
     }
+    if(area==='guest'){
+      checkLibrary(method==='POST'&&origin===url.origin&&!action,'사이트 안에서 다시 시도해 주세요.',403);
+      return await guestLibrary(request,env,id);
+    }
     const sharing=area==='shared';
     if(!sharing)checkLibrary(owner,'로그인 후 이용해 주세요.',401);
     checkLibrary(db&&env.BUCKET,'계정 저장소를 연결할 수 없어요.',503);
@@ -193,11 +197,12 @@ export async function libraryAPI(request,env){
     }
     checkLibrary(!extra&&id&&(sharing?tokenPattern.test(id):area==='courses'&&uuidPattern.test(id)),missing,404);
     if(method==='GET'){
-      const row=sharing?await db.prepare('SELECT * FROM courses WHERE share_token=?').bind(id).first():
+      const row=sharing?(await db.prepare('SELECT * FROM courses WHERE share_token=?').bind(id).first()??
+        await db.prepare('SELECT share_token,details,slots,photo_set,expires,1 AS revision FROM guest_links WHERE share_token=? AND expires>?').bind(id,Date.now()).first()):
         await db.prepare('SELECT * FROM courses WHERE owner=? AND id=?').bind(owner,id).first();
       checkLibrary(row,missing,404);
       if(sharing){
-        const policy=row.sharing?JSON.parse(row.sharing):{signed:true,photos:true};
+        const policy=row.expires?{expires:row.expires,photos:true}:row.sharing?JSON.parse(row.sharing):{signed:true,photos:true};
         checkLibrary((!policy.signed||owner)&&(!policy.expires||policy.expires>Date.now())&&(!action||policy.photos),missing,404);
       }
       if(!action)return libraryJSON({course:presentCourse(row,sharing)});
@@ -403,4 +408,55 @@ async function betaAPI(request,env,owner,email,action,id){
    await put('catalog','home',{entries},'public');return out();
  }
  throw new LibraryError(404,'잘못된 요청이에요.');
+}
+
+// Guest links are independent snapshots. Only a digest of the device secret is stored.
+async function sweepGuests(env){
+  await env.DB.prepare('DELETE FROM guest_links WHERE share_token IN (SELECT share_token FROM guest_links WHERE expires<=? ORDER BY expires LIMIT 20)').bind(Date.now()).run();
+  try{await betaCleanup(env)}catch{console.warn('Pending media cleanup')}
+}
+async function guestLibrary(request,env,action){
+  const body=await readLibraryBody(request);
+  checkLibrary(typeof body?.key==='string'&&/^[a-f0-9]{64}$/.test(body.key),'이 브라우저에서 관리할 수 없는 링크예요.',403);
+  const manager=await accountKey('guest:'+body.key);
+  const stmt=(sql,...args)=>env.DB.prepare(sql).bind(...args);
+  const now=Date.now(),token=body.token;
+  if(action==='list'){
+    const rows=await stmt("SELECT share_token,local_id,json_extract(details,'$.title') AS title,slots,notes,expires FROM guest_links WHERE manager=? AND expires>? ORDER BY expires",manager,now).all();
+    return libraryJSON({links:rows.results.map(r=>({id:r.local_id,title:r.title,token:r.share_token,photos:r.slots!=='[]',notes:!!r.notes,expires:r.expires}))});
+  }
+  if(action!=='create')checkLibrary(typeof token==='string'&&tokenPattern.test(token));
+  if(action==='stop'){
+    const row=await stmt('DELETE FROM guest_links WHERE manager=? AND share_token=? RETURNING share_token',manager,token).first();
+    checkLibrary(row,'관리할 수 없거나 이미 종료된 링크예요.',404);
+    try{await betaCleanup(env)}catch{console.warn('Pending media cleanup')}
+    return libraryJSON({stopped:true});
+  }
+  checkLibrary([1,7,30].includes(body.days),'유효 기간을 선택해 주세요.');
+  const expires=now+body.days*86400000;
+  if(action==='change'){
+    const row=await stmt('UPDATE guest_links SET expires=? WHERE manager=? AND share_token=? AND expires>? RETURNING expires',expires,manager,token,now).first();
+    checkLibrary(row,'관리할 수 없거나 이미 종료된 링크예요.',404);
+    return libraryJSON({expires});
+  }
+  checkLibrary(action==='create'&&typeof body.course?.id==='string'&&uuidPattern.test(body.course.id));
+  checkLibrary(await allowBeta(request,env.DB,'guest-create',6,60),'잠시 후 다시 시도해 주세요.',429);
+  const {details,pictures}=courseRecord(body.course);
+  const snapshot=JSON.parse(details);
+  if(body.notes!==true)for(const stop of snapshot.stops)stop.note='';
+  if(body.photos!==true)pictures.clear();
+  const id=body.course.id;
+  await stmt('DELETE FROM guest_links WHERE manager=? AND local_id=? AND expires<=?',manager,id,now).run();
+  const set=crypto.randomUUID(),slots=[...pictures.keys()],share=crypto.randomUUID().replaceAll('-','');
+  try{
+    for(const [slot,data] of pictures)await env.BUCKET.put(pictureKey(set,slot),data,{httpMetadata:{contentType:'image/jpeg'}});
+    const row=await stmt('INSERT INTO guest_links(share_token,manager,local_id,details,photo_set,slots,notes,expires) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM guest_links WHERE manager=? AND expires>?)<20 ON CONFLICT DO NOTHING RETURNING share_token',
+      share,manager,id,JSON.stringify(snapshot),set,JSON.stringify(slots),Number(body.notes===true),expires,manager,now).first();
+    checkLibrary(row,'기존 링크를 확인해 주세요. 한 브라우저에서 최대 20개까지 공유할 수 있어요.',409);
+  }catch(error){
+    const current=await stmt('SELECT photo_set FROM guest_links WHERE share_token=?',share).first();
+    if(current?.photo_set!==set)await discardSet(env,set,slots);
+    throw error;
+  }
+  return libraryJSON({token:share,expires,id,title:snapshot.title,photos:slots.length>0,notes:body.notes===true},201);
 }

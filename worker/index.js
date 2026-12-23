@@ -15,6 +15,10 @@ export default {
         if(!ok){ctx?.waitUntil(countBeta(env.DB,dayUTC(),'limited'));return libraryJSON({error:'요청이 많아요. 1분 후 다시 시도해 주세요.'},429)}
       }catch{return libraryJSON({error:'잠시 후 다시 시도해 주세요.'},503)}
     }
+    if(env.DB&&env.BUCKET&&library&&(path==='/api/library'||path==='/api/library/guest/list')){
+      const cleanup=sweepGuests(env).catch(()=>console.warn('Pending guest cleanup'));
+      if(ctx)ctx.waitUntil(cleanup);else await cleanup;
+    }
     if(library)return observe('library',libraryAPI(request,env),env,ctx);
     if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
     if(path.startsWith('/api/')){

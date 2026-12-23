@@ -377,3 +377,55 @@ test('failed photo removal closes both links immediately and can be retried by t
  assert.equal((await send('manager','/beta/admin','POST',{cleanup:true})).status,200);
  assert.equal(await pending(),0);
 });
+
+test('guest photo links are device-managed snapshots with independent expiry and revocation',async t=>{
+ const {send,env,dir,library}=setup(t);
+ const key='a'.repeat(64),other='b'.repeat(64);
+ const command=(action,body={},extra={})=>send(null,'/guest/'+action,'POST',{key,...body},extra);
+ const input={course:{...course,id:newId()},days:7,photos:true};
+ assert.equal((await command('create',input,{Origin:'https://other.test'})).status,403);
+ assert.equal((await command('create',{...input,days:0})).status,400);
+ const result=await command('create',input);
+ assert.equal(result.status,201);
+ const {token,expires}=await result.json();
+ assert.match(token,/^[a-f0-9]{32}$/);
+ const path='/shared/'+token;
+ assert.equal((await command('create',input)).status,409);
+ assert.equal((await (await command('list')).json()).links[0].token,token);
+ assert.deepEqual((await (await command('list',{key:other})).json()).links,[]);
+ const shared=(await (await send(null,path)).json()).course;
+ assert.equal(shared.id,'received');
+ assert.equal(shared.stops[0].note,'');
+ assert.ok(!JSON.stringify(shared).includes(key));
+ assert.equal((await library('third')).courses.length,0);
+ for(const url of [shared.photo,shared.stops[0].photo]){
+   assert.deepEqual(Buffer.from(await (await send(null,url)).arrayBuffer()),photo);
+ }
+ for(const action of ['change','stop']){
+   assert.equal((await command(action,{key:other,token,days:30})).status,404);
+   assert.equal((await command(action,{key:token,token,days:30})).status,403);
+ }
+ assert.ok((await (await command('change',{token,days:30})).json()).expires>expires);
+ assert.ok((await (await command('change',{token,days:1})).json()).expires<expires);
+ assert.equal((await send(null,path)).status,200);
+ assert.equal((await command('stop',{token})).status,200);
+ for(const url of [path,shared.photo,shared.stops[0].photo])assert.equal((await send(null,url)).status,404);
+ const next=await (await command('create',{...input,notes:true,photos:false})).json();
+ assert.notEqual(next.token,token);
+ const redacted=(await (await send(null,'/shared/'+next.token)).json()).course;
+ assert.equal(redacted.photo,undefined);
+ assert.equal(redacted.stops[0].note,'동문');
+ const row=env.DB.prepare('SELECT * FROM guest_links WHERE share_token=?').bind(next.token).first();
+ assert.equal(row.slots,'[]');assert.notEqual(row.manager,key);
+ assert.equal((await command('stop',{token:next.token})).status,200);
+ const final=await (await command('create',input)).json();
+ const expired='/shared/'+final.token;
+ const cover=(await (await send(null,expired)).json()).course.photo;
+ env.DB.prepare('UPDATE guest_links SET expires=1').bind().run();
+ assert.equal((await send(null,expired)).status,404);
+ assert.equal((await send(null,cover)).status,404);
+ assert.equal((await command('change',{token:final.token,days:7})).status,404);
+ assert.deepEqual((await (await command('list')).json()).links,[]);
+ assert.equal(env.DB.prepare('SELECT count(*) AS n FROM guest_links').bind().first().n,0);
+ assert.equal(readdirSync(join(dir,'photos'),{recursive:true}).filter(x=>x.endsWith('.jpg')).length,0);
+});

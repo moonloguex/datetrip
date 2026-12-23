@@ -503,3 +503,15 @@ input[type=file]::file-selector-button{border:0;border-radius:4px;padding:8px 12
   #share-dialog .close { min-width: 44px }
   .editor :is(input, textarea, select) { scroll-margin-block: 96px }
 }
+
+.guest-links{max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:clamp(20px,5vw,32px)}
+.guest-links h2{padding-right:36px;font-size:22px;margin-bottom:20px}
+.guest-links .close{width:44px;height:44px}
+.guest-links p{font-size:15px;line-height:1.6;margin:12px 0}
+.guest-links .guest-expiry,.guest-links [role=status]{font-weight:650;color:var(--green)}
+.guest-links .button{min-height:46px;margin:5px 0;white-space:normal}
+.guest-links label{display:block;line-height:1.6}
+.guest-links select,.guest-links input:not([type=checkbox]){display:block;font-size:16px;min-width:0;width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;margin:6px 0 10px}
+.guest-links .sharing label{min-height:44px}
+.guest-links .guest-item{display:flex;flex-direction:column;align-items:flex-start;height:auto;text-align:left;gap:3px}
+.guest-item small{font-weight:400;color:var(--muted)}

@@ -4860,7 +4860,7 @@ function showAccount(){
 function accountPanel(){
   if(!online)return '';
   if(libraryUnavailable)return '<div class="library-panel"><p>계정에 연결할 수 없어 이 브라우저의 기록만 표시해요.</p><button class="button outline" data-connect>다시 연결</button></div>';
-  if(!member)return `<div class="library-panel"><div><strong>이 브라우저에 보관 중</strong><p>로그인하면 원하는 코스를 계정에 복사하고 사진도 링크로 공유할 수 있어요.</p></div>
+  if(!member)return `<div class="library-panel"><div><strong>이 브라우저에 보관 중</strong><p>로그인 없이도 사진을 선택해 공유할 수 있어요. 로그인하면 계정에 코스를 복사할 수 있어요.</p></div>
     <a class="button outline" href="${esc(authPath())}" target="_top">${previewHost()?'테스트 계정 로그인':'ChatGPT로 로그인'}</a></div>`;
   const local=localCandidates().length,live=mine.filter(c=>c._share).length;
   return `<div class="library-panel"><div><strong>${cloudIcon}${previewHost()?'미리보기 계정':'내 계정에 보관 중'}</strong>
@@ -5382,6 +5382,7 @@ function home(){
   </div></section>`:`<div class="shell library"><h1>${listingNames[mode]}</h1>${search}</div>`;
   main.innerHTML=`${hero}<section id="discover" tabindex="-1" class="shell discovery">
     ${discover?'':accountPanel()}${mode==='saved'||mode==='mine'?'<a class="button outline small places-link" href="#places">저장한 장소 보기</a>':''}
+    ${mode==='mine'&&online?'<button class="button outline small places-link" data-guest-links>비회원 공유 관리</button>':''}
     <div class="section-heading"><h2><span id="listing-title"></span> <span id="result-count"></span></h2>
     <button id="clear-filters" data-reset hidden>${icon('reset')}초기화</button></div>
     <div class="filters"><div class="chips" role="group" aria-label="코스 분위기">
@@ -5459,7 +5460,7 @@ function detail(c){
           <button class="button primary" data-add-plan>＋ 내 여행에 담기</button>
           ${hasMap?`<button class="button primary" data-jump="course-map-title">${icon('map')}${mapReady?'전체 지도 보기':'등록 위치 보기'}</button>`:''}
           <button class="button outline detail-save" data-title="${esc(c.title)}" data-save="${esc(c.id)}" ${shared?'data-copy':'aria-pressed="'+saved.includes(c.id)+'"'}>${icon('bookmark')}${shared?'사본으로 저장':saved.includes(c.id)?'저장됨':'코스 저장'}</button>
-          <button class="button outline" data-share="${esc(c.id)}">${icon('share')}${photoShare?'링크 공유 · 사진 제외':c._share?'공유 관리':'링크 공유'}</button>
+          <button class="button outline" data-share="${esc(c.id)}">${icon('share')}${photoShare&&(!online||!editable)?'링크 공유 · 사진 제외':c._share?'공유 관리':'링크 공유'}</button>
           ${photoShare?'<button class="button outline" data-export>사진 포함 파일</button>':''}
           ${editable?`<button class="button outline" data-edit="${esc(c.id)}">코스 수정</button>`:''}
         </div>
@@ -5481,7 +5482,7 @@ function detail(c){
 async function deleteCourse(course){
   if(!course||shared||activeCourse!==course||samples.includes(course))return;
   if(member)return removeMemberCourse(course);
-  if(!confirm('“'+course.title+'” 코스와 이 브라우저에 저장된 사진, 이 탭의 수정 초안을 삭제할까요? 삭제한 내용은 복구할 수 없어요.'))return;
+  if(!confirm('“'+course.title+'” 코스와 이 브라우저에 저장된 사진, 이 탭의 수정 초안을 삭제할까요? 삭제한 내용은 복구할 수 없어요. 비회원 공유 링크는 나의 코스에서 별도로 중지해 주세요.'))return;
   const ok=await updateLibrary(()=>{
     const current=mine.find(c=>c.id===course.id);
     if(JSON.stringify(current)!==JSON.stringify(course)){toast('코스가 변경됐어요. 다시 열어 확인해 주세요.');return false}
@@ -5645,6 +5646,7 @@ function decodeCourse(data){if(data.length>MAX_SHARE_LENGTH)throw Error('Oversiz
 function shareCourse(id){
   const c=shared?.id===id?shared:allCourses().find(x=>x.id===id);
   if(!c)return;
+  if(online&&!member&&!shared&&mine.includes(c))return guestDialog(c);
   if(shareView)return showLinkOptions(c,shareView,false);
   if(member&&!shared&&c._revision)return showLinkOptions(c,c._share,true);
   if(online){

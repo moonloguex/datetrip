@@ -39,12 +39,15 @@ test('mobile photos are resized, temporary resources released and invalid inputs
   assert.equal(canvas.width+canvas.height,0);
   await assert.rejects(ctx.compressPhoto({...file,size:0}),/내용이 없는/);
   await assert.rejects(ctx.compressPhoto({...file,size:10485761}),/10MB/);
-  await assert.rejects(ctx.compressPhoto({...file,type:'image/heic'}),/JPG/);
+  assert.equal(await ctx.compressPhoto({...file,type:'image/heic'}),small);
+  assert.equal(await ctx.compressPhoto({...file,type:'',name:'IMG.HEIF'}),small);
+  await assert.rejects(ctx.compressPhoto({...file,type:'image/gif'}),/JPG/);
   ctx.Image=class{naturalWidth=8000;naturalHeight=6000;async decode(){}};
   await assert.rejects(ctx.compressPhoto(file),/화소/);
   ctx.Image=class{async decode(){throw Error('decode')}};
   await assert.rejects(ctx.compressPhoto(file),/읽지 못했/);
-  assert.equal(released.length,3);
+  await assert.rejects(ctx.compressPhoto({...file,type:'image/heic'}),/JPG로 변환/);
+  assert.equal(released.length,6);
 });
 
 test('processing a photo locks competing changes and cannot update a different draft',async()=>{
@@ -145,6 +148,10 @@ test('shared links lead back to discovery and expired links get their own headin
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(node('main').innerHTML,/공유가 끝난 코스/);
   assert.match(ctx.document.title,/공유 코스를 열 수 없어요/);
+  assert.ok(node('main').innerHTML.includes('signin-with-chatgpt?return_to='+encodeURIComponent('/'+ctx.location.hash)));
+  run("member={key:'demo'}");
+  await run("openShared('b'.repeat(32),routeNumber)");
+  assert.doesNotMatch(node('main').innerHTML,/로그인 후 다시 열기/);
 });
 
 test('degraded storage logs only a category, response status and timing',async t=>{
@@ -158,4 +165,32 @@ test('degraded storage logs only a category, response status and timing',async t
   assert.equal(messages.length,1);
   assert.deepEqual(messages[0],{event:'datetrip_api',area:'library',status:503,ms:messages[0].ms});
   assert.ok(Number.isFinite(messages[0].ms));
+});
+
+test('guest access to privacy, terms and email support works without an account',async()=>{
+  const {run,node}=page();
+  run(readFileSync('client/beta.js','utf8'));
+  for(const key of ['privacy','terms','help']){
+    await run("betaRender('"+key+"',document.querySelector('main'))");
+    assert.match(node('main').innerHTML,/mailto:moonloguex@gmail\.com/);
+    if(key==='privacy')assert.match(node('main').innerHTML,/확인되지 않았습니다/);
+  }
+});
+
+test('returning to a revoked link removes the visible shared content',async()=>{
+  const {ctx,run,node}=page({
+    location:{protocol:'https:',hash:'',pathname:'/'},AbortSignal,
+    fetch:async()=>Response.json({account:null})
+  });
+  await new Promise(resolve=>setImmediate(resolve));
+  ctx.location.hash='#s/'+'e'.repeat(32);
+  ctx.fetch=async()=>Response.json({course:run('recommended[0]')});
+  await run("openShared('e'.repeat(32),routeNumber)");
+  assert.match(node('main').innerHTML,/서울숲/);
+  node('#share-dialog').close=()=>{};
+  ctx.fetch=async path=>path.endsWith('/library')?Response.json({account:null}):Response.json({error:'공유 종료'},{status:404});
+  await run('refreshMember()');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.doesNotMatch(node('main').innerHTML,/서울숲/);
+  assert.match(node('main').innerHTML,/공유 종료/);
 });

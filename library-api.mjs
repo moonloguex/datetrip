@@ -101,10 +101,14 @@ function presentCourse(row,isShared=false){
   return course;
 }
 const pictureKey=(set,slot)=>'photos/'+set+'/'+slot+'.jpg';
-async function discardSet(bucket,set,slots){
+async function discardSet(env,set,slots){
   if(!slots.length)return;
-  try{await bucket.delete(slots.map(slot=>pictureKey(set,slot)))}
-  catch{console.warn('Unreferenced course photo cleanup failed.')}
+  try{await env.BUCKET.delete(slots.map(slot=>pictureKey(set,slot)))}
+  catch{
+    try{
+      await env.DB.prepare('INSERT OR IGNORE INTO dt_cleanup(photo_set,slots) VALUES (?,?)').bind(set,JSON.stringify(slots)).run();
+    }catch{console.warn('Unreferenced course photo cleanup failed.')}
+  }
 }
 async function putCourse(env,owner,id,body){
   const db=env.DB, revision=body?.revision;
@@ -121,7 +125,7 @@ async function putCourse(env,owner,id,body){
     for(const [slot,bytes] of pictures){
       await env.BUCKET.put(pictureKey(set,slot),bytes,{httpMetadata:{contentType:'image/jpeg'}});
     }
-  }catch(e){await discardSet(env.BUCKET,set,slots);throw e}
+  }catch(e){await discardSet(env,set,slots);throw e}
   let row;
   try{
     const query=previous?
@@ -133,11 +137,11 @@ async function putCourse(env,owner,id,body){
   }catch(error){
     // A network error may follow a committed write. Only discard confirmed unreferenced photos.
     const current=await db.prepare('SELECT photo_set FROM courses WHERE id=? AND owner=?').bind(id,owner).first();
-    if(current?.photo_set!==set)await discardSet(env.BUCKET,set,slots);
+    if(current?.photo_set!==set)await discardSet(env,set,slots);
     throw error;
   }
-  if(!row){await discardSet(env.BUCKET,set,slots);throw new LibraryError(409,conflictMessage)}
-  if(previous)await discardSet(env.BUCKET,previous.photo_set,JSON.parse(previous.slots));
+  if(!row){await discardSet(env,set,slots);throw new LibraryError(409,conflictMessage)}
+  if(previous)await discardSet(env,previous.photo_set,JSON.parse(previous.slots));
   return libraryJSON({course:presentCourse(row)},previous?200:201);
 }
 
@@ -219,7 +223,7 @@ export async function libraryAPI(request,env){
     if(!action&&method==='DELETE'){
       const row=await db.prepare('DELETE FROM courses WHERE owner=? AND id=? AND revision=? RETURNING *').bind(owner,id,rev).first();
       checkLibrary(row,conflictMessage,409);
-      await discardSet(env.BUCKET,row.photo_set,JSON.parse(row.slots));
+      await discardSet(env,row.photo_set,JSON.parse(row.slots));
       return libraryJSON({deleted:true});
     }
     throw new LibraryError(405,'지원하지 않는 요청이에요.');

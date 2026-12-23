@@ -354,3 +354,26 @@ test('v6 blocks imported JPEGs containing embedded GPS tags',async t=>{
  assert.equal(res.status,400);
  assert.match((await res.json()).error,/위치 정보/);
 });
+
+test('failed photo removal closes both links immediately and can be retried by the administrator',async t=>{
+ const {send,env,library}=setup(t);
+ env.DATETRIP_ADMIN_EMAIL='manager@example.test';
+ for(const user of ['owner','reader','manager'])await library(user);
+ const path='/courses/'+newId();
+ const original=(await (await send('owner',path,'PUT',{course,revision:0})).json()).course;
+ const shared=(await (await send('owner',path+'/share','POST',{revision:1,photos:true})).json()).course;
+ const link='/shared/'+shared._share;
+ const copy=(await (await send('reader',link)).json()).course;
+ assert.equal((await send('reader',copy.photo)).status,200);
+ const remove=env.BUCKET.delete;
+ env.BUCKET.delete=async()=>{throw Error('temporary')};
+ assert.equal((await send('owner',path,'DELETE',{revision:1})).status,200);
+ for(const [user,url] of [['reader',link],['reader',copy.photo],['owner',original.photo]])
+   assert.equal((await send(user,url)).status,404);
+ const pending=async()=>(await (await send('manager','/beta/admin')).json()).cleanup;
+ assert.equal(await pending(),1);
+ env.BUCKET.delete=remove;
+ assert.equal((await send('reader','/beta/admin','POST',{cleanup:true})).status,403);
+ assert.equal((await send('manager','/beta/admin','POST',{cleanup:true})).status,200);
+ assert.equal(await pending(),0);
+});

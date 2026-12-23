@@ -4909,6 +4909,17 @@ async function refreshMember(){
     const data=await libraryRequest();
     if(seq!==refreshSeq||saving)return;
     if(data.account?.key!==member?.key){keepDraft();location.reload();return}
+    if(shareView&&mode==='detail'){
+      const token=shareView,turn=routeNumber;
+      try{await libraryRequest('/shared/'+token)}
+      catch(error){
+        if(seq===refreshSeq&&turn===routeNumber&&shareView===token&&error.status===404){
+          document.querySelector('#share-dialog').close();
+          route();
+        }
+      }
+      return;
+    }
     if(!member||mode==='create')return;
     mine=data.courses;saved=data.saved;syncBookmarks();
     if(Object.hasOwn(listingNames,mode)){
@@ -5085,7 +5096,9 @@ async function openShared(token,turn){
   }catch(e){
     if(turn!==routeNumber)return;
     document.title='공유 코스를 열 수 없어요 — 데이트립';
-    main.innerHTML=`<div class="shell subpage"><div class="empty"><h1>공유 코스를 열 수 없어요</h1><p>${esc(e.message)}</p><a href="#" class="button primary">코스 둘러보기</a></div></div>`;
+    const guest=!member&&e.status===404;
+    const login=guest?`<p>로그인이 필요한 링크일 수 있어요. 로그인 후에도 열리지 않으면 보낸 사람에게 새 링크를 요청해 주세요.</p><a class="button outline" href="${esc(authPath())}" target="_top">로그인 후 다시 열기</a>`:'';
+    main.innerHTML=`<div class="shell subpage"><div class="empty"><h1>공유 코스를 열 수 없어요</h1><p>${esc(e.message)}</p>${login}<a href="#" class="button primary">코스 둘러보기</a></div></div>`;
     main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }
 }
@@ -5114,21 +5127,24 @@ function showLinkOptions(c,token,canControl){
   const intro=document.querySelector('#share-intro'),note=document.querySelector('#share-photo-note');
   const copy=document.querySelector('#copy-link'),actions=document.querySelector('#link-actions');
   dialog.querySelector('h2').textContent=token?'코스 링크 공유':'공유 링크 만들기';
-  intro.textContent=token?'이 사이트에 접근할 수 있는 사람은 링크로 사진, 메모, 위치와 이동 경로를 보고 사본을 저장할 수 있어요.':'링크를 만들면 사진과 메모, 위치가 함께 공유돼요. 링크를 받은 사람은 코스를 읽고 사본을 저장할 수 있어요.';
+
   note.textContent=canControl?'코스를 수정하거나 공유를 중지하면 기존 링크는 닫혀요. 이미 저장한 사본은 유지됩니다.':'받은 코스를 바꾸려면 먼저 사본으로 저장해 주세요.';
   field.value=token?location.origin+location.pathname+'#s/'+token:'';
   prepareDeviceShare(c.title,field.value);
   copy.hidden=field.hidden=document.querySelector('label[for="share-url"]').hidden=!token;
   document.querySelector('#export-course').onclick=()=>exportCourse(c);
-  actions.innerHTML=canControl?`<button class="button ${token?'outline danger':'primary'}">${token?'공유 중지':'사진 포함 링크 만들기'}</button>`:'';
+  actions.innerHTML=canControl?`<button class="button ${token?'outline danger':'primary'}">${token?'공유 중지':'공유 링크 만들기'}</button>`:'';
   const policy=c._policy;
-  intro.textContent=token?(policy?`${policy.signed?'로그인 필요':'링크 보유자'} · 사진 ${policy.photos?'포함':'제외'} · 장소 메모 ${policy.notes?'포함':'제외'} · ${new Date(policy.expires).toLocaleString('ko-KR')} 만료`:'기존 링크 · 로그인 필요 · 사진과 메모 포함'):'장소, 주소, 할 일, 코스 소개와 경로를 공유해요. 사이트 접근 권한이 필요하며 상대방은 사본을 저장할 수 있어요.';
+  intro.textContent=!canControl?'보낸 사람이 허용한 내용만 보여요. 링크를 전달하기 전에 보낸 사람에게 확인해 주세요.':token?(policy?`${policy.signed?'로그인 필요':'링크 보유자'} · 사진 ${policy.photos?'포함':'제외'} · 장소 메모 ${policy.notes?'포함':'제외'} · ${new Date(policy.expires).toLocaleString('ko-KR')} 만료`:'기존 링크 · 로그인 필요 · 사진과 메모 포함'):'장소, 주소, 할 일, 코스 소개와 경로를 공유해요. 사이트 접근 권한이 필요하며 상대방은 사본을 저장할 수 있어요.';
   if(canControl&&!token&&actions.insertAdjacentHTML){
     actions.insertAdjacentHTML('afterbegin','<fieldset class="sharing"><legend>공유 범위</legend><label><input type="checkbox" name="pics"> 사진 포함</label><label><input type="checkbox" name="notes"> 장소 메모 포함</label><label><input type="checkbox" name="login" checked> 로그인한 사람만</label><label>유효 기간 <select name="days"><option value="1">하루</option><option value="7" selected>7일</option><option value="30">30일</option></select></label></fieldset>');
-    actions.querySelector('button').textContent='공유 링크 만들기';
+    actions.querySelector('[name=login]').addEventListener('change',event=>{
+      note.textContent=event.target.checked?'로그인한 링크 수신자가 사본을 보관할 수 있어요.':'사이트 방문 권한이 있는 누구나 링크로 볼 수 있어요. 공개 사이트에서는 로그인 없이도 열립니다. 이미 저장한 사본은 회수할 수 없어요.';
+    });
   }
   const control=actions.querySelector('button');
   if(control)control.onclick=async()=>{
+    if(!token&&actions.querySelector('[name=login]')?.checked===false&&!confirm('로그인 제한을 해제할까요? 링크를 전달받은 사람도 선택한 내용과 위치를 보관할 수 있어요.'))return;
     if(token&&!confirm('공유를 중지할까요? 이 링크로는 코스와 사진을 다시 열 수 없어요.'))return;
     control.disabled=true;
     try{
@@ -5766,8 +5782,8 @@ if(b.dataset.move){if(photoJobs)return;captureDraft();const i=Number(b.dataset.i
 let photoJobs=0;
 function photoField(owner,key,label){
   return `<div class="upload">
-    <label for="photo-${key}">${icon('camera')}${label} 선택<input id="photo-${key}" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" data-photo="${key}" aria-describedby="photo-help-${key}"></label>
-    <span class="note" id="photo-help-${key}">JPG, PNG, WebP · 최대 10MB</span>
+    <label for="photo-${key}">${icon('camera')}${label} 선택<input id="photo-${key}" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" data-photo="${key}" aria-describedby="photo-help-${key}"></label>
+    <span class="note" id="photo-help-${key}">최대 10MB · JPG, PNG, WebP 또는 기기에서 열리는 HEIC·HEIF</span>
   </div><p class="photo-status" id="photo-status-${key}" role="status"></p><div id="preview-${key}">${photoPreview(owner,key)}</div>`;
 }
 function photoPreview(owner,key){
@@ -5781,14 +5797,15 @@ function photoPreview(owner,key){
   return `<div class="photo-preview">${preview}<button type="button" class="button outline small" data-clear-photo="${key}">사진 삭제</button></div>`;
 }
 async function compressPhoto(file){
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG, PNG 또는 WebP 사진을 선택해 주세요.');
+  const heif=/^image\/hei[cf]$/i.test(file.type)||(!file.type&&/\.hei[cf]$/i.test(file.name||''));
+  if(!heif&&!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG, PNG 또는 WebP 사진을 선택해 주세요.');
   if(file.size>10*1024*1024)throw Error('10MB 이하의 사진을 선택해 주세요.');
   if(!file.size)throw Error('내용이 없는 파일이에요. 다른 사진을 선택해 주세요.');
   const url=URL.createObjectURL(file),image=new Image();
   let canvas;
   try{
     image.src=url;
-    try{await image.decode()}catch{throw Error('사진을 읽지 못했어요. 다른 JPG, PNG 또는 WebP 사진을 선택해 주세요.')}
+    try{await image.decode()}catch{throw Error(heif?'이 브라우저에서 HEIC·HEIF를 열 수 없어요. 기기에서 JPG로 변환한 뒤 다시 선택해 주세요.':'사진을 읽지 못했어요. 다른 JPG, PNG 또는 WebP 사진을 선택해 주세요.')}
     const width=image.naturalWidth,height=image.naturalHeight;
     if(!width||!height||width*height>40000000)throw Error('사진 해상도를 4천만 화소 이하로 줄여 주세요.');
     canvas=document.createElement('canvas');

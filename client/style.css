@@ -490,3 +490,16 @@ input[type=file]::file-selector-button{border:0;border-radius:4px;padding:8px 12
 .place-media figcaption{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;color:#53655a;font-size:14px;line-height:1.5;padding-top:4px}
 .stop .place-media a{font-size:inherit;min-height:32px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 .stop .photo-search{margin-top:6px;font-weight:600}
+
+/* Keep narrow screens usable with large text and the software keyboard. */
+.beta-body, #share-dialog { overflow-wrap: anywhere }
+#share-dialog { overflow-y: auto }
+#share-dialog .sharing label { min-height: 44px; line-height: 1.55 }
+#share-dialog .sharing input[type=checkbox] { width: 20px; height: 20px; margin: 0 8px 0 0 }
+@media (max-width: 600px) {
+  #share-dialog, #account-dialog { max-height: 88dvh; padding: 20px }
+  #share-dialog input, #share-dialog select, .editor input, .editor textarea, .editor select { font-size: 16px }
+  #share-dialog .button, #share-dialog .close { min-height: 44px }
+  #share-dialog .close { min-width: 44px }
+  .editor :is(input, textarea, select) { scroll-margin-block: 96px }
+}

@@ -7,6 +7,7 @@ import { beforeEach, mock, test } from "node:test"
 const calls: string[] = []
 let photoResults: Array<Error | null> = []
 let dbError: Error | null = null
+let copyError: Error | null = null
 let session: { user: { id: string } } | null = null
 let userExists = true
 
@@ -31,10 +32,29 @@ mock.module(src("auth.ts"), { namedExports: { auth: async () => session } })
 mock.module(src("lib/userPhotos.ts"), {
   namedExports: {
     userPhotoPrefix: (id: string) => `places/${id}/`,
-    deleteUserPhotos: async (id: string) => {
-      calls.push(`photos ${id}`)
+    deleteUserPhotos: async (id: string, options?: { keepUrls?: Set<string> }) => {
+      const kept = [...(options?.keepUrls ?? [])]
+      calls.push(["photos", id, ...kept].join(" "))
       const error = photoResults.shift()
       if (error) throw error
+      return kept
+    },
+    copyPhotosAnonymously: async (urls: string[]) => {
+      if (urls.length > 0) calls.push("copy")
+      if (copyError) throw copyError
+      return new Map(urls.map((url) => [url, `${url}-copy`]))
+    },
+    discardPhotos: async (urls: string[]) => {
+      if (urls.length > 0) calls.push(`discard ${urls.join(" ")}`)
+    },
+  },
+})
+mock.module(src("lib/withdrawal.ts"), {
+  namedExports: {
+    getPublicTripPhotoUrls: async () => new Set(["pic"]),
+    deleteUserKeepingPublicTrips: async (id: string, urls: Map<string, string>) => {
+      calls.push(`db-keep ${id} ${[...urls].flat().join(">")}`)
+      if (dbError) throw dbError
     },
   },
 })
@@ -61,6 +81,7 @@ beforeEach(() => {
   calls.length = 0
   photoResults = []
   dbError = null
+  copyError = null
   session = { user: { id: "u1" } }
   userExists = true
   mock.method(console, "error", () => {})
@@ -98,6 +119,37 @@ test("로그인하지 않았으면 아무것도 지우지 않는다", async () =
   session = null
   assert.equal((await deleteAccount()).ok, false)
   assert.deepEqual(calls, [])
+})
+
+test("공개 코스를 남기면 사진을 복사하고 원본은 계정을 지운 뒤 정리한다", async () => {
+  const { deleteAccount } = await load()
+  assert.deepEqual(await deleteAccount({ keepPublicTrips: true }), { ok: true })
+  assert.deepEqual(calls, ["photos u1 pic", "copy", "db-keep u1 pic>pic-copy", "photos u1"])
+})
+
+test("복사가 실패하면 계정을 지우지 않는다", async () => {
+  const { deleteAccount } = await load()
+  copyError = new Error("blob down")
+  assert.equal((await deleteAccount({ keepPublicTrips: true })).ok, false)
+  assert.deepEqual(calls, ["photos u1 pic", "copy", "sentry"])
+})
+
+test("코스를 넘기지 못하면 복사본을 지우고 원본은 둔다", async () => {
+  const { deleteAccount } = await load()
+  dbError = new Error("db down")
+  assert.equal((await deleteAccount({ keepPublicTrips: true })).ok, false)
+  assert.deepEqual(calls, [
+    "photos u1 pic",
+    "copy",
+    "db-keep u1 pic>pic-copy",
+    "discard pic-copy",
+  ])
+})
+
+test("true가 아닌 값이 오면 모두 삭제한다", async () => {
+  const { deleteAccount } = await load()
+  await deleteAccount({ keepPublicTrips: "yes" as unknown as boolean })
+  assert.deepEqual(calls, ["photos u1", "db", "photos u1"])
 })
 
 function uploadRequest() {

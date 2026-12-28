@@ -74,7 +74,9 @@ export default async function MePage() {
       </section>
 
       <div className="border-t pt-8 text-center">
-        <DeleteAccountDialog />
+        <DeleteAccountDialog
+          publicTripCount={myTrips.filter((trip) => trip.isPublic).length}
+        />
       </div>
     </main>
   )

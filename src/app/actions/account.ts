@@ -5,7 +5,13 @@ import { revalidatePath } from "next/cache"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
 import { validateNickname } from "@/lib/nickname"
-import { deleteUserPhotos, userPhotoPrefix } from "@/lib/userPhotos"
+import {
+  copyPhotosAnonymously,
+  deleteUserPhotos,
+  discardPhotos,
+  userPhotoPrefix,
+} from "@/lib/userPhotos"
+import { deleteUserKeepingPublicTrips, getPublicTripPhotoUrls } from "@/lib/withdrawal"
 
 export type UpdateNicknameResult =
   | { ok: true; nickname: string }
@@ -62,37 +68,51 @@ export type DeleteAccountResult =
   | { ok: true }
   | { ok: false; error: string }
 
-export async function deleteAccount(): Promise<DeleteAccountResult> {
+export async function deleteAccount(options?: {
+  keepPublicTrips?: boolean
+}): Promise<DeleteAccountResult> {
   const session = await auth()
   if (!session?.user?.id) {
     return { ok: false, error: "로그인이 필요합니다" }
   }
 
   const userId = session.user.id
+  // 서버 액션의 인자는 누구나 조작할 수 있는 입력. 정확히 true일 때만 남기고 나머지는 모두 삭제.
+  const keepPublicTrips = options?.keepPublicTrips === true
 
   // 사진을 계정보다 먼저 지우는 이유: Blob과 DB는 한 트랜잭션으로 묶을 수 없음.
   // 계정을 먼저 지우면 사진 삭제가 실패했을 때 사용자가 다시 시도할 방법이 없어
   // 사진이 공개 URL로 계속 남는다. 이 순서면 계정이 남아 있어 재시도할 수 있다.
+  let keptPhotos = new Map<string, string>()
   try {
-    await deleteUserPhotos(userId)
+    const keepUrls = keepPublicTrips
+      ? await getPublicTripPhotoUrls(userId)
+      : new Set<string>()
+    const originals = await deleteUserPhotos(userId, { keepUrls })
+    keptPhotos = await copyPhotosAnonymously(originals)
   } catch (error) {
-    console.error("[deleteAccount] photo deletion error:", error)
+    console.error("[deleteAccount] photo error:", error)
     Sentry.captureException(error)
     return {
       ok: false,
-      error: "사진을 모두 지우지 못해 탈퇴를 멈췄어요. 잠시 후 다시 시도해주세요.",
+      error: "사진을 모두 처리하지 못해 탈퇴를 멈췄어요. 잠시 후 다시 시도해주세요.",
     }
   }
 
   try {
-    // Account/Session/Trip/Like/Recommendation은 onDelete: Cascade로 함께 삭제됨.
-    await prisma.user.delete({ where: { id: userId } })
+    if (keepPublicTrips) {
+      await deleteUserKeepingPublicTrips(userId, keptPhotos)
+    } else {
+      // Account/Session/Trip/Like/Recommendation은 onDelete: Cascade로 함께 삭제됨.
+      await prisma.user.delete({ where: { id: userId } })
+    }
   } catch (error) {
     console.error("[deleteAccount] error:", error)
+    await discardPhotos([...keptPhotos.values()])
     return { ok: false, error: "탈퇴 처리에 실패했어요" }
   }
 
-  // 위의 두 단계 사이에 다른 탭에서 올린 사진을 한 번 더 정리.
+  // 복사를 마친 원본과, 위의 단계 사이에 다른 탭에서 올린 사진을 정리.
   // 이후의 업로드는 /api/upload가 계정 존재 여부를 확인해 되돌린다.
   // 계정은 이미 지워졌으므로 실패해도 탈퇴는 성공. 수동으로 지울 수 있게 경로를 남긴다.
   try {

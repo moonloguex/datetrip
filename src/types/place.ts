@@ -18,5 +18,7 @@ export type DraftPlace = {
   latitude: number
   longitude: number
   memo: string
-  imageUrl?: string | null
+  // 선택 항목(?)으로 두지 않는다. updateTrip은 장소를 모두 지우고 다시 만들기 때문에
+  // 값을 빠뜨리면 저장된 사진이 사라진다. 필수로 두면 누락이 컴파일 오류로 드러난다.
+  imageUrl: string | null
 }

@@ -41,6 +41,7 @@ export default async function EditTripPage({ params }: Props) {
       latitude: p.latitude,
       longitude: p.longitude,
       memo: p.memo ?? "",
+      imageUrl: p.imageUrl,
     })),
   }
 

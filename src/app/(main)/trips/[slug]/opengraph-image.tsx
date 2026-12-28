@@ -16,6 +16,7 @@ export default async function OpengraphImage({
   const { slug } = await params
 
   const OG_SELECT = {
+    isPublic: true,
     title: true,
     region: true,
     tags: true,
@@ -27,7 +28,10 @@ export default async function OpengraphImage({
     (await prisma.trip.findUnique({ where: { slug }, select: OG_SELECT })) ??
     (await prisma.trip.findUnique({ where: { id: slug }, select: OG_SELECT }))
 
-  if (!trip) {
+  // 이 이미지는 page.tsx와 별개의 공개 URL이라 페이지의 접근 제어가 적용되지 않는다.
+  // 미리보기를 만드는 크롤러는 로그인하지 않으므로 작성자 예외 없이 비공개면 모두 404.
+  // 존재 여부도 드러나지 않도록 없는 코스와 같은 응답을 준다.
+  if (!trip?.isPublic) {
     return new Response("not found", { status: 404 })
   }
 

@@ -4,6 +4,8 @@
 //   - AI는 기존 코스를 정렬만. 새 코스 생성 X (환각 차단)
 //   - 후보 풀: 작성자 차별 없음
 //       태그/좋아요 매칭 최대 15 + 최근 7일 최대 10 + 랜덤 최대 5 = 최대 30
+//   - 공개 코스만 사용. 후보/좋아요 이력은 외부 AI API로 전송되므로 작성자 본인의
+//     비공개 코스도 예외 없이 제외
 //   - 응답 검증: AI가 반환한 tripId는 반드시 후보 풀에 있어야 함
 //   - 폴백: AI 실패 시 자체 점수 알고리즘. 항상 결과 보장
 //   - 캐시: Recommendation 테이블, 24시간 TTL
@@ -23,6 +25,10 @@ const RANDOM_POOL = 5
 const RECENT_DAYS = 7
 const CLAUDE_MODEL = "claude-haiku-4-5-20251001"
 const MAX_OUTPUT_TOKENS = 1024
+
+// 추천에 쓰는 모든 Trip 조회에 적용. 쿼리마다 조건을 따로 적으면 하나만 빠져도
+// 비공개 코스가 새므로 한 곳에 둔다.
+const RECOMMENDABLE_TRIP = { isPublic: true } satisfies Prisma.TripWhereInput
 
 // ───── 타입 ─────
 
@@ -85,8 +91,9 @@ async function getCachedRecommendation(
   const age = Date.now() - cache.generatedAt.getTime()
   if (age > CACHE_TTL_MS) return null
 
+  // 캐시된 뒤 24시간 안에 비공개로 바뀐 코스가 있을 수 있어 읽을 때도 거른다.
   const trips = await prisma.trip.findMany({
-    where: { id: { in: cache.tripIds } },
+    where: { ...RECOMMENDABLE_TRIP, id: { in: cache.tripIds } },
     include: {
       places: { orderBy: { order: "asc" } },
       _count: { select: { likes: true } },
@@ -163,7 +170,7 @@ async function buildCandidatePool(
   let tagMatchPool: TripWithMetadata[] = []
   if (userTags.size > 0) {
     const candidates = await prisma.trip.findMany({
-      where: { tags: { hasSome: Array.from(userTags) } },
+      where: { ...RECOMMENDABLE_TRIP, tags: { hasSome: Array.from(userTags) } },
       include: {
         places: { orderBy: { order: "asc" } },
         _count: { select: { likes: true } },
@@ -181,6 +188,7 @@ async function buildCandidatePool(
   } else {
     // 신규 사용자: 인기순으로 풀 채움
     tagMatchPool = await prisma.trip.findMany({
+      where: RECOMMENDABLE_TRIP,
       include: {
         places: { orderBy: { order: "asc" } },
         _count: { select: { likes: true } },
@@ -194,6 +202,7 @@ async function buildCandidatePool(
   const sinceDate = new Date(Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000)
   const recentPool = await prisma.trip.findMany({
     where: {
+      ...RECOMMENDABLE_TRIP,
       createdAt: { gte: sinceDate },
       id: { notIn: tagMatchPool.map((t) => t.id) },
     },
@@ -211,7 +220,7 @@ async function buildCandidatePool(
     ...recentPool.map((t) => t.id),
   ])
   const remaining = await prisma.trip.findMany({
-    where: { id: { notIn: Array.from(excludeIds) } },
+    where: { ...RECOMMENDABLE_TRIP, id: { notIn: Array.from(excludeIds) } },
     include: {
       places: { orderBy: { order: "asc" } },
       _count: { select: { likes: true } },
@@ -385,6 +394,8 @@ async function generateAndCacheRecommendation(
     select: {
       preferences: true,
       likes: {
+        // 좋아요한 뒤 작성자가 비공개로 전환한 코스의 제목이 프롬프트에 들어가지 않게 한다.
+        where: { trip: RECOMMENDABLE_TRIP },
         select: { trip: { select: { title: true, tags: true } } },
         orderBy: { createdAt: "desc" },
         take: 10,

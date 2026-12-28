@@ -47,8 +47,8 @@ export function DeleteAccountDialog() {
         <AlertDialogHeader>
           <AlertDialogTitle>정말 탈퇴하시겠어요?</AlertDialogTitle>
           <AlertDialogDescription>
-            계정을 삭제하면 작성한 모든 코스와 좋아요 기록이 영구적으로
-            사라집니다. 이 작업은 되돌릴 수 없어요.
+            계정을 삭제하면 작성한 모든 코스와 업로드한 사진, 좋아요 기록이
+            영구적으로 사라집니다. 이 작업은 되돌릴 수 없어요.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

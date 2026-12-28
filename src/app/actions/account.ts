@@ -1,9 +1,11 @@
 "use server"
 
+import * as Sentry from "@sentry/nextjs"
 import { revalidatePath } from "next/cache"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
 import { validateNickname } from "@/lib/nickname"
+import { deleteUserPhotos, userPhotoPrefix } from "@/lib/userPhotos"
 
 export type UpdateNicknameResult =
   | { ok: true; nickname: string }
@@ -66,13 +68,41 @@ export async function deleteAccount(): Promise<DeleteAccountResult> {
     return { ok: false, error: "로그인이 필요합니다" }
   }
 
+  const userId = session.user.id
+
+  // 사진을 계정보다 먼저 지우는 이유: Blob과 DB는 한 트랜잭션으로 묶을 수 없음.
+  // 계정을 먼저 지우면 사진 삭제가 실패했을 때 사용자가 다시 시도할 방법이 없어
+  // 사진이 공개 URL로 계속 남는다. 이 순서면 계정이 남아 있어 재시도할 수 있다.
+  try {
+    await deleteUserPhotos(userId)
+  } catch (error) {
+    console.error("[deleteAccount] photo deletion error:", error)
+    Sentry.captureException(error)
+    return {
+      ok: false,
+      error: "사진을 모두 지우지 못해 탈퇴를 멈췄어요. 잠시 후 다시 시도해주세요.",
+    }
+  }
+
   try {
     // Account/Session/Trip/Like/Recommendation은 onDelete: Cascade로 함께 삭제됨.
-    await prisma.user.delete({ where: { id: session.user.id } })
-    revalidatePath("/")
-    return { ok: true }
+    await prisma.user.delete({ where: { id: userId } })
   } catch (error) {
     console.error("[deleteAccount] error:", error)
     return { ok: false, error: "탈퇴 처리에 실패했어요" }
   }
+
+  // 위의 두 단계 사이에 다른 탭에서 올린 사진을 한 번 더 정리.
+  // 이후의 업로드는 /api/upload가 계정 존재 여부를 확인해 되돌린다.
+  // 계정은 이미 지워졌으므로 실패해도 탈퇴는 성공. 수동으로 지울 수 있게 경로를 남긴다.
+  try {
+    await deleteUserPhotos(userId)
+  } catch (error) {
+    const prefix = userPhotoPrefix(userId)
+    console.error("[deleteAccount] leftover photos:", prefix, error)
+    Sentry.captureException(error, { extra: { prefix } })
+  }
+
+  revalidatePath("/")
+  return { ok: true }
 }

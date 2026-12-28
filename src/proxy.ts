@@ -10,18 +10,13 @@
 import { NextResponse } from "next/server"
 import NextAuth from "next-auth"
 import { authConfig } from "@/auth.config"
-import { checkRateLimit } from "@/lib/ratelimit"
+import { checkRateLimit, getClientIp } from "@/lib/ratelimit"
 
 const { auth } = NextAuth(authConfig)
 
 export default auth(async (req) => {
   if (req.nextUrl.pathname.startsWith("/api/")) {
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown"
-
-    const result = await checkRateLimit(ip)
+    const result = await checkRateLimit(getClientIp(req.headers))
 
     if (!result.success) {
       return NextResponse.json(

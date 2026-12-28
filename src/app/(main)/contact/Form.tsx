@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useState, useTransition, type FormEvent } from "react"
 import { submitInquiry } from "@/app/actions/inquiry"
 
 const CATEGORIES = [
@@ -15,7 +15,12 @@ export function ContactForm() {
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
-  function handleSubmit(formData: FormData) {
+  // <form action={...}>은 액션이 끝나면 실패여도 입력값을 초기화함(React 19).
+  // 횟수 제한에 걸린 사용자가 쓴 글을 잃지 않도록 onSubmit으로 직접 제출함.
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    setError(null)
     startTransition(async () => {
       const result = await submitInquiry({
         email: String(formData.get("email") || ""),
@@ -42,7 +47,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label htmlFor="email" className="mb-1 block text-sm font-medium">
           이메일 *

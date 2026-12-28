@@ -39,6 +39,14 @@ export async function toggleLike(tripId: string): Promise<ToggleLikeResult> {
         })
         return { liked: false, likeCount: updated.likeCount, slug: updated.slug }
       } else {
+        // 서버 액션은 화면을 거치지 않고 임의의 tripId로 호출할 수 있어 여기서도 가시성을 확인한다.
+        // 취소(위 분기)는 비공개 전환 후에도 자기 좋아요를 지울 수 있도록 막지 않는다.
+        const visible = await tx.trip.findFirst({
+          where: { id: tripId, OR: [{ isPublic: true }, { authorId: userId }] },
+          select: { id: true },
+        })
+        if (!visible) return null
+
         await tx.like.create({
           data: { userId, tripId },
         })
@@ -50,6 +58,9 @@ export async function toggleLike(tripId: string): Promise<ToggleLikeResult> {
         return { liked: true, likeCount: updated.likeCount, slug: updated.slug }
       }
     })
+
+    // 없는 코스와 같은 문구를 써서 비공개 코스의 존재를 알리지 않는다.
+    if (!result) return { ok: false, error: "좋아요 처리에 실패했어요" }
 
     revalidatePath("/")
     revalidatePath(`/trips/${result.slug ?? tripId}`)

@@ -2,7 +2,9 @@
 // 환경변수 없으면 graceful pass — dev 또는 셋업 전 환경에서 막힘 없이 동작.
 // production에서 UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN 설정 시 자동 활성화.
 //
-// 정책: IP당 분당 60회 sliding window (실제 사용 패턴엔 영향 없음)
+// 정책 (모두 IP당 sliding window):
+//   - /api/*    : 분당 60회 (실제 사용 패턴엔 영향 없음)
+//   - 문의 폼   : 10분당 5회. 통신사·회사 공유 IP 뒤의 여러 사용자를 고려해 1~2회로 조이지 않음
 
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
@@ -13,6 +15,7 @@ const token = process.env.UPSTASH_REDIS_REST_TOKEN
 export const hasRateLimitEnabled = !!url && !!token
 
 let _ratelimit: Ratelimit | null = null
+let _inquiryRatelimit: Ratelimit | null = null
 
 function getRatelimit(): Ratelimit | null {
   if (!hasRateLimitEnabled) return null
@@ -25,6 +28,27 @@ function getRatelimit(): Ratelimit | null {
     })
   }
   return _ratelimit
+}
+
+function getInquiryRatelimit(): Ratelimit | null {
+  if (!hasRateLimitEnabled) return null
+  if (!_inquiryRatelimit) {
+    _inquiryRatelimit = new Ratelimit({
+      redis: new Redis({ url: url!, token: token! }),
+      limiter: Ratelimit.slidingWindow(5, "10 m"),
+      // prefix를 분리하지 않으면 /api/* 호출 횟수가 문의 한도를 소모함
+      prefix: "datetrip:ratelimit:inquiry",
+    })
+  }
+  return _inquiryRatelimit
+}
+
+export function getClientIp(headers: Pick<Headers, "get">): string {
+  return (
+    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headers.get("x-real-ip") ||
+    "unknown"
+  )
 }
 
 export async function checkRateLimit(identifier: string): Promise<{
@@ -42,5 +66,19 @@ export async function checkRateLimit(identifier: string): Promise<{
     success: result.success,
     remaining: result.remaining,
     reset: result.reset,
+  }
+}
+
+export async function isInquiryAllowed(ip: string): Promise<boolean> {
+  const ratelimit = getInquiryRatelimit()
+  if (!ratelimit) return true
+
+  try {
+    const { success } = await ratelimit.limit(ip)
+    return success
+  } catch (error) {
+    // Redis 장애 때 정상 문의까지 잃는 것이 스팸 몇 건보다 손해가 크므로 통과시킴
+    console.error("[ratelimit] 문의 한도 확인 실패, 통과 처리:", error)
+    return true
   }
 }

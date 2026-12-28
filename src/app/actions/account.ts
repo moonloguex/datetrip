@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
 import { validateNickname } from "@/lib/nickname"
+import { isTermsRevisionEffective } from "@/lib/termsRevision"
 import {
   copyPhotosAnonymously,
   deleteUserPhotos,
@@ -79,6 +80,10 @@ export async function deleteAccount(options?: {
   const userId = session.user.id
   // 서버 액션의 인자는 누구나 조작할 수 있는 입력. 정확히 true일 때만 남기고 나머지는 모두 삭제.
   const keepPublicTrips = options?.keepPublicTrips === true
+  // 화면에서는 시행일 전에 고를 수 없음. 무시하고 진행하면 남기려던 코스까지 지워지므로 거절.
+  if (keepPublicTrips && !isTermsRevisionEffective()) {
+    return { ok: false, error: "코스 남기기는 아직 사용할 수 없어요" }
+  }
 
   // 사진을 계정보다 먼저 지우는 이유: Blob과 DB는 한 트랜잭션으로 묶을 수 없음.
   // 계정을 먼저 지우면 사진 삭제가 실패했을 때 사용자가 다시 시도할 방법이 없어

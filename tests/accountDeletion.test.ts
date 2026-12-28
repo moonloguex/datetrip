@@ -10,6 +10,7 @@ let dbError: Error | null = null
 let copyError: Error | null = null
 let session: { user: { id: string } } | null = null
 let userExists = true
+let revisionEffective = true
 
 const src = (path: string) => new URL(`../src/${path}`, import.meta.url).href
 
@@ -49,6 +50,9 @@ mock.module(src("lib/userPhotos.ts"), {
     },
   },
 })
+mock.module(src("lib/termsRevision.ts"), {
+  namedExports: { isTermsRevisionEffective: () => revisionEffective },
+})
 mock.module(src("lib/withdrawal.ts"), {
   namedExports: {
     getPublicTripPhotoUrls: async () => new Set(["pic"]),
@@ -84,6 +88,7 @@ beforeEach(() => {
   copyError = null
   session = { user: { id: "u1" } }
   userExists = true
+  revisionEffective = true
   mock.method(console, "error", () => {})
 })
 
@@ -144,6 +149,13 @@ test("코스를 넘기지 못하면 복사본을 지우고 원본은 둔다", as
     "db-keep u1 pic>pic-copy",
     "discard pic-copy",
   ])
+})
+
+test("새 약관 시행 전에 남기기를 요청하면 아무것도 지우지 않고 거절한다", async () => {
+  const { deleteAccount } = await load()
+  revisionEffective = false
+  assert.equal((await deleteAccount({ keepPublicTrips: true })).ok, false)
+  assert.deepEqual(calls, [])
 })
 
 test("true가 아닌 값이 오면 모두 삭제한다", async () => {

@@ -1,19 +1,20 @@
 import type { Metadata } from "next"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { isTermsRevisionEffective, TERMS_REVISION } from "@/lib/termsRevision"
 
 export const metadata: Metadata = {
   title: "개인정보처리방침 - 데이트립",
 }
 
-const PRIVACY_CONTENT = `
+const privacyContent = (revised: boolean) => `
 # 데이트립 개인정보처리방침
 
 데이트립(이하 "서비스")은 「개인정보 보호법」 등 관련 법령을 준수하며, 
 이용자의 개인정보를 보호하기 위해 다음과 같은 처리방침을 운영하고 있습니다.
 
-본 방침은 발효일자: 2026년 5월 21일부터 시행됩니다.
-
+본 방침은 발효일자: ${revised ? TERMS_REVISION.label : "2026년 5월 21일"}부터 시행됩니다.
+${revised ? "" : `\n> ${TERMS_REVISION.label}부터 내용이 바뀝니다. [변경 내용 보기](/notices)\n`}
 ## 1. 수집하는 개인정보 항목
 
 서비스는 다음 정보를 수집합니다.
@@ -24,7 +25,7 @@ const PRIVACY_CONTENT = `
 - 프로필 이미지 (제공된 경우)
 
 **서비스 이용 시 수집**
-- 사용자가 직접 입력한 정보: 닉네임, 자기소개, 선호 태그, 작성한 코스 정보, 좋아요 이력
+- 사용자가 직접 입력한 정보: 닉네임, 자기소개, 선호 태그, 작성한 코스 정보, ${revised ? "업로드한 사진, " : ""}좋아요 이력
 - 자동 수집 정보: IP 주소, 쿠키, 접속 일시, 브라우저 정보
 
 **문의 시 수집**
@@ -42,7 +43,11 @@ const PRIVACY_CONTENT = `
 ## 3. 개인정보 보유 및 이용 기간
 
 - 회원 정보: 회원 탈퇴 시까지 보관. 탈퇴 시 즉시 파기.
-- 작성한 코스와 업로드한 사진: 회원 탈퇴 시까지 보관. 탈퇴 시 즉시 파기. 단, 이용자가 탈퇴할 때 공개 코스를 남기기로 선택한 경우 공개 코스와 그 사진은 작성자 정보를 분리해 익명으로 보관 (이용약관 제9조 참고).
+${
+  revised
+    ? "- 작성한 코스와 업로드한 사진: 회원 탈퇴 시까지 보관. 탈퇴 시 즉시 파기. 단, 이용자가 탈퇴할 때 공개 코스를 남기기로 선택한 경우 공개 코스와 그 사진은 작성자 정보를 분리해 익명으로 보관 (이용약관 제9조 참고)."
+    : "- 작성한 코스: 회원 탈퇴 시까지 보관. 탈퇴 시 익명 처리 또는 파기 (이용약관 참고)."
+}
 - 문의 내역: 처리 완료 후 1년 보관 후 파기.
 - 접속 로그: 「통신비밀보호법」에 따라 3개월 보관 후 파기.
 
@@ -83,8 +88,12 @@ const PRIVACY_CONTENT = `
 지체 없이 조치하겠습니다.
 
 회원 탈퇴는 마이페이지에서 직접 가능하며, 탈퇴 시 모든 개인정보가 
-즉시 파기됩니다. 탈퇴할 때 남기기로 선택한 공개 코스의 삭제를 원하시면 
-문의하기로 요청해주세요.
+즉시 파기됩니다.${
+  revised
+    ? ` 탈퇴할 때 남기기로 선택한 공개 코스의 삭제를 원하시면 
+문의하기로 요청해주세요.`
+    : ""
+}
 
 ## 7. 만 14세 미만 아동의 개인정보
 
@@ -124,7 +133,9 @@ const PRIVACY_CONTENT = `
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 prose prose-sm sm:prose-base">
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{PRIVACY_CONTENT}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        {privacyContent(isTermsRevisionEffective())}
+      </ReactMarkdown>
     </main>
   )
 }

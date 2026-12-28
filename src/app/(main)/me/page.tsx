@@ -2,6 +2,7 @@ import { redirect } from "next/navigation"
 import Link from "next/link"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
+import { isTermsRevisionEffective } from "@/lib/termsRevision"
 import { getMyTrips, getLikedTrips } from "@/lib/trips"
 import { NicknameEditor } from "@/components/me/NicknameEditor"
 import { MyPageTabs } from "@/components/me/MyPageTabs"
@@ -75,7 +76,12 @@ export default async function MePage() {
 
       <div className="border-t pt-8 text-center">
         <DeleteAccountDialog
-          publicTripCount={myTrips.filter((trip) => trip.isPublic).length}
+          // 새 약관이 시행되기 전에는 남기기를 고를 수 없으므로 묻지 않음.
+          publicTripCount={
+            isTermsRevisionEffective()
+              ? myTrips.filter((trip) => trip.isPublic).length
+              : 0
+          }
         />
       </div>
     </main>

@@ -34,7 +34,7 @@ export function CourseSearchFilter({
     }
     const query = params.toString()
     startTransition(() => {
-      router.push(query ? `/?${query}` : "/")
+      router.push(query ? `/map?${query}` : "/map")
     })
   }
 
@@ -58,7 +58,8 @@ export function CourseSearchFilter({
           placeholder="코스명, 지역 검색"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full rounded-lg border bg-background py-1.5 pl-8 pr-8 text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring"
+          // 모바일 16px: 더 작으면 iOS 사파리가 입력할 때 화면을 확대한다
+          className="w-full rounded-lg border bg-card py-2.5 pl-8 pr-8 text-base sm:py-1.5 sm:text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring"
         />
         {searchQuery && (
           <button
@@ -75,9 +76,10 @@ export function CourseSearchFilter({
       </div>
 
       {/* 태그 필터 */}
-      <div className="flex flex-col gap-1.5">
+      {/* 모바일은 홈처럼 한 줄로 밀고, 데스크톱은 그룹별로 줄을 나눈다 */}
+      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-col sm:px-0 sm:py-0">
         {PREFERENCE_GROUPS.map((group) => (
-          <div key={group.id} className="flex flex-wrap gap-1">
+          <div key={group.id} className="contents sm:flex sm:flex-wrap sm:gap-1">
             {group.tags.map((tag) => {
               const active = activeTags.has(tag)
               return (
@@ -86,9 +88,9 @@ export function CourseSearchFilter({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onTagToggle(tag)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                  className={`min-h-10 shrink-0 rounded-full px-4 text-sm sm:min-h-0 sm:px-2.5 sm:py-1 sm:text-xs font-medium transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     active
-                      ? "bg-foreground text-background border-foreground"
+                      ? "bg-primary text-primary-foreground border-primary"
                       : "bg-transparent text-muted-foreground border-border hover:border-foreground/40 hover:text-foreground"
                   }`}
                 >
@@ -111,7 +113,7 @@ export function CourseSearchFilter({
             onClick={toggleMineOnly}
             disabled={isPending}
             className={`relative h-6 w-11 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
-              mineOnly ? "bg-foreground" : "bg-muted"
+              mineOnly ? "bg-primary" : "bg-input"
             } ${isPending ? "opacity-60" : ""}`}
           >
             <span

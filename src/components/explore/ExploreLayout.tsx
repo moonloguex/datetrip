@@ -3,9 +3,11 @@
 import { useState, useMemo, useEffect, useRef } from "react"
 import { ExploreMap } from "@/components/explore/ExploreMap"
 import { CourseListPanel } from "@/components/explore/CourseListPanel"
-import { CourseListItem } from "@/components/explore/CourseListItem"
+import { MapCourseCard } from "@/components/explore/MapCourseCard"
 import { CourseSearchFilter } from "@/components/explore/CourseSearchFilter"
 import { CourseTripModal } from "@/components/explore/CourseTripModal"
+import { Button } from "@/components/ui/button"
+import { useStableOrder } from "@/hooks/useStableOrder"
 import { MapCtaBanner } from "@/components/explore/MapCtaBanner"
 
 export type ExploreTrip = {
@@ -75,17 +77,7 @@ export function ExploreLayout({
     el?.scrollIntoView({ block: "nearest", behavior: "smooth" })
   }, [selectedTripId])
 
-  // 추천 ID 순서 우선, 나머지는 likeCount 내림차순
-  const sortedTrips = useMemo(() => {
-    if (recommendedIds.length === 0) return trips
-    const recOrder = new Map(recommendedIds.map((id, i) => [id, i]))
-    return [...trips].sort((a, b) => {
-      const aIdx = recOrder.get(a.id) ?? Infinity
-      const bIdx = recOrder.get(b.id) ?? Infinity
-      if (aIdx !== bIdx) return aIdx - bIdx
-      return b.likeCount - a.likeCount
-    })
-  }, [trips, recommendedIds])
+  const sortedTrips = useStableOrder(trips, recommendedIds)
 
   // 검색 + 태그 클라이언트 필터
   const filteredTrips = useMemo(() => {
@@ -131,8 +123,11 @@ export function ExploreLayout({
   function openDrawer(id: string) {
     const trip = trips.find((t) => t.id === id) ?? null
     setDrawerTrip(trip)
-    // 지도에도 선택 반영
-    if (trip) selectTrip(id)
+    // 지도에도 선택 반영. 모바일 목록은 접지 않아, 상세를 닫으면 보던 자리로 돌아온다.
+    if (trip) {
+      setSelectedTripId(id)
+      sessionStorage.setItem(SESSION_KEY, id)
+    }
   }
 
   function closeDrawer() {
@@ -195,8 +190,9 @@ export function ExploreLayout({
         </div>
       </div>
 
-      {/* 모바일: 전체 지도 + 하단 시트 */}
-      <div className="sm:hidden relative" style={{ height: "calc(100vh - 4rem)" }}>
+      {/* 모바일: 전체 지도 + 하단 시트.
+          7.5rem = 헤더 4rem + 하단 메뉴 3.5rem. dvh는 주소창이 보일 때도 시트 손잡이가 화면 안에 남게 한다. */}
+      <div className="sm:hidden relative h-[calc(100dvh-7.5rem)]">
         <div className="absolute inset-0">
           <ExploreMap
             trips={visibleTrips}
@@ -217,7 +213,7 @@ export function ExploreLayout({
         {/* 하단 시트 */}
         <div
           className={`absolute bottom-0 left-0 right-0 z-30 bg-background border-t shadow-2xl overflow-hidden transition-[height] duration-300 ${
-            sheetExpanded ? "h-[70vh]" : "h-14"
+            sheetExpanded ? "h-[70dvh]" : "h-14"
           }`}
         >
           <button
@@ -235,28 +231,38 @@ export function ExploreLayout({
             </span>
           </button>
 
-          <div className="overflow-y-auto" style={{ height: "calc(70vh - 3.5rem)" }}>
+          <div className="overflow-y-auto" style={{ height: "calc(70dvh - 3.5rem)" }}>
             <div className="px-4 py-3 border-b">
               {searchFilterNode}
             </div>
-            {visibleTrips.map((trip) => (
-              <CourseListItem
-                key={trip.id}
-                trip={trip}
-                isSelected={selectedTripId === trip.id}
-                onSelect={selectTrip}
-                onDetail={openDrawer}
-              />
-            ))}
+            {visibleTrips.length === 0 && (
+              <p className="px-4 py-12 text-center text-sm text-muted-foreground">
+                조건에 맞는 코스가 없어요
+              </p>
+            )}
+            <div className="grid gap-8 px-4 py-5">
+              {visibleTrips.map((trip) => (
+                <MapCourseCard
+                  key={trip.id}
+                  trip={trip}
+                  isSelected={selectedTripId === trip.id}
+                  isLiked={likedSet.has(trip.id)}
+                  isAuthenticated={isAuthenticated}
+                  onSelect={selectTrip}
+                  onDetail={openDrawer}
+                />
+              ))}
+            </div>
             {visibleTrips.length < filteredTrips.length && (
-              <div className="p-4 text-center">
-                <button
+              <div className="px-4 pb-6 text-center">
+                <Button
                   type="button"
+                  variant="outline"
                   onClick={loadMore}
-                  className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2"
+                  className="h-11 bg-card px-6"
                 >
-                  더 보기 ({visibleTrips.length} / {filteredTrips.length})
-                </button>
+                  코스 더 보기 ({visibleTrips.length} / {filteredTrips.length})
+                </Button>
               </div>
             )}
           </div>

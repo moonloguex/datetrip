@@ -73,23 +73,23 @@ export function CourseTripModal({ trip, userId, likedTripIds, onClose }: Props) 
     >
       <div className="absolute inset-0 bg-black/75 backdrop-blur-sm animate-backdrop-in" onClick={onClose} aria-hidden />
 
-      <button
-        ref={closeButtonRef}
-        type="button"
-        onClick={onClose}
-        className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-        aria-label="닫기"
-      >
-        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </button>
-
-      <div
-        className="relative z-10 flex w-full max-w-5xl mx-4 max-h-[92vh] rounded-2xl overflow-hidden bg-background shadow-2xl animate-modal-in"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <ModalContent trip={trip} userId={userId} likedTripIds={likedTripIds} onClose={onClose} />
+      {/* 닫기 버튼은 모바일에서 패널 안, 데스크톱에서 화면 구석에 둔다.
+          모바일은 패널이 화면을 거의 채워서 구석에 두면 패널에 가려 눌리지 않는다. */}
+      <div className="relative z-10 mx-4 w-full max-w-5xl">
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          className="absolute top-5 right-5 z-20 flex size-11 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 sm:fixed sm:top-4 sm:right-4 sm:bg-transparent sm:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          aria-label="닫기"
+        >
+          <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div className="flex max-h-[92vh] w-full overflow-hidden rounded-2xl bg-background shadow-2xl animate-modal-in">
+          <ModalContent trip={trip} userId={userId} likedTripIds={likedTripIds} onClose={onClose} />
+        </div>
       </div>
     </div>
   )
@@ -314,7 +314,7 @@ function ModalContent({
           )}
 
           {/* 작성자 + 타이틀 */}
-          <div className="flex items-center gap-2.5">
+          <div className={`flex items-center gap-2.5 ${hasAnyImage ? "" : "min-h-11 pr-12 sm:pr-0"}`}>
             <div
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
               style={{ backgroundColor: color }}
@@ -465,7 +465,7 @@ function ColorPlaceholder({
   return (
     <div
       className="flex h-full w-full items-center justify-center"
-      style={{ background: `linear-gradient(135deg, ${color}33, ${color}11)` }}
+      style={{ background: `linear-gradient(135deg, ${color}33, ${color}11), var(--secondary)` }}
     >
       <div className="text-center px-6">
         <div

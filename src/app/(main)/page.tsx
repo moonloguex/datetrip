@@ -1,13 +1,11 @@
-// 홈 페이지. 로그인 여부와 무관하게 지도를 바로 보여준다.
-// - 비로그인: 공개 코스 지도 + 코스 리스트 패널 + MapCtaBanner (가입 유도)
-// - 로그인: 공개+내 비공개 코스 + 추천 순 정렬 + 좋아요 상태 + 선호 배너
+// 홈. 사진 카드로 코스를 고르는 화면. 로그인 여부와 무관하게 볼 수 있다.
+// 로그인하면 추천 순 정렬, 저장 상태, 내 비공개 코스, 관심 태그 배너가 더해진다.
+// 지도 탐색은 /map.
 
-import { auth } from "@/auth"
-import { prisma } from "@/lib/prisma"
-import { ExploreLayout } from "@/components/explore/ExploreLayout"
+import { redirect } from "next/navigation"
+import { HomeExplore, type HomeTrip } from "@/components/home/HomeExplore"
 import { PreferenceBanner } from "@/components/PreferenceBanner"
-import { getPublicTrips, getLikedTripIds } from "@/lib/trips"
-import { getRecommendations } from "@/lib/recommend"
+import { getExploreData } from "@/lib/explore"
 
 type SearchParams = { mine?: string; trip?: string }
 
@@ -16,54 +14,42 @@ export default async function HomePage({
 }: {
   searchParams: Promise<SearchParams>
 }) {
-  const [session, params] = await Promise.all([auth(), searchParams])
-  const userId = session?.user?.id ?? null
-
-  if (!userId) {
-    const trips = await getPublicTrips()
-    return (
-      <ExploreLayout
-        trips={trips}
-        recommendedIds={[]}
-        isAuthenticated={false}
-        mineOnly={false}
-        userId={null}
-        likedTripIds={[]}
-        initialTripId={params.trip}
-      />
-    )
+  const params = await searchParams
+  // 지도가 홈이던 때의 주소(/?trip=, /?mine=1)를 저장해 둔 사람을 위해 지도로 넘긴다.
+  if (params.trip || params.mine) {
+    const query = new URLSearchParams()
+    if (params.trip) query.set("trip", params.trip)
+    if (params.mine) query.set("mine", params.mine)
+    redirect(`/map?${query}`)
   }
 
-  const mineOnly = params.mine === "1"
-  const [user, trips, recommendations] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: userId },
-      select: { nickname: true, preferences: true },
-    }),
-    getPublicTrips({ authorIdFilter: mineOnly ? userId : undefined, viewerId: userId }),
-    getRecommendations(userId),
-  ])
+  const { userId, trips, recommendedIds, likedTripIds, needsPreferences } =
+    await getExploreData()
 
-  // 좋아요 상태는 trips 목록을 먼저 알아야 하므로 순차 실행
-  const tripIds = trips.map((t) => t.id)
-  const likedSet = await getLikedTripIds(userId, tripIds)
-  const likedTripIds = Array.from(likedSet)
-
-  const recommendedIds = recommendations.recommendations.map((r) => r.trip.id)
-  const showPreferenceBanner = !!user?.nickname && (user.preferences ?? []).length === 0
+  // 카드에 쓰는 값만 브라우저로 보낸다. 장소의 좌표, 주소, 메모까지 보내면 첫 화면이 무거워진다.
+  const cards: HomeTrip[] = trips.map((t) => ({
+    id: t.id,
+    slug: t.slug,
+    title: t.title,
+    region: t.region,
+    tags: t.tags,
+    likeCount: t.likeCount,
+    isPublic: t.isPublic,
+    placeNames: t.places.map((p) => p.name),
+    photos: t.places.flatMap((p) => (p.imageUrl ? [p.imageUrl] : [])),
+  }))
 
   return (
     <>
-      {showPreferenceBanner && <PreferenceBanner />}
-      <ExploreLayout
-        trips={trips}
-        recommendedIds={recommendedIds}
-        isAuthenticated={true}
-        mineOnly={mineOnly}
-        userId={userId}
-        likedTripIds={likedTripIds}
-        initialTripId={params.trip}
-      />
+      {needsPreferences && <PreferenceBanner />}
+      <main>
+        <HomeExplore
+          trips={cards}
+          recommendedIds={recommendedIds}
+          likedTripIds={likedTripIds}
+          isAuthenticated={userId !== null}
+        />
+      </main>
     </>
   )
 }

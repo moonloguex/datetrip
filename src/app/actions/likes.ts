@@ -63,6 +63,7 @@ export async function toggleLike(tripId: string): Promise<ToggleLikeResult> {
     if (!result) return { ok: false, error: "좋아요 처리에 실패했어요" }
 
     revalidatePath("/")
+    revalidatePath("/map")
     revalidatePath(`/trips/${result.slug ?? tripId}`)
     await invalidateRecommendationCache(userId)
 

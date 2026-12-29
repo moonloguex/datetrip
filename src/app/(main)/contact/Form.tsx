@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useState, useTransition, type FormEvent } from "react"
 import { submitInquiry } from "@/app/actions/inquiry"
 
 const CATEGORIES = [
@@ -15,7 +15,12 @@ export function ContactForm() {
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
-  function handleSubmit(formData: FormData) {
+  // <form action={...}>은 액션이 끝나면 실패여도 입력값을 초기화함(React 19).
+  // 횟수 제한에 걸린 사용자가 쓴 글을 잃지 않도록 onSubmit으로 직접 제출함.
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    setError(null)
     startTransition(async () => {
       const result = await submitInquiry({
         email: String(formData.get("email") || ""),
@@ -42,7 +47,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label htmlFor="email" className="mb-1 block text-sm font-medium">
           이메일 *
@@ -52,7 +57,7 @@ export function ContactForm() {
           name="email"
           type="email"
           required
-          className="h-10 w-full rounded-md border border-gray-300 px-3"
+          className="h-10 w-full rounded-md border border-input bg-card px-3"
         />
       </div>
 
@@ -64,7 +69,7 @@ export function ContactForm() {
           id="name"
           name="name"
           type="text"
-          className="h-10 w-full rounded-md border border-gray-300 px-3"
+          className="h-10 w-full rounded-md border border-input bg-card px-3"
         />
       </div>
 
@@ -75,7 +80,7 @@ export function ContactForm() {
         <select
           id="category"
           name="category"
-          className="h-10 w-full rounded-md border border-gray-300 bg-white px-3"
+          className="h-10 w-full rounded-md border border-input bg-card px-3"
         >
           {CATEGORIES.map((c) => (
             <option key={c.value} value={c.value}>
@@ -96,7 +101,7 @@ export function ContactForm() {
           minLength={10}
           maxLength={5000}
           rows={6}
-          className="w-full resize-y rounded-md border border-gray-300 px-3 py-2"
+          className="w-full resize-y rounded-md border border-input bg-card px-3 py-2"
         />
       </div>
 
@@ -105,7 +110,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="h-12 w-full rounded-md bg-gray-900 font-medium text-white disabled:opacity-50"
+        className="h-12 w-full rounded-md bg-primary font-medium text-primary-foreground disabled:opacity-50"
       >
         {isPending ? "전송 중..." : "보내기"}
       </button>

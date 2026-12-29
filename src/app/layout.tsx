@@ -32,7 +32,8 @@ export default function RootLayout({
     <html lang="ko" className={geistMono.variable}>
       <body className="min-h-full flex flex-col font-sans antialiased">
           <SessionProvider>{children}</SessionProvider>
-          <Toaster position="bottom-center" richColors />
+          {/* 모바일은 하단 메뉴(56px)에 토스트가 가리지 않도록 띄운다 */}
+          <Toaster position="bottom-center" richColors mobileOffset={{ bottom: 72 }} />
         </body>
     </html>
   );

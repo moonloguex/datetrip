@@ -57,7 +57,7 @@
 | Kakao Corp. (한국) | OAuth 로그인 및 지도 API | OAuth 약관 준수 |
 | Resend, Inc. (미국) | 이메일 발송 | 발송 시 일시적 처리 |
 | Sentry, Inc. (미국) | 에러 모니터링 | 90일 |
-| Upstash, Inc. (미국) | Rate limit 저장 | 1분 (자동 만료) |
+| Upstash, Inc. (미국) | Rate limit 저장 | 최대 약 20분 (자동 만료) |
 
 해외 위탁업체 이용 시 「개인정보 보호법」 제17조에 따라 적절한 보호조치를 
 적용합니다.

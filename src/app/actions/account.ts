@@ -129,5 +129,6 @@ export async function deleteAccount(options?: {
   }
 
   revalidatePath("/")
+  revalidatePath("/map")
   return { ok: true }
 }

@@ -34,7 +34,7 @@ export default function FaqPage() {
         {getFaqs(isTermsRevisionEffective()).map(({ q, a }) => (
           <li key={q}>
             <p className="mb-1 font-medium">{q}</p>
-            <p className="text-gray-600">{a}</p>
+            <p className="text-muted-foreground">{a}</p>
           </li>
         ))}
       </ul>

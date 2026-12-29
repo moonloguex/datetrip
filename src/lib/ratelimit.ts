@@ -24,6 +24,8 @@ function getRatelimit(): Ratelimit | null {
       redis: new Redis({ url: url!, token: token! }),
       limiter: Ratelimit.slidingWindow(60, "1 m"),
       analytics: true,
+      // 모든 /api/* 요청이 이 확인을 기다림. Redis 장애 때 재시도(약 4초)를 다 기다리지 않고 통과시킴
+      timeout: 1000,
       prefix: "datetrip:ratelimit",
     })
   }
@@ -61,11 +63,22 @@ export async function checkRateLimit(identifier: string): Promise<{
     return { success: true, remaining: 999, reset: 0 }
   }
 
-  const result = await ratelimit.limit(identifier)
-  return {
-    success: result.success,
-    remaining: result.remaining,
-    reset: result.reset,
+  try {
+    const result = await ratelimit.limit(identifier)
+    // timeout은 예외 없이 통과로 처리되므로, 제한이 꺼진 사실을 알 수 있게 따로 남김
+    if (result.reason === "timeout") {
+      console.error("[ratelimit] Redis 응답 시간 초과, 통과 처리")
+    }
+    return {
+      success: result.success,
+      remaining: result.remaining,
+      reset: result.reset,
+    }
+  } catch (error) {
+    // proxy에서 예외가 나면 로그인(/api/auth/*)까지 전부 500이 됨.
+    // 제한이 잠시 풀리는 것보다 서비스 전체가 멈추는 손해가 커서 통과시킴
+    console.error("[ratelimit] API 한도 확인 실패, 통과 처리:", error)
+    return { success: true, remaining: 0, reset: 0 }
   }
 }
 

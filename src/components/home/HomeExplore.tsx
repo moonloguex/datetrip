@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Map, MapPin, RotateCcw, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { HomeCourseCard } from "@/components/home/HomeCourseCard"
+import { useStableOrder } from "@/hooks/useStableOrder"
 import { ALL_PREFERENCE_TAGS } from "@/lib/preference-tags"
 
 export type HomeTrip = {
@@ -61,14 +62,7 @@ export function HomeExplore({ trips, recommendedIds, likedTripIds, isAuthenticat
     }
   }
 
-  // 서버가 준 순서(좋아요 많은 순)를 유지하면서 추천 코스만 앞으로 옮긴다.
-  const sorted = useMemo(() => {
-    const rank = (id: string) => {
-      const i = recommendedIds.indexOf(id)
-      return i === -1 ? recommendedIds.length : i
-    }
-    return [...trips].sort((a, b) => rank(a.id) - rank(b.id))
-  }, [trips, recommendedIds])
+  const sorted = useStableOrder(trips, recommendedIds)
 
   const regions = useMemo(
     () =>

@@ -95,7 +95,7 @@ export function CourseTripModal({ trip, userId, likedTripIds, onClose }: Props) 
   )
 }
 
-// 이미지 로딩 실패 시 컬러 플레이스홀더로 대체하는 래퍼
+// 이미지 로딩 실패 시 무채색 플레이스홀더로 대체하는 래퍼
 function PlaceImage({
   src,
   alt,
@@ -453,6 +453,7 @@ function ModalContent({
   )
 }
 
+// 검은 이미지 영역 위에 배경 없이 놓는다. 밝은 면을 깔면 하단의 흰 캡션·점 표시가 묻힘
 function ColorPlaceholder({
   color,
   index,
@@ -463,10 +464,7 @@ function ColorPlaceholder({
   name?: string
 }) {
   return (
-    <div
-      className="flex h-full w-full items-center justify-center"
-      style={{ background: `linear-gradient(135deg, ${color}33, ${color}11)` }}
-    >
+    <div className="flex h-full w-full items-center justify-center">
       <div className="text-center px-6">
         <div
           className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full text-white text-xl font-bold"
@@ -474,7 +472,7 @@ function ColorPlaceholder({
         >
           {index + 1}
         </div>
-        {name && <p className="text-base font-semibold" style={{ color }}>{name}</p>}
+        {name && <p className="text-base font-semibold text-white">{name}</p>}
       </div>
     </div>
   )

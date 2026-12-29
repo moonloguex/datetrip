@@ -53,10 +53,7 @@ export function CourseListItem({ trip, isSelected, onSelect, onDetail }: Props) 
             onError={() => setImgError(true)}
           />
         ) : (
-          <div
-            className="h-full w-full flex items-center justify-center text-[10px] font-bold"
-            style={{ backgroundColor: `${color}22`, color }}
-          >
+          <div className="h-full w-full flex items-center justify-center bg-muted text-[10px] font-bold text-foreground">
             {trip.places.length}곳
           </div>
         )}

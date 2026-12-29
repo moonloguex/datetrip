@@ -78,12 +78,17 @@ export function TripActionBar({
     <div className="flex flex-wrap gap-2 pt-2">
       <Button
         type="button"
-        variant={optimisticState.liked ? "default" : "outline"}
+        variant="outline"
+        aria-pressed={optimisticState.liked}
         size="sm"
         onClick={handleLike}
         disabled={isPending}
       >
-        {optimisticState.liked ? "♥" : "♡"} 좋아요 {optimisticState.count}
+        {/* Dusk Rose는 하트에만: 작은 글자에 쓰면 대비가 4.5:1에 못 미침 */}
+        <span aria-hidden className={optimisticState.liked ? "text-dusk-rose" : undefined}>
+          {optimisticState.liked ? "♥" : "♡"}
+        </span>{" "}
+        좋아요 {optimisticState.count}
       </Button>
 
       <Button

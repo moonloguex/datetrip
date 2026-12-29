@@ -38,8 +38,8 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-lg border border-green-200 bg-green-50 p-4">
-        <p className="text-sm text-green-800">
+      <div className="rounded-lg border bg-muted p-4">
+        <p className="text-sm text-foreground">
           문의가 접수되었습니다. 입력하신 이메일로 회신드릴게요.
         </p>
       </div>
@@ -57,7 +57,7 @@ export function ContactForm() {
           name="email"
           type="email"
           required
-          className="h-10 w-full rounded-md border border-gray-300 px-3"
+          className="h-10 w-full rounded-md border border-input px-3"
         />
       </div>
 
@@ -69,7 +69,7 @@ export function ContactForm() {
           id="name"
           name="name"
           type="text"
-          className="h-10 w-full rounded-md border border-gray-300 px-3"
+          className="h-10 w-full rounded-md border border-input px-3"
         />
       </div>
 
@@ -80,7 +80,7 @@ export function ContactForm() {
         <select
           id="category"
           name="category"
-          className="h-10 w-full rounded-md border border-gray-300 bg-white px-3"
+          className="h-10 w-full rounded-md border border-input bg-background px-3"
         >
           {CATEGORIES.map((c) => (
             <option key={c.value} value={c.value}>
@@ -101,16 +101,16 @@ export function ContactForm() {
           minLength={10}
           maxLength={5000}
           rows={6}
-          className="w-full resize-y rounded-md border border-gray-300 px-3 py-2"
+          className="w-full resize-y rounded-md border border-input px-3 py-2"
         />
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
 
       <button
         type="submit"
         disabled={isPending}
-        className="h-12 w-full rounded-md bg-gray-900 font-medium text-white disabled:opacity-50"
+        className="h-12 w-full rounded-md bg-primary font-medium text-primary-foreground disabled:opacity-50"
       >
         {isPending ? "전송 중..." : "보내기"}
       </button>

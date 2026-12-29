@@ -179,7 +179,7 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
               {!trip.isPublic && (
                 <>
                   <span>·</span>
-                  <span className="text-amber-600">비공개</span>
+                  <span className="text-foreground">비공개</span>
                 </>
               )}
             </div>
@@ -236,7 +236,7 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
               <li
                 className={`rounded-lg border p-4 cursor-pointer transition-colors ${
                   activeIndex === idx
-                    ? "border-violet-400 bg-violet-50 dark:bg-violet-950/30"
+                    ? "border-foreground bg-accent/60"
                     : "hover:bg-accent/50"
                 }`}
                 onClick={() => setActiveIndex(idx)}
@@ -261,8 +261,8 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
                           </span>
                         </>
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet-100 to-rose-100">
-                          <span className="text-xs font-bold" style={{ color }}>
+                        <div className="flex h-full w-full items-center justify-center bg-muted">
+                          <span className="text-xs font-bold text-foreground">
                             {idx + 1}
                           </span>
                         </div>

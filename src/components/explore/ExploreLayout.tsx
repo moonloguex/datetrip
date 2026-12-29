@@ -195,8 +195,9 @@ export function ExploreLayout({
         </div>
       </div>
 
-      {/* 모바일: 전체 지도 + 하단 시트 */}
-      <div className="sm:hidden relative" style={{ height: "calc(100vh - 4rem)" }}>
+      {/* 모바일: 전체 지도 + 하단 시트.
+          7.5rem = 헤더 4rem + 하단 메뉴 3.5rem. dvh는 주소창이 보일 때도 시트 손잡이가 화면 안에 남게 한다. */}
+      <div className="sm:hidden relative h-[calc(100dvh-7.5rem)]">
         <div className="absolute inset-0">
           <ExploreMap
             trips={visibleTrips}
@@ -217,7 +218,7 @@ export function ExploreLayout({
         {/* 하단 시트 */}
         <div
           className={`absolute bottom-0 left-0 right-0 z-30 bg-background border-t shadow-2xl overflow-hidden transition-[height] duration-300 ${
-            sheetExpanded ? "h-[70vh]" : "h-14"
+            sheetExpanded ? "h-[70dvh]" : "h-14"
           }`}
         >
           <button
@@ -235,7 +236,7 @@ export function ExploreLayout({
             </span>
           </button>
 
-          <div className="overflow-y-auto" style={{ height: "calc(70vh - 3.5rem)" }}>
+          <div className="overflow-y-auto" style={{ height: "calc(70dvh - 3.5rem)" }}>
             <div className="px-4 py-3 border-b">
               {searchFilterNode}
             </div>

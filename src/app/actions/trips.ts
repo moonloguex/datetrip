@@ -87,6 +87,7 @@ export async function createTrip(
     })
 
     revalidatePath("/")
+    revalidatePath("/map")
     await invalidateRecommendationCacheForTags(input.tags)
 
     return { ok: true, tripId: trip.id, slug: trip.slug! }
@@ -171,6 +172,7 @@ export async function updateTrip(
     })
 
     revalidatePath("/")
+    revalidatePath("/map")
     revalidatePath(`/trips/${trip.slug ?? input.tripId}`)
 
     return { ok: true }
@@ -209,6 +211,7 @@ export async function deleteTrip(tripId: string): Promise<DeleteTripResult> {
   try {
     await prisma.trip.delete({ where: { id: tripId } })
     revalidatePath("/")
+    revalidatePath("/map")
     return { ok: true }
   } catch (error) {
     console.error("[deleteTrip] DB error:", error)

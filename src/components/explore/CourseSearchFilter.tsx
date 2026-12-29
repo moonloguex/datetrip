@@ -34,7 +34,7 @@ export function CourseSearchFilter({
     }
     const query = params.toString()
     startTransition(() => {
-      router.push(query ? `/?${query}` : "/")
+      router.push(query ? `/map?${query}` : "/map")
     })
   }
 
@@ -88,7 +88,7 @@ export function CourseSearchFilter({
                   onClick={() => onTagToggle(tag)}
                   className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
                     active
-                      ? "bg-foreground text-background border-foreground"
+                      ? "bg-primary text-primary-foreground border-primary"
                       : "bg-transparent text-muted-foreground border-border hover:border-foreground/40 hover:text-foreground"
                   }`}
                 >
@@ -111,7 +111,7 @@ export function CourseSearchFilter({
             onClick={toggleMineOnly}
             disabled={isPending}
             className={`relative h-6 w-11 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
-              mineOnly ? "bg-foreground" : "bg-muted"
+              mineOnly ? "bg-primary" : "bg-input"
             } ${isPending ? "opacity-60" : ""}`}
           >
             <span

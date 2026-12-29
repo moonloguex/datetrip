@@ -10,6 +10,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-dusk-rose: var(--dusk-rose);
+  --color-hero: var(--hero);
   --animate-backdrop-in: dt-backdrop-in 200ms ease-out forwards;
   --animate-modal-in: dt-modal-in 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-reveal-up: dt-reveal-up 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -57,40 +58,43 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* 크림 배경 + 숲색 포인트. phase-1 디자인에서 가져온 값.
+   컴포넌트는 색을 직접 쓰지 않고 이 토큰만 참조하므로, 여기만 바꾸면 전 화면이 함께 바뀐다. */
 :root {
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #f8f7f2;
+  --foreground: #202c25;
+  --card: #fffefa;
+  --card-foreground: #202c25;
+  --popover: #fffefa;
+  --popover-foreground: #202c25;
+  --primary: #234f3f;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eddf;
+  --secondary-foreground: #202c25;
+  --muted: #e9eddf;
+  --muted-foreground: #5d695f;
+  --accent: #e9eddf;
+  --accent-foreground: #202c25;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --dusk-rose: oklch(0.62 0.08 22);
+  --border: #dedfd5;
+  --input: #cfd5c7;
+  --ring: #ad643d;
+  --hero: #faf1e5;
+  --dusk-rose: oklch(0.55 0.11 22);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --sidebar: #f8f7f2;
+  --sidebar-foreground: #202c25;
+  --sidebar-primary: #234f3f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9eddf;
+  --sidebar-accent-foreground: #202c25;
+  --sidebar-border: #dedfd5;
+  --sidebar-ring: #ad643d;
 }
 
 .dark {
@@ -170,6 +174,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* 한글은 단어 중간에서 줄이 바뀌면 읽기 어렵다. 긴 URL 등은 필요할 때만 끊는다. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   html {
     @apply font-sans;
@@ -181,6 +188,22 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* 홈 일러스트. 글자와 겹치는 왼쪽을 투명하게 지워 별도 배경판 없이 글자가 읽히게 한다. */
+@layer components {
+  .hero-art {
+    object-position: 44% 50%;
+    mask-image: linear-gradient(to right, transparent 39%, #000 67%),
+      linear-gradient(to top, transparent, #000 22%);
+    mask-composite: intersect;
+  }
+  @media (min-width: 640px) {
+    .hero-art {
+      object-position: 55% 52%;
+      mask-image: linear-gradient(to right, transparent 8%, #000 36%);
     }
   }
 }

@@ -23,7 +23,9 @@ function getRatelimit(): Ratelimit | null {
     _ratelimit = new Ratelimit({
       redis: new Redis({ url: url!, token: token! }),
       limiter: Ratelimit.slidingWindow(60, "1 m"),
-      analytics: true,
+      // analytics를 켜면 방문자 IP가 든 통계가 만료 없이 쌓여, 개인정보처리방침의 자동 만료(약 20분)와 어긋남.
+      // Upstash 대시보드 통계용일 뿐 제한 동작에는 쓰이지 않음
+      analytics: false,
       // 모든 /api/* 요청이 이 확인을 기다림. Redis 장애 때 재시도(약 4초)를 다 기다리지 않고 통과시킴
       timeout: 1000,
       prefix: "datetrip:ratelimit",

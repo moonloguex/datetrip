@@ -9,7 +9,7 @@
 // 마커 클릭 → 캐러셀 스크롤 (양방향 동기화)
 
 import { Fragment, useState, useEffect, useMemo } from "react"
-import Image from "next/image"
+import { PhotoFallback, PlaceImage } from "@/components/common/PlaceImage"
 import Link from "next/link"
 import {
   haversineKm,
@@ -265,12 +265,12 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
                     <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg">
                       {place.imageUrl ? (
                         <>
-                          <Image
+                          <PlaceImage
                             src={place.imageUrl}
                             alt={place.name}
-                            fill
                             className="object-cover"
                             sizes="64px"
+                            fallback={<PhotoFallback />}
                           />
                           <span
                             className="absolute left-1 top-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"

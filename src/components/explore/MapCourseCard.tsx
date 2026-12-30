@@ -40,7 +40,10 @@ export function MapCourseCard({
           onClick={() => onDetail(trip.id)}
           className="block h-full w-full"
         >
-          <CoverPhoto photos={trip.places.flatMap((p) => (p.imageUrl ? [p.imageUrl] : []))} />
+          <CoverPhoto
+            photos={trip.places.flatMap((p) => (p.imageUrl ? [p.imageUrl] : []))}
+            label={trip.places[0]?.name}
+          />
         </button>
         <RegionLabel region={trip.region} />
         <LikeButton

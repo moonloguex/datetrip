@@ -2,7 +2,7 @@
 
 import { useEffect, useCallback } from "react"
 import useEmblaCarousel from "embla-carousel-react"
-import Image from "next/image"
+import { PhotoFallback, PlaceImage } from "@/components/common/PlaceImage"
 
 export type CarouselPlace = {
   id: string
@@ -53,23 +53,16 @@ export function CourseImageCarousel({ places, activeIndex, onActiveChange }: Rea
           >
             <div className="relative w-full aspect-[3/2] rounded-2xl overflow-hidden">
               {place.imageUrl ? (
-                <Image
+                <PlaceImage
                   src={place.imageUrl}
                   alt={place.name}
-                  fill
                   className="object-cover"
                   sizes="(max-width: 640px) 85vw, 70vw"
                   priority={i === 0}
+                  fallback={<PhotoFallback label={place.name} />}
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-secondary">
-                  <div className="text-5xl font-bold text-primary/30 mb-2">
-                    {place.order}
-                  </div>
-                  <div className="text-base font-medium text-muted-foreground px-6 text-center leading-snug">
-                    {place.name}
-                  </div>
-                </div>
+                <PhotoFallback label={place.name} />
               )}
               {/* 순서 뱃지 */}
               <div className="absolute top-3 left-3 bg-black/55 text-white text-xs font-medium px-2.5 py-1 rounded-full backdrop-blur-sm">

@@ -22,6 +22,7 @@ import {
   parseKakaoCategory,
   sleep,
 } from "../src/lib/kakao-local"
+import { migratedPhotoUrl } from "../src/lib/commonsPhotos"
 import { SEED_TRIPS, type SeedPlace } from "./seed-data"
 
 const prisma = new PrismaClient()
@@ -70,7 +71,7 @@ async function resolvePlace(
     latitude: parseFloat(kakao.y),
     longitude: parseFloat(kakao.x),
     memo: seedPlace.memo || null,
-    imageUrl: seedPlace.imageUrl || null,
+    imageUrl: seedPlace.imageUrl ? migratedPhotoUrl(seedPlace.imageUrl) : null,
     order: 0, // 호출자가 채움
   }
 }

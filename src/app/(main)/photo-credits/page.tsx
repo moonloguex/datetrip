@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Image from "next/image"
+import { PhotoFallback, PlaceImage } from "@/components/common/PlaceImage"
 import { PHOTO_CREDITS } from "@/lib/photoCredits"
 
 export const metadata: Metadata = {
@@ -12,19 +12,19 @@ export default function PhotoCreditsPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <h1 className="text-2xl font-bold tracking-tight">사진 출처</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        아래 사진은 크기를 줄이고 JPEG로 압축해 사용했습니다. 동일조건변경허락(SA) 사진은 원본과 같은
+        아래 사진은 크기를 줄이거나 압축해 사용했습니다. 동일조건변경허락(SA) 사진은 원본과 같은
         조건으로 제공합니다. 촬영 시점과 현재 모습은 다를 수 있습니다.
       </p>
       <ul className="mt-6 divide-y border-y">
         {PHOTO_CREDITS.map((c) => (
           <li key={c.file} className="flex items-center gap-4 py-4">
             <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-secondary">
-              <Image src={c.file} alt="" fill sizes="96px" className="object-cover" />
+              <PlaceImage src={c.file} alt="" sizes="96px" className="object-cover" fallback={<PhotoFallback />} />
             </div>
             <div className="min-w-0 text-sm">
-              <p className="font-semibold">{c.subject}</p>
+              <p className="break-words font-semibold">{c.subject}</p>
               <p className="text-muted-foreground">
-                {c.author}, {c.year}
+                {[c.author, c.year].filter(Boolean).join(", ")}
               </p>
               <p className="flex gap-3 text-primary">
                 <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">

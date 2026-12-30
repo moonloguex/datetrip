@@ -21,7 +21,7 @@ export function HomeCourseCard({ trip, isRecommended, isLiked, isAuthenticated, 
       <div className="relative aspect-[1.7] overflow-hidden rounded-xl bg-secondary">
         {/* 제목 링크와 목적지가 같아 키보드와 스크린리더에서는 한 번만 읽히게 한다 */}
         <Link href={href} tabIndex={-1} aria-hidden className="block h-full">
-          <CoverPhoto photos={trip.photos} priority={priority} />
+          <CoverPhoto photos={trip.photos} label={trip.placeNames[0]} priority={priority} />
         </Link>
         <RegionLabel region={trip.region} />
         <LikeButton tripId={trip.id} title={trip.title} isLiked={isLiked} isAuthenticated={isAuthenticated} />

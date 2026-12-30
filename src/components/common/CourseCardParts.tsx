@@ -5,6 +5,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import { PhotoFallback } from "@/components/common/PlaceImage"
 import { useRouter } from "next/navigation"
 import { ArrowRight, Heart, MapPin } from "lucide-react"
 import { toast } from "sonner"
@@ -38,18 +39,16 @@ export function StopList({ names }: Readonly<{ names: string[] }>) {
 }
 
 // 외부 사진은 원본이 사라질 수 있다. 실패하면 같은 코스의 다음 장소 사진을 시도하고,
-// 모두 실패하면 깨진 이미지 대신 단색 면을 보여준다.
-export function CoverPhoto({ photos, priority = false }: Readonly<{ photos: string[]; priority?: boolean }>) {
+// 모두 실패하면 깨진 이미지 대신 첫 장소 이름을 적은 옅은 그라데이션을 보여준다.
+export function CoverPhoto({
+  photos,
+  label,
+  priority = false,
+}: Readonly<{ photos: string[]; label?: string; priority?: boolean }>) {
   const [failed, setFailed] = useState<string[]>([])
   const src = photos.find((p) => !failed.includes(p))
 
-  if (!src) {
-    return (
-      <span className="flex h-full items-center justify-center text-primary/25">
-        <MapPin className="size-12" strokeWidth={1.25} />
-      </span>
-    )
-  }
+  if (!src) return <PhotoFallback label={label} />
   return (
     <Image
       key={src}

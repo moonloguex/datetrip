@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef, useCallback } from "react"
-import Image from "next/image"
+import { PhotoFallback, PlaceImage } from "@/components/common/PlaceImage"
 import Link from "next/link"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
@@ -92,36 +92,6 @@ export function CourseTripModal({ trip, userId, likedTripIds, onClose }: Props) 
         </div>
       </div>
     </div>
-  )
-}
-
-// 이미지 로딩 실패 시 컬러 플레이스홀더로 대체하는 래퍼
-function PlaceImage({
-  src,
-  alt,
-  fill,
-  className,
-  sizes,
-  fallback,
-}: {
-  src: string
-  alt: string
-  fill?: boolean
-  className?: string
-  sizes?: string
-  fallback: React.ReactNode
-}) {
-  const [error, setError] = useState(false)
-  if (error) return <>{fallback}</>
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      fill={fill}
-      className={className}
-      sizes={sizes}
-      onError={() => setError(true)}
-    />
   )
 }
 
@@ -219,7 +189,6 @@ function ModalContent({
               key={activePlace.imageUrl}
               src={activePlace.imageUrl}
               alt={activePlace.name}
-              fill
               className="object-contain animate-fade-in"
               sizes="60vw"
               fallback={
@@ -292,7 +261,6 @@ function ModalContent({
                   key={activePlace.imageUrl}
                   src={activePlace.imageUrl}
                   alt={activePlace.name}
-                  fill
                   className="object-contain animate-fade-in"
                   sizes="100vw"
                   fallback={<ColorPlaceholder color={color} index={activeIndex} name={activePlace.name} />}
@@ -389,10 +357,9 @@ function ModalContent({
                       <PlaceImage
                         src={place.imageUrl}
                         alt={place.name}
-                        fill
                         className="object-cover"
                         sizes="48px"
-                        fallback={null}
+                        fallback={<PhotoFallback />}
                       />
                     </div>
                   )}

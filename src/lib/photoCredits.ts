@@ -1,17 +1,19 @@
 // public/photos에 담은 사진의 저작자 표시. CC BY 계열은 이용 조건으로 표시를 요구한다.
-// 사진을 추가하면 여기에도 추가할 것. 출처는 phase-1 브랜치의 PHOTO-CREDITS.csv.
+// public/photos에 사진을 추가하면 아래 목록에도 추가할 것. 출처는 phase-1 브랜치의 PHOTO-CREDITS.csv.
+
+import { COMMONS_PHOTOS } from "./commonsPhotos"
 
 export type PhotoCredit = {
   file: string
   subject: string
   author: string
-  year: string
+  year: string | null
   license: string
   licenseUrl: string | null
   sourceUrl: string
 }
 
-export const PHOTO_CREDITS: PhotoCredit[] = [
+const LOCAL_PHOTO_CREDITS: PhotoCredit[] = [
   {
     file: "/photos/gyeongbokgung.jpg",
     subject: "경복궁",
@@ -93,4 +95,13 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     licenseUrl: "https://creativecommons.org/licenses/by/4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:%EB%A7%88%EB%A1%9C%EB%8B%88%EC%97%90%EA%B3%B5%EC%9B%90.jpg",
   },
+]
+
+export const PHOTO_CREDITS: PhotoCredit[] = [
+  ...LOCAL_PHOTO_CREDITS,
+  ...COMMONS_PHOTOS.map(({ originalUrl, blobUrl, title, ...credit }) => ({
+    ...credit,
+    file: blobUrl ?? originalUrl,
+    subject: title,
+  })),
 ]

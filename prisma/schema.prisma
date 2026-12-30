@@ -2,169 +2,70 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// 본 서비스(main 브랜치)와 다른 환경변수 이름을 쓰는 이유:
+// 이 스키마에는 User·Trip 등이 없다. 같은 DB에 `prisma db push`나 `migrate dev`를 실행하면
+// 운영 테이블이 지워질 수 있어, 기존 .env의 DATABASE_URL이 실수로 쓰이지 않게 이름을 나눴다.
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
-  // pooled connection은 일반 쿼리에, direct는 마이그레이션에 사용 (Neon + PgBouncer 호환)
+  url       = env("LITE_DATABASE_URL")
+  directUrl = env("LITE_DIRECT_URL")
 }
 
-// ═══════════════════════════════════════════════════════════
-// NextAuth.js Auth.js v5 표준 모델
-// 카카오/구글 양쪽 OAuth를 지원하기 위해 Account 테이블 분리.
-// ═══════════════════════════════════════════════════════════
-
-model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String?   @unique
-  emailVerified DateTime?
-  image         String?
-
-  // 데이트립 고유 필드
-  nickname      String?   @unique
-  bio           String?
-  preferences   String[]  @default([])
-
-  // 관계
-  accounts        Account[]
-  sessions        Session[]
-  trips           Trip[]
-  likes           Like[]
-  recommendation  Recommendation?
-
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-}
-
-model Account {
-  id                String  @id @default(cuid())
-  userId            String
-  type              String
-  provider          String  // "kakao" | "google"
-  providerAccountId String
-  refresh_token     String? @db.Text
-  access_token      String? @db.Text
-  expires_at        Int?
-  token_type        String?
-  scope             String?
-  id_token          String? @db.Text
-  session_state     String?
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([provider, providerAccountId])
-}
-
-model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique
-  userId       String
-  expires      DateTime
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model VerificationToken {
-  identifier String
-  token      String   @unique
-  expires    DateTime
-  @@unique([identifier, token])
-}
-
-// ═══════════════════════════════════════════════════════════
-// 데이트립 도메인 모델
-// ═══════════════════════════════════════════════════════════
-
-model Trip {
-  id          String   @id @default(cuid())
+model Course {
+  // 공유 링크(/c/{id})에 그대로 쓰는 짧은 무작위 ID.
+  // 한글 제목 slug는 카카오톡 등에 붙여넣을 때 %EC%84… 로 길게 깨져서 쓰지 않는다.
+  id          String  @id
   title       String
-  slug        String?  @unique
+  region      String
   description String?
-  coverImage  String?
 
-  region      String?
-  tags        String[]
-  isPublic    Boolean  @default(true)
+  // 수정 권한이 있는 브라우저들의 토큰 해시. 등록한 브라우저 + 비밀번호로 연 브라우저.
+  // 원본 토큰은 각 브라우저의 httpOnly 쿠키에만 있다.
+  editorHashes String[]
 
-  // 역정규화: 매번 COUNT 쿼리 대신 컬럼으로 캐시. Like 변경 시 트랜잭션으로 동기화.
-  viewCount   Int      @default(0)
-  likeCount   Int      @default(0)
+  // 다른 기기용 4자리 비밀번호 (선택). 해시만 저장.
+  pinHash        String?
+  // 4자리는 1만 가지뿐이라 시도 횟수를 코스 단위로 세어 잠근다. IP를 바꿔도 우회되지 않는다.
+  pinFailCount   Int       @default(0)
+  pinLockedUntil DateTime?
 
-  authorId    String
-  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  places      Place[]
-  likes       Like[]
+  // 신고 누적 또는 운영자 판단으로 가려진 시각. 삭제가 아니라 되돌릴 수 있다.
+  hiddenAt DateTime?
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  places  CoursePlace[]
+  reports CourseReport[]
 
-  @@index([authorId])
-  @@index([createdAt])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([hiddenAt, createdAt])
 }
 
-model Place {
-  id           String   @id @default(cuid())
-
-  // 카카오맵 원본 정보 (폐업/개명 시에도 코스 기록 보존)
-  kakaoPlaceId String?
+// 카카오에서 온 값은 kakaoPlaceId 하나뿐이다. 이름은 작성자가 입력하고 좌표는 작성자가 찍은 핀이다.
+// 카카오의 상호·주소·전화번호·좌표를 담는 컬럼을 의도적으로 두지 않았다.
+model CoursePlace {
+  id           String  @id @default(cuid())
+  courseId     String
+  order        Int
   name         String
-  category     String?
-  address      String
-  roadAddress  String?
+  memo         String?
   latitude     Float
   longitude    Float
-  phone        String?
+  kakaoPlaceId String?
 
-  // 사용자가 추가한 정보 ─ 데이트립의 차별 가치
-  order        Int      // 코스 내 순서
-  memo         String?
-  // Vercel Blob URL. null이면 12-B에서 폴백 카드(그라데이션+장소명) 렌더.
-  // 장소당 1장 정책 (캐러셀 슬라이드 = 장소 1:1).
-  imageUrl     String?
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
-  tripId       String
-  trip         Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  @@unique([courseId, order])
+}
 
+model CourseReport {
+  courseId     String
+  // IP 원본 대신 비밀키로 만든 HMAC. 같은 사람이 여러 번 신고해도 한 번만 센다.
+  reporterHash String
+  reason       String
   createdAt    DateTime @default(now())
 
-  @@index([tripId, order])
-}
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
-model Like {
-  userId    String
-  tripId    String
-  createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  trip Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
-
-  @@id([userId, tripId])
-}
-
-// AI 추천 결과 캐시. 사용자당 1행.
-// generatedAt + 24h 지나면 다음 접속 시 재계산 (lib/recommend.ts 참조 예정)
-// 캐시 미스 또는 AI 실패 시 폴백 로직이 별도로 동작하므로 이 테이블 비어있어도 추천 섹션은 표시됨
-model Recommendation {
-  userId      String   @id
-  tripIds     String[] // 추천된 코스 ID 배열 (순서 = 추천 순위)
-  reasons     Json     // {[tripId]: "이유 문장"} 형태
-  generatedAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([generatedAt]) // 오래된 캐시 일괄 정리용
-}
-
-// 사용자 문의. /contact 페이지에서 제출됨.
-model Inquiry {
-  id        String   @id @default(cuid())
-  email     String
-  name      String?
-  category  String   // "general" | "bug" | "report" | "other"
-  message   String   @db.Text
-  resolved  Boolean  @default(false)
-  createdAt DateTime @default(now())
-
-  @@index([createdAt])
-  @@index([resolved, createdAt])
+  @@id([courseId, reporterHash])
 }

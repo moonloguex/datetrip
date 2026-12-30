@@ -1,99 +1,71 @@
-// Upstash Ratelimit + Redis.
-// 환경변수 없으면 graceful pass — dev 또는 셋업 전 환경에서 막힘 없이 동작.
-// production에서 UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN 설정 시 자동 활성화.
+// IP당 횟수 제한 (Upstash Redis).
+// 서버리스 함수는 요청마다 다른 인스턴스에서 돌 수 있어 메모리에 센 횟수는 맞지 않는다.
 //
-// 정책 (모두 IP당 sliding window):
-//   - /api/*    : 분당 60회 (실제 사용 패턴엔 영향 없음)
-//   - 문의 폼   : 10분당 5회. 통신사·회사 공유 IP 뒤의 여러 사용자를 고려해 1~2회로 조이지 않음
+// - 개발 환경에서 키가 없으면 제한 없이 통과
+// - production에서 키가 없으면 차단. 로그인이 없어 이 제한이 유일한 스팸 방어선이므로
+//   설정을 빠뜨린 채 열리는 것을 막는다
+// - Redis 일시 장애는 통과. 잠깐의 스팸보다 정상 등록을 잃는 손해가 크다
 
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 
-const url = process.env.UPSTASH_REDIS_REST_URL
-const token = process.env.UPSTASH_REDIS_REST_TOKEN
+type Window = Parameters<typeof Ratelimit.slidingWindow>[1]
 
-export const hasRateLimitEnabled = !!url && !!token
+// 통신사·카페 와이파이는 여러 사람이 IP 하나를 같이 쓰므로 1~2회로 조이지 않는다
+const RULES = {
+  create: [5, "1 h"],
+  update: [30, "1 h"],
+  unlock: [10, "10 m"],
+  report: [10, "1 h"],
+  search: [40, "1 m"],
+} as const satisfies Record<string, readonly [number, Window]>
 
-let _ratelimit: Ratelimit | null = null
-let _inquiryRatelimit: Ratelimit | null = null
+export type RateLimitKind = keyof typeof RULES
 
-function getRatelimit(): Ratelimit | null {
-  if (!hasRateLimitEnabled) return null
-  if (!_ratelimit) {
-    _ratelimit = new Ratelimit({
-      redis: new Redis({ url: url!, token: token! }),
-      limiter: Ratelimit.slidingWindow(60, "1 m"),
-      // analytics를 켜면 방문자 IP가 든 통계가 만료 없이 쌓여, 개인정보처리방침의 자동 만료(약 20분)와 어긋남.
-      // Upstash 대시보드 통계용일 뿐 제한 동작에는 쓰이지 않음
+const limiters = new Map<RateLimitKind, Ratelimit>()
+
+function getLimiter(kind: RateLimitKind): Ratelimit | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN
+  if (!url || !token) return null
+
+  let limiter = limiters.get(kind)
+  if (!limiter) {
+    const [count, window] = RULES[kind]
+    limiter = new Ratelimit({
+      redis: new Redis({ url, token }),
+      limiter: Ratelimit.slidingWindow(count, window),
+      // 켜면 방문자 IP가 든 통계가 만료 없이 쌓인다
       analytics: false,
-      // 모든 /api/* 요청이 이 확인을 기다림. Redis 장애 때 재시도(약 4초)를 다 기다리지 않고 통과시킴
-      timeout: 1000,
-      prefix: "datetrip:ratelimit",
+      timeout: 2000,
+      prefix: `datetrip-lite:${kind}`,
     })
+    limiters.set(kind, limiter)
   }
-  return _ratelimit
+  return limiter
 }
 
-function getInquiryRatelimit(): Ratelimit | null {
-  if (!hasRateLimitEnabled) return null
-  if (!_inquiryRatelimit) {
-    _inquiryRatelimit = new Ratelimit({
-      redis: new Redis({ url: url!, token: token! }),
-      limiter: Ratelimit.slidingWindow(5, "10 m"),
-      // prefix를 분리하지 않으면 /api/* 호출 횟수가 문의 한도를 소모함
-      prefix: "datetrip:ratelimit:inquiry",
-    })
-  }
-  return _inquiryRatelimit
-}
-
+// Vercel이 이 헤더를 실제 접속 IP로 덮어쓰므로 방문자가 위조할 수 없다.
+// 다른 곳에 배포한다면 앞단 프록시가 같은 일을 하는지 확인해야 한다.
 export function getClientIp(headers: Pick<Headers, "get">): string {
-  return (
-    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    headers.get("x-real-ip") ||
-    "unknown"
-  )
+  return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
 }
 
-export async function checkRateLimit(identifier: string): Promise<{
-  success: boolean
-  remaining: number
-  reset: number
-}> {
-  const ratelimit = getRatelimit()
-  if (!ratelimit) {
-    return { success: true, remaining: 999, reset: 0 }
+/** 통과하면 null, 막히면 사용자에게 보여줄 문구. */
+export async function checkRateLimit(kind: RateLimitKind, ip: string): Promise<string | null> {
+  const limiter = getLimiter(kind)
+  if (!limiter) {
+    if (process.env.NODE_ENV !== "production") return null
+    console.error("[ratelimit] UPSTASH_REDIS_REST_URL/TOKEN이 없어 요청을 막았습니다")
+    return "지금은 이 기능을 쓸 수 없어요"
   }
 
   try {
-    const result = await ratelimit.limit(identifier)
-    // timeout은 예외 없이 통과로 처리되므로, 제한이 꺼진 사실을 알 수 있게 따로 남김
-    if (result.reason === "timeout") {
-      console.error("[ratelimit] Redis 응답 시간 초과, 통과 처리")
-    }
-    return {
-      success: result.success,
-      remaining: result.remaining,
-      reset: result.reset,
-    }
+    const { success, reason } = await limiter.limit(ip)
+    if (reason === "timeout") console.error("[ratelimit] 응답 시간 초과, 통과 처리")
+    return success ? null : "요청이 너무 많아요. 잠시 뒤에 다시 시도해 주세요"
   } catch (error) {
-    // proxy에서 예외가 나면 로그인(/api/auth/*)까지 전부 500이 됨.
-    // 제한이 잠시 풀리는 것보다 서비스 전체가 멈추는 손해가 커서 통과시킴
-    console.error("[ratelimit] API 한도 확인 실패, 통과 처리:", error)
-    return { success: true, remaining: 0, reset: 0 }
-  }
-}
-
-export async function isInquiryAllowed(ip: string): Promise<boolean> {
-  const ratelimit = getInquiryRatelimit()
-  if (!ratelimit) return true
-
-  try {
-    const { success } = await ratelimit.limit(ip)
-    return success
-  } catch (error) {
-    // Redis 장애 때 정상 문의까지 잃는 것이 스팸 몇 건보다 손해가 크므로 통과시킴
-    console.error("[ratelimit] 문의 한도 확인 실패, 통과 처리:", error)
-    return true
+    console.error("[ratelimit] 확인 실패, 통과 처리:", error)
+    return null
   }
 }

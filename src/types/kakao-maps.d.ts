@@ -90,6 +90,19 @@ declare namespace kakao.maps {
       type: string,
       handler: (...args: unknown[]) => void,
     ): void
+    function addListener(
+      target: Map,
+      type: "click",
+      handler: (event: MouseEvent) => void,
+    ): void
+    function removeListener(
+      target: Map,
+      type: "click",
+      handler: (event: MouseEvent) => void,
+    ): void
+    interface MouseEvent {
+      latLng: LatLng
+    }
   }
 }
 

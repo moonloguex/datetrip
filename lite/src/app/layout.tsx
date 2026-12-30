@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Toaster } from "sonner"
+import { LegacyTokenMigration } from "@/components/LegacyTokenMigration"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-10">{children}</main>
+        <LegacyTokenMigration />
         <Toaster position="bottom-center" richColors />
       </body>
     </html>

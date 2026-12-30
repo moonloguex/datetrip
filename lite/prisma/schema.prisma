@@ -2,10 +2,12 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// 기존 데이트립과 환경변수 이름을 나눈 이유: 이 스키마에는 User·Trip이 없다. 기존 DATABASE_URL을 실수로
+// 물려받은 채 migrate dev나 db push를 실행하면 운영 테이블이 지워질 수 있다.
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  url       = env("LITE_DATABASE_URL")
+  directUrl = env("LITE_DIRECT_URL")
 }
 
 // 로그인이 없으므로 User 모델도 없다.
@@ -16,7 +18,7 @@ model Course {
   note                String?
   author              String?
   area                String // 작성자가 직접 적은 동네. 예: "성수"
-  // 등록한 브라우저에 보관하는 열쇠의 해시. 원본은 저장하지 않는다.
+  // 등록한 브라우저의 쿠키에 든 토큰의 해시. 원본은 저장하지 않는다 (src/lib/editorCookie.ts)
   editTokenHash       String
   // 다른 기기에서 수정할 때 쓰는 4자리 비밀번호의 해시. 설정하지 않으면 null.
   passwordHash        String?

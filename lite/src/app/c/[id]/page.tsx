@@ -47,7 +47,7 @@ export default async function CoursePage({ params }: Props) {
           title: course.title,
           area: course.area,
           note: course.note,
-          hasPassword: course.hasPassword,
+          canEdit: course.isMine || course.hasPassword,
           stops,
         }}
       />

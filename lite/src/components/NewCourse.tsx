@@ -7,7 +7,6 @@ import { createCourse } from "@/app/actions"
 import { CourseForm } from "@/components/CourseForm"
 import { PasswordField } from "@/components/PasswordField"
 import type { CourseInput } from "@/lib/course"
-import { saveEditToken } from "@/lib/myTokens"
 
 export function NewCourse() {
   const router = useRouter()
@@ -19,9 +18,9 @@ export function NewCourse() {
       toast.error(result.error)
       return false
     }
-    if (saveEditToken(result.id, result.editToken)) toast.success("코스를 올렸어요")
-    else if (password) toast.warning("코스를 올렸어요. 이 브라우저는 저장이 막혀 있어 수정할 때 비밀번호가 필요해요")
-    else toast.warning("코스를 올렸어요. 이 브라우저는 저장이 막혀 있어 나중에 수정할 수 없어요")
+    if (navigator.cookieEnabled) toast.success("코스를 올렸어요")
+    else if (password) toast.warning("코스를 올렸어요. 이 브라우저는 쿠키가 막혀 있어 수정할 때 비밀번호가 필요해요")
+    else toast.warning("코스를 올렸어요. 이 브라우저는 쿠키가 막혀 있어 나중에 수정할 수 없어요")
     // replace: 뒤로 가기로 빈 등록 화면에 돌아오지 않게 한다
     router.replace(`/c/${result.id}`)
     return true

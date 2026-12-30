@@ -4,9 +4,8 @@ import Link from "next/link"
 import { Copy, Pencil, Share2 } from "lucide-react"
 import { toast } from "sonner"
 import { toShareText, type ShareableCourse } from "@/lib/course"
-import { useEditToken } from "@/lib/myTokens"
 
-type Props = Readonly<{ course: ShareableCourse & { id: string; hasPassword: boolean } }>
+type Props = Readonly<{ course: ShareableCourse & { id: string; canEdit: boolean } }>
 
 async function copy(text: string, message: string) {
   try {
@@ -19,8 +18,6 @@ async function copy(text: string, message: string) {
 }
 
 export function CourseActions({ course }: Props) {
-  const token = useEditToken(course.id)
-
   const getUrl = () => `${window.location.origin}/c/${course.id}`
 
   async function shareLink() {
@@ -47,7 +44,7 @@ export function CourseActions({ course }: Props) {
         <Copy className="size-4" aria-hidden /> 내용 복사
       </button>
       {/* 비밀번호가 있는 코스는 다른 기기의 작성자도 들어올 수 있도록 모두에게 보여준다 */}
-      {(token || course.hasPassword) && (
+      {course.canEdit && (
         <Link href={`/c/${course.id}/edit`} className="btn border-transparent text-primary hover:bg-muted">
           <Pencil className="size-4" aria-hidden /> 수정
         </Link>

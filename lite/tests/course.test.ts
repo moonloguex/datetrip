@@ -1,8 +1,9 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { isPassword, kakaoMapUrl, parseCourse, toShareText } from "../src/lib/course"
 import { lockUntil } from "../src/lib/editAuth"
-import { createEditToken, hashPassword, hashToken, matchesPassword, matchesToken } from "../src/lib/secrets"
+import { createEditToken, hashPassword, hashToken, matchesHash, matchesPassword } from "../src/lib/secrets"
 import { distanceKm, formatKm, totalKm } from "../src/lib/distance"
 import { allowInMemory } from "../src/lib/rateLimit"
 
@@ -100,11 +101,18 @@ test("거리 계산과 표시", () => {
   assert.equal(formatKm(1.23), "1.2km")
 })
 
-test("수정 열쇠는 원본만 통과한다", () => {
+test("수정 토큰의 해시는 같은 토큰일 때만 일치한다", () => {
   const token = createEditToken()
-  assert.ok(matchesToken(token, hashToken(token)))
-  assert.equal(matchesToken(createEditToken(), hashToken(token)), false)
-  assert.equal(matchesToken(hashToken(token), hashToken(token)), false)
+  assert.ok(matchesHash(hashToken(token), hashToken(token)))
+  assert.equal(matchesHash(hashToken(createEditToken()), hashToken(token)), false)
+  assert.equal(matchesHash(token, hashToken(token)), false)
+})
+
+test("빌드는 DB를 바꾸지 않고, 기존 앱의 DB 환경변수를 쓰지 않는다", () => {
+  const { scripts } = JSON.parse(readFileSync("package.json", "utf8"))
+  for (const name of ["build", "postinstall"]) assert.doesNotMatch(scripts[name], /migrate|db push/)
+  const urls = [...readFileSync("prisma/schema.prisma", "utf8").matchAll(/env\("(\w+)"\)/g)].map((m) => m[1])
+  assert.deepEqual(urls, ["LITE_DATABASE_URL", "LITE_DIRECT_URL"])
 })
 
 test("메모리 제한은 IP별로 세고 시간이 지나면 풀린다", () => {

@@ -1,4 +1,5 @@
 import { cache } from "react"
+import { getEditorHash } from "@/lib/editorCookie"
 import { prisma } from "@/lib/prisma"
 
 export const PAGE_SIZE = 24
@@ -41,13 +42,13 @@ export async function listTopAreas(): Promise<string[]> {
 export const getCourse = cache(async (id: string) => {
   const course = await prisma.course.findUnique({
     where: { id },
-    omit: { ...omit, passwordHash: false },
+    omit: { ...omit, passwordHash: false, editTokenHash: false },
     include: { stops },
   })
   if (!course) return null
-  // 해시 대신 비밀번호가 있는지만 넘긴다
-  const { passwordHash, ...rest } = course
-  return { ...rest, hasPassword: passwordHash !== null }
+  // 해시 대신 비밀번호가 있는지, 이 브라우저가 등록했는지만 넘긴다
+  const { passwordHash, editTokenHash, ...rest } = course
+  return { ...rest, hasPassword: passwordHash !== null, isMine: editTokenHash === (await getEditorHash()) }
 })
 
 export type CourseWithStops = Awaited<ReturnType<typeof listCourses>>["courses"][number]

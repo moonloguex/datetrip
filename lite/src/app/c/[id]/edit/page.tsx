@@ -17,6 +17,7 @@ export default async function EditCoursePage({ params }: Props) {
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">코스 수정</h1>
       <EditCourse
         id={course.id}
+        isMine={course.isMine}
         hasPassword={course.hasPassword}
         initial={{
           title: course.title,

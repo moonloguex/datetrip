@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { ExternalLink } from "lucide-react"
+import { BackToList } from "@/components/BackToList"
 import { CourseActions } from "@/components/CourseActions"
 import { CourseMap } from "@/components/CourseMap"
 import { ReportButton } from "@/components/ReportButton"
@@ -30,6 +31,7 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <article>
+      <BackToList courseId={course.id} />
       <p className="text-sm text-muted-foreground">
         {course.area} · {stops.length}곳 · 총 {formatKm(totalKm(stops))} (직선거리)
       </p>

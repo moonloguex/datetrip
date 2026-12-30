@@ -8,6 +8,7 @@ import { CoursesLayer } from "@/components/CoursesLayer"
 import { KAKAO_JS_KEY, KakaoMap } from "@/components/KakaoMap"
 import type { CourseSummary } from "@/lib/courses"
 import { formatKm, totalKm } from "@/lib/distance"
+import { lastShownCount, leaveList } from "@/lib/listReturn"
 import { readMapView, saveMapView } from "@/lib/mapView"
 
 const PAGE_SIZE = 20
@@ -20,7 +21,7 @@ export function CourseExplorer({ courses, filterKey }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [highlightedId, setHighlightedId] = useState<string | null>(null)
   const [resetCount, setResetCount] = useState(0)
-  const [limit, setLimit] = useState(PAGE_SIZE)
+  const [limit, setLimit] = useState(() => lastShownCount() ?? PAGE_SIZE)
 
   const selected = courses.find((c) => c.id === selectedId) ?? null
   const visible = visibleIds ? courses.filter((c) => visibleIds.has(c.id)) : courses
@@ -55,7 +56,7 @@ export function CourseExplorer({ courses, filterKey }: Props) {
               onVisibleChange={setVisibleIds}
             />
           </KakaoMap>
-          {selected && <CoursePreview key={selected.id} course={selected} onClose={() => select(null)} />}
+          {selected && <CoursePreview key={selected.id} course={selected} onOpen={() => leaveList(selected.id, limit)} onClose={() => select(null)} />}
         </section>
       )}
 
@@ -84,7 +85,7 @@ export function CourseExplorer({ courses, filterKey }: Props) {
               onFocus={() => setHighlightedId(course.id)}
               onBlur={() => setHighlightedId(null)}
             >
-              <CourseCard course={course} />
+              <CourseCard course={course} onOpen={() => leaveList(course.id, limit)} />
             </li>
           ))}
         </ul>
@@ -98,7 +99,9 @@ export function CourseExplorer({ courses, filterKey }: Props) {
   )
 }
 
-function CoursePreview({ course, onClose }: Readonly<{ course: CourseSummary; onClose: () => void }>) {
+type PreviewProps = Readonly<{ course: CourseSummary; onOpen: () => void; onClose: () => void }>
+
+function CoursePreview({ course, onOpen, onClose }: PreviewProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   // 휴대폰에서는 지도 아래쪽이 화면 밖일 수 있다. 눌렀는데 아무 일도 없는 것처럼 보이지 않게 카드까지 스크롤한다
@@ -122,7 +125,7 @@ function CoursePreview({ course, onClose }: Readonly<{ course: CourseSummary; on
       </p>
       <h3 className="pr-10 font-bold">{course.title}</h3>
       <p className="mt-1 line-clamp-2 text-sm">{course.stops.map((s) => s.name).join(" → ")}</p>
-      <Link href={`/c/${course.id}`} className="btn btn-primary mt-3 w-full">
+      <Link href={`/c/${course.id}`} onClick={onOpen} className="btn btn-primary mt-3 w-full">
         자세히 보기
       </Link>
     </div>

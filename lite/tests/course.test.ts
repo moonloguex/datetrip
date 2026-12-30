@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
+import { SEED_COURSES } from "../prisma/seedCourses"
 import { clusterCourses } from "../src/lib/cluster"
 import { isPassword, kakaoMapUrl, parseCourse, toShareText } from "../src/lib/course"
 import { lockUntil } from "../src/lib/editAuth"
@@ -132,4 +133,14 @@ test("지도를 축소하면 가까운 코스를 묶고, 확대하면 나눈다"
   // 시작 장소가 같아도 최대로 확대하면 모두 보인다
   assert.equal(clusterCourses([courses[0], courses[0]], 1).length, 2)
   assert.deepEqual(clusterCourses([{ stops: [] }], 5), [])
+})
+
+test("추천 코스 100개는 등록 규칙을 지키고 id가 겹치지 않는다", () => {
+  assert.equal(SEED_COURSES.length, 100)
+  assert.equal(new Set(SEED_COURSES.map((c) => c.id)).size, 100)
+  for (const course of SEED_COURSES) {
+    assert.deepEqual({ title: course.title, ok: parseCourse(course).ok }, { title: course.title, ok: true })
+    // 좌표를 잘못 적으면 한 코스의 장소가 터무니없이 멀어진다
+    assert.ok(totalKm(course.stops) < 40, course.title)
+  }
 })

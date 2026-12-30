@@ -33,6 +33,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">{children}</main>
+        {/* 추천 코스 좌표에 쓴 OpenStreetMap 데이터의 라이선스(ODbL)가 출처 표시를 요구한다 */}
+        <footer className="border-t px-4 py-6 text-center text-xs text-muted-foreground">
+          추천 코스 위치 정보{" "}
+          <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2">
+            © OpenStreetMap contributors
+          </a>
+          ,{" "}
+          <a href="https://docs.overturemaps.org/attribution/" className="underline underline-offset-2">
+            Overture Maps Foundation
+          </a>
+        </footer>
         <LegacyTokenMigration />
         <Toaster position="bottom-center" richColors />
       </body>

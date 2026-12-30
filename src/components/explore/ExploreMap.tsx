@@ -2,8 +2,9 @@
 
 import { useMemo, useEffect, useRef } from "react"
 import Link from "next/link"
-import { KakaoMap, useKakaoMap } from "@/components/map/KakaoMap"
+import { KakaoMap, fitMapToPoints, useKakaoMap } from "@/components/map/KakaoMap"
 import { CoursePolyline } from "@/components/map/CoursePolyline"
+import { CourseRoute } from "@/components/map/CourseRoute"
 import { getCourseColor } from "@/lib/courseColors"
 import { Button } from "@/components/ui/button"
 
@@ -52,7 +53,9 @@ export function ExploreMap({ trips, mineOnly, isAuthenticated, selectedTripId, o
           selectedTrip={selectedTrip}
           allPoints={allPoints}
         />
-        {trips.map((trip) => (
+        {/* 선택한 코스만 번호와 이름으로 자세히 그린다. 전부 자세히 그리면 이름표가 서로 가린다. */}
+        {selectedTrip && <CourseRoute key={selectedTrip.id} points={selectedTrip.places} />}
+        {trips.filter((trip) => trip.id !== selectedTripId).map((trip) => (
           <CoursePolyline
             key={trip.id}
             tripId={trip.id}
@@ -84,15 +87,7 @@ export function ExploreMap({ trips, mineOnly, isAuthenticated, selectedTripId, o
 }
 
 function fitTripBounds(map: kakao.maps.Map, places: Array<{ latitude: number; longitude: number }>) {
-  const bounds = new window.kakao.maps.LatLngBounds()
-  places.forEach((p) => bounds.extend(new window.kakao.maps.LatLng(p.latitude, p.longitude)))
-  if (!bounds.isEmpty()) map.setBounds(bounds)
-}
-
-function fitAllPoints(map: kakao.maps.Map, points: Array<{ lat: number; lng: number }>) {
-  const bounds = new window.kakao.maps.LatLngBounds()
-  points.forEach((p) => bounds.extend(new window.kakao.maps.LatLng(p.lat, p.lng)))
-  if (!bounds.isEmpty()) map.setBounds(bounds)
+  fitMapToPoints(map, places.map((p) => ({ lat: p.latitude, lng: p.longitude })))
 }
 
 function MapViewportController({
@@ -118,7 +113,7 @@ function MapViewportController({
       if (selectedTripId !== null && selectedTrip && selectedTrip.places.length > 0) {
         fitTripBounds(map, selectedTrip.places)
       } else {
-        fitAllPoints(map, allPoints)
+        fitMapToPoints(map, allPoints)
       }
       return
     }
@@ -147,7 +142,7 @@ function MapViewportController({
         map.setLevel(level)
         savedViewpointRef.current = null
       } else {
-        fitAllPoints(map, allPoints)
+        fitMapToPoints(map, allPoints)
       }
     }
   }, [map, selectedTripId, selectedTrip, allPoints])

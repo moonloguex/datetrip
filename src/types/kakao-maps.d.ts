@@ -24,7 +24,18 @@ declare namespace kakao.maps {
     getCenter(): LatLng
     setLevel(level: number): void
     getLevel(): number
-    setBounds(bounds: LatLngBounds): void
+    // 여백은 px 단위
+    setBounds(
+      bounds: LatLngBounds,
+      paddingTop?: number,
+      paddingRight?: number,
+      paddingBottom?: number,
+      paddingLeft?: number,
+    ): void
+    getBounds(): LatLngBounds
+    panTo(latlng: LatLng): void
+    // 컨테이너 크기가 바뀐 뒤 호출해야 지도가 새 크기로 다시 그려짐
+    relayout(): void
   }
 
   interface MapOptions {
@@ -38,6 +49,7 @@ declare namespace kakao.maps {
     constructor()
     extend(latlng: LatLng): void
     isEmpty(): boolean
+    contain(latlng: LatLng): boolean
   }
 
   class Polyline {
@@ -47,6 +59,7 @@ declare namespace kakao.maps {
   }
 
   interface PolylineOptions {
+    map?: Map
     path: LatLng[]
     strokeWeight?: number
     strokeColor?: string
@@ -58,9 +71,11 @@ declare namespace kakao.maps {
     constructor(options: CustomOverlayOptions)
     setMap(map: Map | null): void
     setPosition(position: LatLng): void
+    setZIndex(zIndex: number): void
   }
 
   interface CustomOverlayOptions {
+    map?: Map
     position: LatLng
     content: string | HTMLElement
     xAnchor?: number

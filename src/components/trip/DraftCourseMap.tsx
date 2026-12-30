@@ -2,15 +2,13 @@
 
 import { useMemo } from "react"
 import { KakaoMap } from "@/components/map/KakaoMap"
-import { CoursePolyline } from "@/components/map/CoursePolyline"
-import { COURSE_COLOR_PALETTE } from "@/lib/courseColors"
+import { CourseRoute } from "@/components/map/CourseRoute"
 import type { DraftPlace } from "@/types/place"
 
 type Props = Readonly<{
   places: DraftPlace[]
 }>
 
-const DRAFT_COLOR = COURSE_COLOR_PALETTE[0]
 const SEOUL_CENTER = { lat: 37.5665, lng: 126.978 }
 
 export function DraftCourseMap({ places }: Props) {
@@ -21,10 +19,9 @@ export function DraftCourseMap({ places }: Props) {
 
   const coursePoints = useMemo(
     () =>
-      places.map((p, i) => ({
+      places.map((p) => ({
         latitude: p.latitude,
         longitude: p.longitude,
-        order: i + 1,
         name: p.name,
       })),
     [places],
@@ -37,16 +34,7 @@ export function DraftCourseMap({ places }: Props) {
       initialLevel={8}
       fitBoundsPoints={fitBoundsPoints.length > 0 ? fitBoundsPoints : undefined}
     >
-      {places.length > 0 && (
-        <CoursePolyline
-          tripId="draft"
-          tripTitle="새 코스"
-          points={coursePoints}
-          color={DRAFT_COLOR}
-          selectedTripId={null}
-          onSelect={() => {}}
-        />
-      )}
+      <CourseRoute points={coursePoints} />
     </KakaoMap>
   )
 }

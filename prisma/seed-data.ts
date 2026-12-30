@@ -394,7 +394,6 @@ export const SEED_TRIPS: SeedTrip[] = [
     places: [
       { name: "혜화역", region: "종로구 혜화동", memo: "대학로 탐방의 시작점. 4번 출구에서 바로 대학로" },
       { name: "마로니에공원", region: "종로구 동숭동", memo: "대학로의 심장. 주말엔 거리 공연이 열림", imageUrl: "/photos/marronnier-park.jpg" },
-      { name: "서울시립대학교", region: "동대문구 전농동", memo: "낙산 성곽으로 이어지는 연결 지점" },
       { name: "이화동 벽화마을", region: "종로구 이화동", memo: "알록달록 골목 벽화. 포토 스팟으로 인기" },
     ],
   },

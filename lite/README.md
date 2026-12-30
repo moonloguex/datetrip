@@ -32,14 +32,27 @@ npm run dev
 
 - 수정과 삭제는 등록한 브라우저에서는 바로, 다른 기기에서는 4자리 수정 비밀번호로 한다. 비밀번호를 정하지 않고 쿠키를 지우면 본인도 수정할 수 없다.
 - 비밀번호를 연속으로 5번 틀릴 때마다 그 코스의 비밀번호 사용이 1, 2, 4...시간 잠긴다. 등록한 브라우저는 영향이 없다.
-- 신고는 `npx prisma studio`의 `Report`에 쌓인다. 자동으로 숨기거나 알림을 보내지 않으므로 직접 확인해야 한다. 지울 코스는 `Course` 행을 삭제하면 장소와 신고도 함께 삭제된다.
+- 신고는 DB의 `Report`에 쌓이고, Slack을 연결하면 알림이 온다. 자동으로 숨기지는 않는다. Slack 없이 처리할 때는 `npx prisma studio`에서 `Course`의 `hiddenAt`에 시각을 넣어 숨기거나, 행을 삭제한다(장소와 신고도 함께 삭제).
 - 등록과 신고는 IP당 10분에 5회, 수정·삭제 시도는 10분에 20회, 장소 검색은 1분에 60회로 제한한다. 공개 배포에는 Upstash 설정을 권장한다 (`src/lib/rateLimit.ts`).
+
+## Slack 관제
+
+새 코스, 코스 수정, 신고가 Slack 채널로 온다. 메시지의 버튼으로 숨기거나, 다시 보이게 하거나, 삭제한다.
+
+1. https://api.slack.com/apps 에서 **Create New App → From scratch**를 눌러 앱을 만들고 워크스페이스를 고른다.
+2. **Incoming Webhooks**를 켜고 **Add New Webhook to Workspace**로 알림 받을 채널을 고른다. 나온 주소를 `SLACK_WEBHOOK_URL`에 넣는다.
+3. **Basic Information → App Credentials**의 **Signing Secret**을 `SLACK_SIGNING_SECRET`에 넣는다.
+4. 사이트를 배포한 뒤 **Interactivity & Shortcuts**를 켜고 **Request URL**에 `https://{사이트 주소}/api/slack`을 넣는다. 그 전에는 알림은 오지만 버튼이 동작하지 않는다.
+
+- 채널에 있는 사람은 누구나 버튼을 누를 수 있으므로 **비공개 채널**을 쓴다.
+- 숨긴 코스는 작성자에게도 "찾을 수 없는 코스"로 보인다.
+- 알림 속 "코스 보기" 링크는 Vercel에서는 운영 주소로, 로컬에서는 `localhost:3000`으로 연결된다.
 
 ## 추천 코스
 
 `npm run db:seed`는 `prisma/seedCourses.ts`의 전국 추천 코스 100개를 `.env`의 DB에 넣는다.
 
-- 여러 번 실행해도 없는 코스만 추가하고, 이미 있는 코스는 고친 내용까지 그대로 둔다. 지운 추천 코스는 다시 실행하면 되살아나므로, 계속 빼려면 `seedCourses.ts`에서도 지운다.
+- 여러 번 실행해도 없는 코스만 추가하고, 이미 있는 코스는 고친 내용까지 그대로 둔다. 지운 추천 코스는 다시 실행하면 되살아나므로, 계속 빼려면 삭제 대신 숨긴다.
 - 사용자가 올린 코스와 똑같이 저장되고 표시된다. 수정 열쇠는 남기지 않으므로 고치거나 지울 때는 `npx prisma studio`를 쓴다.
 - 좌표는 Overture Maps와 OpenStreetMap 공개 데이터에서 가져왔다. 라이선스에 따라 화면 아래의 출처 표시를 유지한다.
 

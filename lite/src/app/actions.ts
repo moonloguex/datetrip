@@ -4,7 +4,8 @@ import { randomBytes } from "node:crypto"
 import { headers } from "next/headers"
 import { revalidatePath } from "next/cache"
 import type { Prisma } from "@prisma/client"
-import { isPassword, parseCourse, REPORT_REASONS, type CourseInput } from "@/lib/course"
+import { alertCourse } from "@/lib/alert"
+import { isPassword, parseCourse, REPORT_REASONS, type CourseInput, type ReportReason } from "@/lib/course"
 import { authorize } from "@/lib/editAuth"
 import { ensureEditorHash, getEditorHash } from "@/lib/editorCookie"
 import { prisma } from "@/lib/prisma"
@@ -55,6 +56,7 @@ export async function createCourse(input: unknown, password: unknown): Promise<C
     return fail("저장하지 못했어요. 잠시 후 다시 시도해주세요")
   }
 
+  alertCourse(id, "📍 새 코스")
   revalidatePath("/")
   return { ok: true, id }
 }
@@ -91,7 +93,7 @@ async function changeCourse(
 export async function updateCourse(id: unknown, password: unknown, input: unknown): Promise<Result> {
   const parsed = parseCourse(input)
   if (!parsed.ok) return parsed
-  return changeCourse(id, password, async (tx, courseId) => {
+  const result = await changeCourse(id, password, async (tx, courseId) => {
     // 순서 변경·추가·삭제를 따로 비교하는 것보다 통째로 바꾸는 편이 단순하다. 트랜잭션이라 중간 상태는 보이지 않는다
     await tx.stop.deleteMany({ where: { courseId } })
     await tx.course.update({
@@ -99,6 +101,9 @@ export async function updateCourse(id: unknown, password: unknown, input: unknow
       data: { ...toCourseData(parsed.data), stops: { create: toStopData(parsed.data) } },
     })
   })
+  // 멀쩡한 코스를 올린 뒤 광고로 바꾸는 경우를 놓치지 않는다
+  if (result.ok) alertCourse(String(id), "✏️ 코스 수정")
+  return result
 }
 
 export async function deleteCourse(id: unknown, password: unknown): Promise<Result> {
@@ -113,8 +118,10 @@ export async function reportCourse(id: unknown, reason: unknown): Promise<Result
     return fail("짧은 시간에 너무 많이 신고했어요. 10분 뒤에 다시 시도해주세요")
   }
   try {
-    if (!(await prisma.course.findUnique({ where: { id }, select: { id: true } }))) return fail("이미 삭제된 코스예요")
+    if (!(await prisma.course.findUnique({ where: { id, hiddenAt: null }, select: { id: true } }))) return fail("이미 삭제된 코스예요")
     await prisma.report.create({ data: { courseId: id, reason } })
+    const count = await prisma.report.count({ where: { courseId: id } })
+    alertCourse(id, `🚨 신고 ${count}번째: ${REPORT_REASONS[reason as ReportReason]}`)
   } catch (error) {
     console.error("[reportCourse] 실패:", error)
     return fail("신고하지 못했어요. 잠시 후 다시 시도해주세요")

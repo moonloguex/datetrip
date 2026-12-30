@@ -7,6 +7,7 @@ import { isPassword, kakaoMapUrl, parseCourse, toShareText } from "../src/lib/co
 import { lockUntil } from "../src/lib/editAuth"
 import { createEditToken, hashPassword, hashToken, matchesHash, matchesPassword } from "../src/lib/secrets"
 import { distanceKm, formatKm, totalKm } from "../src/lib/distance"
+import { buildMessage, isFromSlack, parseInteraction } from "../src/lib/slack"
 import { allowInMemory } from "../src/lib/rateLimit"
 
 const stop = (over = {}) => ({
@@ -143,4 +144,57 @@ test("추천 코스 100개는 등록 규칙을 지키고 id가 겹치지 않는�
     // 좌표를 잘못 적으면 한 코스의 장소가 터무니없이 멀어진다
     assert.ok(totalKm(course.stops) < 40, course.title)
   }
+})
+
+const alertCourse = (over = {}) => ({
+  id: "abc",
+  title: "<!channel> 광고 & 홍보",
+  area: "성수",
+  note: null,
+  author: null,
+  hiddenAt: null,
+  stops: [{ order: 1, name: "카페", memo: "메모" }],
+  ...over,
+})
+const actionIds = (message: object) =>
+  [...JSON.stringify(message).matchAll(/"action_id":"(\w+)"/g)].map((match) => match[1])
+
+test("Slack 서명이 맞고 5분 안에 온 요청만 받는다", () => {
+  // Slack 공식 문서의 예시 값
+  const secret = "8f742231b10e8888abcd99yyyzzz85a5"
+  const body =
+    "token=xyzz0WbapA4vBCDEFasx0q6G&team_id=T1DC2JH3J&team_domain=testteamnow&channel_id=G8PSS9T3V&channel_name=foobar&user_id=U2CERLKJA&user_name=roadrunner&command=%2Fwebhook-collect&text=&response_url=https%3A%2F%2Fhooks.slack.com%2Fcommands%2FT1DC2JH3J%2F397700885554%2F96rGlfmibIGlgcZRskXaIFfN&trigger_id=398738663015.47445629121.803a0bc887a14d10d2c447fce8b6703c"
+  const headers = new Headers({
+    "x-slack-request-timestamp": "1531420618",
+    "x-slack-signature": "v0=a2114d57b48eac39b9ad189dd8316235a7b4a8d21a10bd27519666489c69b503",
+  })
+  const now = 1531420618_000
+  assert.equal(isFromSlack(headers, body, secret, now), true)
+  assert.equal(isFromSlack(headers, body + "x", secret, now), false)
+  assert.equal(isFromSlack(headers, body, "다른 값", now), false)
+  assert.equal(isFromSlack(headers, body, secret, now + 301_000), false)
+  assert.equal(isFromSlack(new Headers(), body, secret, now), false)
+})
+
+test("Slack 메시지는 상태에 맞는 버튼을 보여주고 전체 호출을 막는다", () => {
+  const message = buildMessage({ heading: "신고", course: alertCourse() })
+  assert.ok(!message.text.includes("<"))
+  assert.ok(!JSON.stringify(message).includes("mrkdwn"))
+  assert.deepEqual(actionIds(message), ["view", "hide", "delete"])
+  assert.deepEqual(actionIds(buildMessage({ heading: "신고", course: alertCourse({ hiddenAt: new Date() }) })), ["show", "delete"])
+  assert.deepEqual(actionIds(buildMessage({ heading: "신고", course: alertCourse(), isDeleted: true })), [])
+})
+
+test("모르는 버튼이나 깨진 요청은 무시한다", () => {
+  const body = (action_id: string) =>
+    new URLSearchParams({
+      payload: JSON.stringify({
+        user: { id: "U1", name: "운영자" },
+        response_url: "https://hooks.slack.com/x",
+        actions: [{ action_id, value: JSON.stringify({ id: "abc", heading: "신고" }) }],
+      }),
+    }).toString()
+  assert.equal(parseInteraction(body("hide"))?.id, "abc")
+  assert.equal(parseInteraction(body("view")), null)
+  assert.equal(parseInteraction("payload=깨진값"), null)
 })

@@ -13,6 +13,7 @@ export async function listCourses({ q, area }: { q: string; area: string }) {
   const contains = { contains: q, mode: "insensitive" } as const
   return prisma.course.findMany({
     where: {
+      hiddenAt: null,
       ...(area && { area }),
       ...(q && {
         OR: [{ title: contains }, { area: contains }, { note: contains }, { stops: { some: { name: contains } } }],
@@ -38,6 +39,7 @@ export type CourseSummary = Awaited<ReturnType<typeof listCourses>>[number]
 export async function listTopAreas(): Promise<string[]> {
   const rows = await prisma.course.groupBy({
     by: ["area"],
+    where: { hiddenAt: null },
     _count: true,
     orderBy: [{ _count: { area: "desc" } }, { area: "asc" }],
     take: 8,
@@ -48,7 +50,7 @@ export async function listTopAreas(): Promise<string[]> {
 // 상세 페이지에서 메타데이터와 본문이 같은 코스를 각각 요청하므로, cache로 한 요청에 쿼리를 한 번만 보낸다
 export const getCourse = cache(async (id: string) => {
   const course = await prisma.course.findUnique({
-    where: { id },
+    where: { id, hiddenAt: null },
     omit: { ...omit, passwordHash: false, editTokenHash: false },
     include: { stops: { orderBy: { order: "asc" } } },
   })

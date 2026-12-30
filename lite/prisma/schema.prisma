@@ -25,6 +25,8 @@ model Course {
   // 4자리는 1만 가지뿐이라, 연속으로 틀린 횟수에 따라 잠근다 (src/lib/editAuth.ts)
   passwordFails       Int       @default(0)
   passwordLockedUntil DateTime?
+  // 운영자가 숨긴 시각. 값이 있으면 목록과 상세에 나오지 않는다. 삭제와 달리 되돌릴 수 있다
+  hiddenAt            DateTime?
   createdAt           DateTime  @default(now())
   stops               Stop[]
   reports             Report[]

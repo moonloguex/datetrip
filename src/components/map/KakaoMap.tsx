@@ -15,6 +15,19 @@ type Props = Readonly<{
   children?: React.ReactNode
 }>
 
+/** 모든 좌표가 보이게 맞춘다. 이름표가 좌표 위로 뜨고 옆으로 퍼지므로 위와 옆에 여백을 더 준다. */
+export function fitMapToPoints(
+  map: kakao.maps.Map,
+  points: Array<{ lat: number; lng: number }>,
+) {
+  if (points.length === 0) return
+  const bounds = new window.kakao.maps.LatLngBounds()
+  points.forEach((p) => bounds.extend(new window.kakao.maps.LatLng(p.lat, p.lng)))
+  // 좁은 화면에서는 이름을 숨기고 번호만 보여주므로 옆 여백이 덜 필요하다 (globals.css의 .map-stop)
+  const side = window.matchMedia("(min-width: 640px)").matches ? 90 : 40
+  map.setBounds(bounds, 60, side, 40, side)
+}
+
 const KakaoMapContext = createContext<kakao.maps.Map | null>(null)
 
 export function useKakaoMap() {
@@ -65,15 +78,24 @@ export function KakaoMap({
 
   // 모든 코스 좌표를 포함하도록 자동 줌 조절
   useEffect(() => {
-    if (!map || !fitBoundsPoints || fitBoundsPoints.length === 0) return
+    if (!map || !fitBoundsPoints) return
+    fitMapToPoints(map, fitBoundsPoints)
+  }, [map, fitBoundsPoints])
 
-    const bounds = new window.kakao.maps.LatLngBounds()
-    fitBoundsPoints.forEach((p) => {
-      bounds.extend(new window.kakao.maps.LatLng(p.lat, p.lng))
+  // 창 크기나 화면 방향이 바뀌면 다시 그린다. 카카오맵은 컨테이너 크기 변화를 스스로 감지하지 못한다.
+  useEffect(() => {
+    const container = containerRef.current
+    if (!map || !container) return
+    let width = container.clientWidth
+    const observer = new ResizeObserver(() => {
+      map.relayout()
+      // 높이만 바뀔 때(모바일 주소창)는 사용자가 옮겨 둔 위치를 유지한다
+      if (container.clientWidth === width) return
+      width = container.clientWidth
+      if (width > 0 && fitBoundsPoints) fitMapToPoints(map, fitBoundsPoints)
     })
-    if (!bounds.isEmpty()) {
-      map.setBounds(bounds)
-    }
+    observer.observe(container)
+    return () => observer.disconnect()
   }, [map, fitBoundsPoints])
 
   return (

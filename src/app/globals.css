@@ -192,6 +192,63 @@
   }
 }
 
+/* 지도 위 장소 표시. 카카오맵이 React 밖에서 직접 붙이는 DOM이라 클래스로 꾸민다. */
+@layer components {
+  .map-stop {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.14);
+    cursor: pointer;
+  }
+  .map-stop b {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .map-stop span {
+    max-width: 9em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .map-stop.is-active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .map-stop.is-active b {
+    background: var(--card);
+    color: var(--primary);
+  }
+  .map-stop:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* 좁은 지도에서는 이름표가 서로 가려서 번호만 남긴다. 지금 보는 장소는 이름까지 보여준다. */
+  @media (max-width: 639px) {
+    .map-stop:not(.is-active) {
+      padding: 3px;
+    }
+    .map-stop:not(.is-active) span {
+      display: none;
+    }
+  }
+}
+
 /* 홈 일러스트. 글자와 겹치는 왼쪽을 투명하게 지워 별도 배경판 없이 글자가 읽히게 한다. */
 @layer components {
   .hero-art {

@@ -8,7 +8,7 @@
 // 캐러셀 스와이프 → 지도 pan + 마커 강조
 // 마커 클릭 → 캐러셀 스크롤 (양방향 동기화)
 
-import { Fragment, useState, useEffect } from "react"
+import { Fragment, useState, useEffect, useMemo } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -19,10 +19,11 @@ import {
 } from "@/lib/distance"
 import { KakaoMap } from "@/components/map/KakaoMap"
 import { useKakaoMap } from "@/components/map/KakaoMap"
-import { CoursePolyline } from "@/components/map/CoursePolyline"
+import { CourseRoute } from "@/components/map/CourseRoute"
 import { TripActionBar } from "@/components/trip/TripActionBar"
 import { CourseImageCarousel } from "@/components/CourseImageCarousel"
-import { getCourseColor } from "@/lib/courseColors"
+import { getSegmentColor } from "@/lib/courseColors"
+import type { WalkLeg } from "@/lib/kakaoRoute"
 import type { TripDetail } from "@/lib/trips"
 
 type Props = {
@@ -61,26 +62,32 @@ function TravelModeToggle({
   )
 }
 
-function TravelChip({
-  from,
-  to,
-  mode,
-}: {
-  from: { latitude: number; longitude: number }
-  to: { latitude: number; longitude: number }
-  mode: TravelMode
-}) {
-  const km = haversineKm(from.latitude, from.longitude, to.latitude, to.longitude)
-  const minutes = travelMinutes(km, mode)
-  const label = mode === "walk" ? "도보" : "차량"
+type Leg = { km: number; minutes: number }
+
+function TravelChip({ leg, mode, color }: { leg: Leg; mode: TravelMode; color: string }) {
   return (
-    <li aria-hidden className="flex items-center gap-1.5 pl-10 py-0.5">
-      <span className="h-3 w-px bg-border shrink-0" />
-      <span className="text-xs text-muted-foreground">
-        {label} {minutes}분 · {formatDistance(km)}
-      </span>
+    <li className="ml-7 border-l-4 py-1 pl-3 text-xs text-muted-foreground" style={{ borderColor: color }}>
+      {mode === "walk" ? "도보" : "차량"} 약 {leg.minutes}분 · {formatDistance(leg.km)}
     </li>
   )
+}
+
+// 실제 도보 길. 받기 전이거나 실패하면 null이고, 화면은 직선 기준으로 그린다.
+// 응답은 이 화면이 떠 있는 동안만 메모리에 둔다 (카카오 정책상 저장 불가).
+function useWalkLegs(tripId: string, enabled: boolean) {
+  const [legs, setLegs] = useState<(WalkLeg | null)[] | null>(null)
+
+  useEffect(() => {
+    if (!enabled) return
+    const controller = new AbortController()
+    fetch(`/api/trips/${tripId}/walk`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setLegs(data?.legs ?? null))
+      .catch(() => {})
+    return () => controller.abort()
+  }, [tripId, enabled])
+
+  return legs
 }
 
 // KakaoMap children 안에서 map 인스턴스에 접근해 특정 장소로 이동
@@ -93,41 +100,54 @@ function MapPanController({
 
   useEffect(() => {
     if (!map || !activePlace) return
-    map.setCenter(
-      new window.kakao.maps.LatLng(activePlace.latitude, activePlace.longitude),
-    )
+    const position = new window.kakao.maps.LatLng(activePlace.latitude, activePlace.longitude)
+    // 이미 보이는 장소면 움직이지 않아 코스 전체가 계속 한눈에 보인다
+    if (!map.getBounds().contain(position)) map.panTo(position)
   }, [map, activePlace])
 
   return null
 }
 
 export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, similarSection }: Readonly<Props>) {
-  const color = getCourseColor(trip.id)
   const [activeIndex, setActiveIndex] = useState(0)
 
-  const fitBoundsPoints = trip.places.map((p) => ({
-    lat: p.latitude,
-    lng: p.longitude,
-  }))
+  // 렌더마다 새 배열이면 장소를 고를 때마다 지도가 처음 위치로 돌아간다
+  const fitBoundsPoints = useMemo(
+    () => trip.places.map((p) => ({ lat: p.latitude, lng: p.longitude })),
+    [trip.places],
+  )
 
   const activePlace = trip.places[activeIndex]
   const hasAnyImage = trip.places.some((p) => p.imageUrl)
   const [travelMode, setTravelMode] = useState<TravelMode>("walk")
   const showTravel = trip.places.length >= 2
+  const walkLegs = useWalkLegs(trip.id, showTravel)
+
+  const legs: Leg[] = trip.places.slice(0, -1).map((from, i) => {
+    const walk = travelMode === "walk" ? walkLegs?.[i] : null
+    if (walk) return { km: walk.meters / 1000, minutes: Math.max(1, Math.ceil(walk.seconds / 60)) }
+    const to = trip.places[i + 1]
+    const km = haversineKm(from.latitude, from.longitude, to.latitude, to.longitude)
+    return { km, minutes: travelMinutes(km, travelMode) }
+  })
+  const totalKm = legs.reduce((sum, leg) => sum + leg.km, 0)
+  const totalMinutes = legs.reduce((sum, leg) => sum + leg.minutes, 0)
+
+  const paths = useMemo(
+    () => (travelMode === "walk" ? walkLegs?.map((leg) => leg?.path ?? null) : undefined),
+    [travelMode, walkLegs],
+  )
+  const hasStraightLine = legs.some((_, i) => !paths?.[i])
 
   return (
     <div className="flex flex-col min-h-[calc(100vh-4rem)]">
       {/* 지도 */}
       <div className="relative h-[50vh] shrink-0">
         <KakaoMap className="h-full w-full" fitBoundsPoints={fitBoundsPoints}>
-          <CoursePolyline
-            tripId={trip.id}
-            tripTitle={trip.title}
+          <CourseRoute
             points={trip.places}
-            color={color}
-            selectedTripId={trip.id}
-            onSelect={() => {}}
-            activePlaceIndex={activeIndex}
+            paths={paths}
+            activeIndex={activeIndex}
             onPlaceSelect={setActiveIndex}
           />
           <MapPanController activePlace={activePlace} />
@@ -163,14 +183,7 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
           </Link>
 
           <div className="space-y-2">
-            <div className="flex items-start gap-3">
-              <div
-                className="mt-2 h-3 w-3 shrink-0 rounded-sm"
-                style={{ backgroundColor: color }}
-                aria-hidden
-              />
-              <h1 className="text-2xl font-bold tracking-tight">{trip.title}</h1>
-            </div>
+            <h1 className="text-2xl font-bold tracking-tight">{trip.title}</h1>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span>by {trip.author.nickname ?? "익명"}</span>
@@ -230,6 +243,12 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
               <TravelModeToggle mode={travelMode} onChange={setTravelMode} />
             )}
           </div>
+          {showTravel && (
+            <p className="text-xs text-muted-foreground">
+              총 이동 약 {totalMinutes}분 · {formatDistance(totalKm)}
+              {hasStraightLine && " · 지도의 점선은 직선으로 이은 구간이에요"}
+            </p>
+          )}
           <ol className="space-y-3">
             {trip.places.map((place, idx) => (
               <Fragment key={place.id}>
@@ -254,15 +273,14 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
                             sizes="64px"
                           />
                           <span
-                            className="absolute left-1 top-1 z-10 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white"
-                            style={{ backgroundColor: color }}
+                            className="absolute left-1 top-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
                           >
                             {idx + 1}
                           </span>
                         </>
                       ) : (
                         <div className="flex h-full w-full items-center justify-center bg-secondary">
-                          <span className="text-xs font-bold" style={{ color }}>
+                          <span className="text-xs font-bold text-primary">
                             {idx + 1}
                           </span>
                         </div>
@@ -270,8 +288,7 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
                     </div>
                   ) : (
                     <span
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                      style={{ backgroundColor: color }}
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground"
                     >
                       {idx + 1}
                     </span>
@@ -297,11 +314,7 @@ export function TripDetailView({ trip, isOwner, isLiked, isAuthenticated, simila
                 </div>
               </li>
               {showTravel && idx < trip.places.length - 1 && (
-                <TravelChip
-                  from={place}
-                  to={trip.places[idx + 1]}
-                  mode={travelMode}
-                />
+                <TravelChip leg={legs[idx]} mode={travelMode} color={getSegmentColor(idx)} />
               )}
               </Fragment>
             ))}

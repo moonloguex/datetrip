@@ -136,7 +136,7 @@ components:
 - **Dusk Rose** (`--dusk-rose`): 좋아요를 누른 상태 전용.
 - **Danger Red** (`--destructive`): 삭제, 오류, 경고 전용.
 
-지도 위 코스 선은 여러 코스를 구분해야 하므로 `courseColors.ts`의 팔레트를 따로 쓴다.
+지도 위 코스 선은 여러 코스를 구분해야 하므로 `courseColors.ts`의 팔레트를 따로 쓴다. 코스 하나를 자세히 볼 때는 장소를 숲색 번호와 이름표로, 구간을 `getSegmentColor`의 색으로 그린다. 실선은 실제 도보 길, 점선은 직선이다.
 
 ### Named Rules
 

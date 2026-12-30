@@ -1,10 +1,10 @@
 "use client"
 
-// 한 코스를 지도 위에 그리는 컴포넌트.
+// 여러 코스를 한꺼번에 보여줄 때 코스 하나를 가볍게(선 + 점) 그리는 컴포넌트.
+// 선택한 코스 하나는 CourseRoute가 자세히 그린다.
 //
 // 인터랙션 정책:
 // - 기본: opacity 0.85, strokeWeight 3
-// - 선택됨: opacity 1, strokeWeight 4
 // - 다른 코스가 선택된 상태: opacity 0.25 (흐려짐)
 // - 클릭(선 또는 점): onSelect 호출
 
@@ -25,8 +25,6 @@ type Props = Readonly<{
   color: string
   selectedTripId: string | null
   onSelect: (id: string) => void
-  activePlaceIndex?: number
-  onPlaceSelect?: (idx: number) => void
 }>
 
 export function CoursePolyline({
@@ -35,8 +33,6 @@ export function CoursePolyline({
   color,
   selectedTripId,
   onSelect,
-  activePlaceIndex,
-  onPlaceSelect,
 }: Props) {
   const map = useKakaoMap()
   const polylineRef = useRef<kakao.maps.Polyline | null>(null)
@@ -122,7 +118,6 @@ export function CoursePolyline({
       })
       dot.addEventListener("click", () => {
         onSelect(tripId)
-        onPlaceSelect?.(idx)
       })
 
       const overlay = new window.kakao.maps.CustomOverlay({
@@ -155,26 +150,16 @@ export function CoursePolyline({
     const dots = dotsRef.current
     if (!polyline) return
 
-    const isSelected = selectedTripId === tripId
-    const isOtherSelected = selectedTripId !== null && !isSelected
+    const isOtherSelected = selectedTripId !== null && selectedTripId !== tripId
 
     polyline.setOptions({
-      strokeWeight: isSelected ? 4 : 3,
       strokeOpacity: isOtherSelected ? 0.25 : 0.85,
     })
 
-    dots.forEach((dot, idx) => {
+    dots.forEach((dot) => {
       dot.style.opacity = isOtherSelected ? "0.25" : "1"
-
-      // 캐러셀 활성 장소 강조
-      const isActive = activePlaceIndex === idx
-      dot.style.transform = isActive ? "scale(1.6)" : "scale(1)"
-      dot.style.border = isActive ? "3px solid white" : "2px solid white"
-      dot.style.boxShadow = isActive
-        ? "0 0 0 3px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.4)"
-        : "0 1px 3px rgba(0,0,0,0.3)"
     })
-  }, [selectedTripId, tripId, activePlaceIndex])
+  }, [map, points, color, onSelect, selectedTripId, tripId])
 
   return null
 }

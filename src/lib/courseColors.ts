@@ -32,3 +32,19 @@ export function getCourseColor(courseId: string): string {
   const index = Math.abs(hash) % COURSE_COLOR_PALETTE.length
   return COURSE_COLOR_PALETTE[index]
 }
+
+// 한 코스 안의 구간 색. 지도 선과 목록의 이동 안내가 같은 색을 써서 서로 짝을 찾을 수 있게 한다.
+// 크림색 화면과 숲색 번호 옆에서 튀지 않도록 채도를 낮춘 색만 쓴다.
+const SEGMENT_COLORS = [
+  "#234f3f",
+  "#b55c32",
+  "#3e65a0",
+  "#9060a3",
+  "#947328",
+  "#267b81",
+  "#a64260",
+] as const
+
+export function getSegmentColor(index: number): string {
+  return SEGMENT_COLORS[index % SEGMENT_COLORS.length]
+}

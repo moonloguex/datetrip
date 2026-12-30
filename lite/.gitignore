@@ -1,0 +1,5 @@
+# 루트 .gitignore의 .env* 규칙에서 예시 파일만 예외로 둔다 (키 이름만 있고 값은 없음)
+!.env.example
+/node_modules
+/.next/
+next-env.d.ts

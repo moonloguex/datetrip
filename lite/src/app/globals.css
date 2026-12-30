@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/* 기존 데이트립의 크림 배경 + 숲색 토큰 중 이 사이트에서 쓰는 것만 옮겨 왔다. */
+:root {
+  --background: #f8f7f2;
+  --foreground: #202c25;
+  --card: #fffefa;
+  --primary: #234f3f;
+  --primary-foreground: #ffffff;
+  --muted: #e9eddf;
+  --muted-foreground: #5d695f;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dedfd5;
+  --input: #cfd5c7;
+  --ring: #ad643d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* 한글은 단어 중간에서 줄이 바뀌면 읽기 어렵다. 긴 문자열만 필요할 때 끊는다. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 터치하기 쉽도록 최소 높이를 44px로 둔다 */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-4 text-sm font-semibold transition-colors disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-primary bg-primary text-primary-foreground hover:bg-foreground;
+  }
+  .btn-outline {
+    @apply border-input bg-card text-primary hover:bg-muted;
+  }
+  /* 글자가 16px보다 작으면 iOS Safari가 입력창을 누를 때 화면을 확대한다 */
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-input bg-card px-3 text-base placeholder:text-muted-foreground;
+  }
+}
+
+/* 지도 위 장소 표시. 카카오맵이 React 밖에서 직접 붙이는 DOM이라 클래스로 꾸민다. */
+@layer components {
+  .map-stop {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.14);
+    cursor: pointer;
+  }
+  .map-stop b {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .map-stop span {
+    max-width: 9em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .map-stop.is-active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .map-stop.is-active b {
+    background: var(--card);
+    color: var(--primary);
+  }
+  .map-stop:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* 좁은 지도에서는 이름표가 서로 가려서 번호만 남긴다. 지금 보는 장소는 이름까지 보여준다. */
+  @media (max-width: 639px) {
+    .map-stop:not(.is-active) {
+      padding: 3px;
+    }
+    .map-stop:not(.is-active) span {
+      display: none;
+    }
+  }
+}
+

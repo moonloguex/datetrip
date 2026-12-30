@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 독립된 앱. 자체 eslint 설정으로 검사한다.
+    "lite/**",
   ]),
 ]);
 

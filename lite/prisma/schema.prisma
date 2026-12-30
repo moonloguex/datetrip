@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// 로그인이 없으므로 User 모델도 없다.
+// 테이블 이름을 기존 데이트립(Trip, Place)과 다르게 지어, 실수로 같은 DB에 연결해도 섞이지 않는다.
+model Course {
+  id              String   @id // 공유 주소 /c/{id}에 그대로 쓰는 짧은 무작위 값
+  title           String
+  note            String?
+  author          String?
+  area            String // 장소 주소에서 서버가 계산. 예: "서울 성동구"
+  // 등록한 브라우저만 삭제할 수 있게 하는 열쇠의 해시. 원본은 저장하지 않는다.
+  deleteTokenHash String
+  createdAt       DateTime @default(now())
+  stops           Stop[]
+
+  @@index([createdAt])
+  @@index([area])
+}
+
+model Stop {
+  courseId     String
+  order        Int // 1부터 시작하는 방문 순서
+  kakaoPlaceId String
+  name         String
+  category     String
+  address      String
+  latitude     Float
+  longitude    Float
+  memo         String?
+  course       Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, order])
+}

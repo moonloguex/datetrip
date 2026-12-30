@@ -2,14 +2,16 @@
 
 import { useEffect, useState } from "react"
 import type { PlaceResult } from "@/app/api/places/search/route"
-import { shortCategory } from "@/lib/course"
 import { useDebounce } from "@/lib/useDebounce"
 
-type Props = Readonly<{ onAdd: (place: PlaceResult) => void; addedIds: string[]; isFull: boolean }>
+type Props = Readonly<{ onSelect: (place: PlaceResult) => void }>
+
+/** "음식점 > 카페 > 커피전문점" → "커피전문점" */
+const shortCategory = (category: string) => category.split(">").at(-1)?.trim() ?? ""
 
 type SearchState = { query: string; places: PlaceResult[]; error: string | null }
 
-export function PlaceSearch({ onAdd, addedIds, isFull }: Props) {
+export function PlaceSearch({ onSelect }: Props) {
   const [query, setQuery] = useState("")
   // 글자마다 호출하면 카카오 한도를 낭비하므로 입력이 멈춘 뒤 한 번만 검색한다
   const debounced = useDebounce(query.trim(), 300)
@@ -42,10 +44,9 @@ export function PlaceSearch({ onAdd, addedIds, isFull }: Props) {
         onChange={(e) => setQuery(e.target.value)}
         // 폼 안에 있어서 Enter가 코스 등록으로 이어지는 것을 막는다
         onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
-        disabled={isFull}
         maxLength={100}
         aria-label="장소 검색"
-        placeholder={isFull ? "장소를 모두 채웠어요" : "장소 검색 (예: 성수동 카페)"}
+        placeholder="카카오맵에서 찾기 (예: 성수동 카페)"
         className="field"
       />
       <p role="status" className="mt-2 text-sm text-muted-foreground empty:hidden">
@@ -53,32 +54,25 @@ export function PlaceSearch({ onAdd, addedIds, isFull }: Props) {
           ? "검색 중..."
           : shown?.error ?? (shown?.places.length === 0 ? "검색 결과가 없어요. 지역 이름을 함께 넣어보세요" : null)}
       </p>
-      {shown && shown.places.length > 0 && !isFull && (
+      {shown && shown.places.length > 0 && (
         <ul className="mt-2 max-h-80 divide-y overflow-y-auto rounded-lg border bg-card">
-          {shown.places.map((place) => {
-            const isAdded = addedIds.includes(place.kakaoPlaceId)
-            return (
-              <li key={place.kakaoPlaceId}>
-                <button
-                  type="button"
-                  disabled={isAdded}
-                  onClick={() => {
-                    onAdd(place)
-                    setQuery("")
-                  }}
-                  className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left hover:bg-muted disabled:opacity-50"
-                >
-                  <span className="min-w-0">
-                    <span className="block truncate font-medium">{place.name}</span>
-                    <span className="block truncate text-sm text-muted-foreground">
-                      {[shortCategory(place.category), place.address].filter(Boolean).join(" · ")}
-                    </span>
-                  </span>
-                  <span className="shrink-0 text-sm font-semibold text-primary">{isAdded ? "추가됨" : "추가"}</span>
-                </button>
-              </li>
-            )
-          })}
+          {shown.places.map((place) => (
+            <li key={place.kakaoPlaceId}>
+              <button
+                type="button"
+                onClick={() => {
+                  onSelect(place)
+                  setQuery("")
+                }}
+                className="block w-full px-3 py-2.5 text-left hover:bg-muted"
+              >
+                <span className="block truncate font-medium">{place.name}</span>
+                <span className="block truncate text-sm text-muted-foreground">
+                  {[shortCategory(place.category), place.address].filter(Boolean).join(" · ")}
+                </span>
+              </button>
+            </li>
+          ))}
         </ul>
       )}
     </div>

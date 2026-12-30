@@ -3,7 +3,8 @@ import { notFound } from "next/navigation"
 import { ExternalLink } from "lucide-react"
 import { CourseActions } from "@/components/CourseActions"
 import { CourseMap } from "@/components/CourseMap"
-import { shortCategory } from "@/lib/course"
+import { ReportButton } from "@/components/ReportButton"
+import { kakaoMapUrl } from "@/lib/course"
 import { getCourse } from "@/lib/courses"
 import { distanceKm, formatKm, totalKm } from "@/lib/distance"
 
@@ -46,7 +47,8 @@ export default async function CoursePage({ params }: Props) {
           title: course.title,
           area: course.area,
           note: course.note,
-          stops: stops.map(({ name, address, memo }) => ({ name, address, memo })),
+          hasPassword: course.hasPassword,
+          stops,
         }}
       />
 
@@ -66,12 +68,9 @@ export default async function CoursePage({ params }: Props) {
                 </span>
                 <div className="min-w-0">
                   <h2 className="font-semibold leading-7">{stop.name}</h2>
-                  <p className="text-sm text-muted-foreground">
-                    {[shortCategory(stop.category), stop.address].filter(Boolean).join(" · ")}
-                  </p>
                   {stop.memo && <p className="mt-2 rounded-lg bg-muted px-3 py-2 text-sm">{stop.memo}</p>}
                   <a
-                    href={`https://place.map.kakao.com/${stop.kakaoPlaceId}`}
+                    href={kakaoMapUrl(stop)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${stop.name} 카카오맵에서 보기`}
@@ -85,6 +84,7 @@ export default async function CoursePage({ params }: Props) {
           ))}
         </ol>
       </div>
+      <ReportButton courseId={course.id} />
     </article>
   )
 }

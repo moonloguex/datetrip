@@ -90,6 +90,11 @@ declare namespace kakao.maps {
       type: string,
       handler: (...args: unknown[]) => void,
     ): void
+    function removeListener(
+      target: object,
+      type: string,
+      handler: (...args: unknown[]) => void,
+    ): void
   }
 }
 

@@ -1,12 +1,12 @@
 // 서버와 브라우저가 함께 쓰는 코스 규칙. DB나 Node 전용 기능을 import하지 않는다.
 
-export const LIMITS = { title: 40, note: 200, author: 12, memo: 100, minStops: 2, maxStops: 10 } as const
+export const LIMITS = { title: 40, note: 200, author: 12, memo: 100, area: 20, name: 40, minStops: 2, maxStops: 10 } as const
 
+// 카카오 정책상 카카오 검색 결과에서는 장소 ID만 가져온다.
+// 이름은 작성자가 입력한 값, 좌표는 작성자가 지도에 찍은 핀이다.
 export type StopInput = {
-  kakaoPlaceId: string
+  kakaoPlaceId: string | null
   name: string
-  category: string
-  address: string
   latitude: number
   longitude: number
   memo: string
@@ -14,6 +14,7 @@ export type StopInput = {
 
 export type CourseInput = {
   title: string
+  area: string
   note: string
   author: string
   stops: StopInput[]
@@ -38,8 +39,11 @@ export function parseCourse(input: unknown): ParseResult {
   const title = text(input.title)
   const note = text(input.note)
   const author = text(input.author)
+  const area = text(input.area)
   if (!title) return fail("코스 이름을 적어주세요")
   if (title.length > LIMITS.title) return fail(`코스 이름은 ${LIMITS.title}자까지 쓸 수 있어요`)
+  if (!area) return fail("동네를 적어주세요")
+  if (area.length > LIMITS.area) return fail(`동네는 ${LIMITS.area}자까지 쓸 수 있어요`)
   if (note.length > LIMITS.note) return fail(`한 줄 소개는 ${LIMITS.note}자까지 쓸 수 있어요`)
   if (author.length > LIMITS.author) return fail(`닉네임은 ${LIMITS.author}자까지 쓸 수 있어요`)
 
@@ -50,22 +54,20 @@ export function parseCourse(input: unknown): ParseResult {
   const stops: StopInput[] = []
   for (const raw of rawStops) {
     if (!isRecord(raw)) return fail("장소 정보가 올바르지 않아요")
+    // 필요한 값만 골라 담으므로, 주소 같은 다른 값을 함께 보내도 저장되지 않는다
     const stop: StopInput = {
-      kakaoPlaceId: text(raw.kakaoPlaceId),
+      kakaoPlaceId: text(raw.kakaoPlaceId) || null,
       name: text(raw.name),
-      category: text(raw.category),
-      address: text(raw.address),
       latitude: Number(raw.latitude),
       longitude: Number(raw.longitude),
       memo: text(raw.memo),
     }
+    if (!stop.name) return fail("장소 이름을 적어주세요")
+    if (stop.name.length > LIMITS.name) return fail(`장소 이름은 ${LIMITS.name}자까지 쓸 수 있어요`)
     const isValid =
       // 장소 링크 주소에 들어가는 값이라 숫자만 허용한다
-      /^\d{1,20}$/.test(stop.kakaoPlaceId) &&
-      stop.name.length >= 1 && stop.name.length <= 100 &&
-      stop.category.length <= 100 &&
-      stop.address.length >= 1 && stop.address.length <= 200 &&
-      // 카카오 장소 검색은 국내만 다루므로 한국 범위를 벗어난 좌표는 조작된 값이다
+      (stop.kakaoPlaceId === null || /^\d{1,20}$/.test(stop.kakaoPlaceId)) &&
+      // 카카오맵은 국내만 다루므로 한국 범위를 벗어난 좌표는 조작된 값이다
       stop.latitude >= 32 && stop.latitude <= 40 &&
       stop.longitude >= 123 && stop.longitude <= 133
     if (!isValid) return fail("장소 정보가 올바르지 않아요")
@@ -73,39 +75,44 @@ export function parseCourse(input: unknown): ParseResult {
     stops.push(stop)
   }
 
-  const allTexts = [title, note, author, ...stops.flatMap((s) => [s.name, s.category, s.address, s.memo])]
+  const allTexts = [title, area, note, author, ...stops.flatMap((s) => [s.name, s.memo])]
   if (allTexts.some(hasLink)) return fail("링크는 넣을 수 없어요")
 
-  return { ok: true, data: { title, note, author, stops } }
+  return { ok: true, data: { title, area, note, author, stops } }
 }
 
-/** 가장 많은 장소가 속한 "시·도 시·군·구". 입력 칸을 하나 줄이려고 주소에서 계산한다. */
-export function deriveArea(addresses: string[]): string {
-  const counts = new Map<string, number>()
-  for (const address of addresses) {
-    const area = address.split(/\s+/).slice(0, 2).join(" ")
-    counts.set(area, (counts.get(area) ?? 0) + 1)
-  }
-  // 정렬은 순서를 유지하므로 동률이면 먼저 방문하는 지역이 남는다
-  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ""
+export const isPassword = (v: unknown): v is string => typeof v === "string" && /^\d{4}$/.test(v)
+
+export const REPORT_REASONS = {
+  spam: "광고나 도배예요",
+  privacy: "개인정보가 있어요",
+  offensive: "불쾌한 내용이에요",
+  wrong: "장소 정보가 틀려요",
+} as const
+
+export type ReportReason = keyof typeof REPORT_REASONS
+
+type LinkableStop = Pick<StopInput, "kakaoPlaceId" | "name" | "latitude" | "longitude">
+
+/** 카카오 장소를 연결했으면 그 장소 페이지, 아니면 작성자가 찍은 핀 위치를 여는 링크. */
+export function kakaoMapUrl(stop: LinkableStop): string {
+  if (stop.kakaoPlaceId) return `https://place.map.kakao.com/${stop.kakaoPlaceId}`
+  // 이 주소는 "이름,위도,경도"를 쉼표로 나누므로 이름 안의 쉼표는 지운다
+  const name = encodeURIComponent(stop.name.replaceAll(",", " "))
+  return `https://map.kakao.com/link/map/${name},${stop.latitude},${stop.longitude}`
 }
 
-/** "음식점 > 카페 > 커피전문점" → "커피전문점" */
-export function shortCategory(category: string): string {
-  return category.split(">").at(-1)?.trim() ?? ""
-}
-
-type ShareableCourse = {
+export type ShareableCourse = {
   title: string
   area: string
   note: string | null
-  stops: { name: string; address: string; memo: string | null }[]
+  stops: (LinkableStop & { memo: string | null })[]
 }
 
 /** 메신저에 붙여넣으면 사이트에 들어오지 않아도 코스를 따라갈 수 있는 글. */
 export function toShareText(course: ShareableCourse, url: string): string {
   const stops = course.stops.map((s, i) =>
-    [`${i + 1}. ${s.name}`, `   ${s.address}`, s.memo && `   "${s.memo}"`].filter(Boolean).join("\n"),
+    [`${i + 1}. ${s.name}`, s.memo && `   "${s.memo}"`, `   ${kakaoMapUrl(s)}`].filter(Boolean).join("\n"),
   )
   return [`${course.title} (${course.area})`, course.note, "", ...stops, "", url]
     .filter((line) => line !== null)

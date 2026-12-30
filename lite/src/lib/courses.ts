@@ -5,8 +5,8 @@ export const PAGE_SIZE = 24
 
 const stops = { orderBy: { order: "asc" } } as const
 
-// deleteTokenHash는 화면에 필요 없으므로 조회 단계에서 빼서 브라우저로 새어 나갈 길을 없앤다
-const omit = { deleteTokenHash: true } as const
+// 수정 권한에 관한 값은 조회 단계에서 빼서 브라우저로 새어 나갈 길을 없앤다
+const omit = { editTokenHash: true, passwordHash: true, passwordFails: true, passwordLockedUntil: true } as const
 
 export async function listCourses({ q, area, page }: { q: string; area: string; page: number }) {
   const contains = { contains: q, mode: "insensitive" } as const
@@ -38,8 +38,16 @@ export async function listTopAreas(): Promise<string[]> {
 }
 
 // 상세 페이지에서 메타데이터와 본문이 같은 코스를 각각 요청하므로, cache로 한 요청에 쿼리를 한 번만 보낸다
-export const getCourse = cache((id: string) =>
-  prisma.course.findUnique({ where: { id }, omit, include: { stops } }),
-)
+export const getCourse = cache(async (id: string) => {
+  const course = await prisma.course.findUnique({
+    where: { id },
+    omit: { ...omit, passwordHash: false },
+    include: { stops },
+  })
+  if (!course) return null
+  // 해시 대신 비밀번호가 있는지만 넘긴다
+  const { passwordHash, ...rest } = course
+  return { ...rest, hasPassword: passwordHash !== null }
+})
 
-export type CourseWithStops = NonNullable<Awaited<ReturnType<typeof getCourse>>>
+export type CourseWithStops = Awaited<ReturnType<typeof listCourses>>["courses"][number]

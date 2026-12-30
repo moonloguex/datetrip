@@ -1,21 +1,20 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { deriveArea, parseCourse, shortCategory, toShareText } from "../src/lib/course"
-import { createDeleteToken, hashToken, matchesToken } from "../src/lib/deleteToken"
+import { isPassword, kakaoMapUrl, parseCourse, toShareText } from "../src/lib/course"
+import { lockUntil } from "../src/lib/editAuth"
+import { createEditToken, hashPassword, hashToken, matchesPassword, matchesToken } from "../src/lib/secrets"
 import { distanceKm, formatKm, totalKm } from "../src/lib/distance"
 import { allowInMemory } from "../src/lib/rateLimit"
 
 const stop = (over = {}) => ({
   kakaoPlaceId: "123",
   name: "어니언 성수",
-  category: "음식점 > 카페",
-  address: "서울 성동구 아차산로9길 8",
   latitude: 37.5447,
   longitude: 127.0582,
   memo: "",
   ...over,
 })
-const course = (over = {}) => ({ title: "성수 산책", note: "", author: "", stops: [stop(), stop()], ...over })
+const course = (over = {}) => ({ title: "성수 산책", area: "성수", note: "", author: "", stops: [stop(), stop()], ...over })
 
 test("올바른 코스는 앞뒤 공백을 지우고 통과한다", () => {
   const result = parseCourse(course({ title: "  성수 산책 " }))
@@ -29,6 +28,10 @@ test("잘못된 입력은 모두 거절한다", () => {
     "문자열",
     course({ title: " " }),
     course({ title: "가".repeat(41) }),
+    course({ area: "" }),
+    course({ area: "가".repeat(21) }),
+    course({ stops: [stop(), stop({ name: " " })] }),
+    course({ stops: [stop(), stop({ name: "가".repeat(41) })] }),
     course({ stops: [stop()] }),
     course({ stops: Array(11).fill(stop()) }),
     course({ stops: "아님" }),
@@ -43,30 +46,52 @@ test("잘못된 입력은 모두 거절한다", () => {
   for (const input of bad) assert.equal(parseCourse(input).ok, false, JSON.stringify(input))
 })
 
-test("지역은 가장 많은 곳, 동률이면 먼저 가는 곳", () => {
-  assert.equal(deriveArea(["서울 마포구 a", "서울 성동구 b", "서울 성동구 c"]), "서울 성동구")
-  assert.equal(deriveArea(["서울 마포구 a", "서울 성동구 b"]), "서울 마포구")
+test("카카오 응답값을 함께 보내도 저장 대상에서 빠진다", () => {
+  const extra = stop({ address: "서울 성동구", category: "카페", phone: "02" })
+  const result = parseCourse(course({ stops: [extra, stop({ kakaoPlaceId: null })] }))
+  assert.ok(result.ok)
+  assert.deepEqual(Object.keys(result.data.stops[0]).sort(), ["kakaoPlaceId", "latitude", "longitude", "memo", "name"])
+  assert.equal(result.data.stops[1].kakaoPlaceId, null)
 })
 
-test("공유 글에는 순서, 주소, 메모, 링크가 담긴다", () => {
+test("카카오맵 링크는 장소 ID가 없으면 핀 위치를 연다", () => {
+  assert.equal(kakaoMapUrl(stop()), "https://place.map.kakao.com/123")
+  assert.equal(
+    kakaoMapUrl(stop({ kakaoPlaceId: null, name: "A, B" })),
+    "https://map.kakao.com/link/map/A%20%20B,37.5447,127.0582",
+  )
+})
+
+test("비밀번호는 숫자 4자리만, 해시는 매번 다르고 원본만 통과한다", async () => {
+  assert.ok(isPassword("0123"))
+  for (const bad of ["123", "12345", "12a4", 1234, null]) assert.equal(isPassword(bad), false)
+  const hash = await hashPassword("0123")
+  assert.notEqual(hash, await hashPassword("0123"))
+  assert.ok(await matchesPassword("0123", hash))
+  assert.equal(await matchesPassword("0124", hash), false)
+})
+
+test("5번 틀릴 때마다 잠금 시간이 두 배가 된다", () => {
+  assert.equal(lockUntil(4, 0), null)
+  assert.equal(lockUntil(5, 0)?.getTime(), 3_600_000)
+  assert.equal(lockUntil(6, 0), null)
+  assert.equal(lockUntil(15, 0)?.getTime(), 4 * 3_600_000)
+})
+
+test("공유 글에는 순서, 메모, 카카오맵 링크가 담긴다", () => {
   const text = toShareText(
     {
       title: "성수 산책",
-      area: "서울 성동구",
+      area: "성수",
       note: null,
-      stops: [
-        { name: "A", address: "주소1", memo: "창가" },
-        { name: "B", address: "주소2", memo: null },
-      ],
+      stops: [stop({ name: "A", memo: "창가" }), stop({ name: "B", memo: null })],
     },
     "https://x.test/c/1",
   )
-  assert.equal(text, '성수 산책 (서울 성동구)\n\n1. A\n   주소1\n   "창가"\n2. B\n   주소2\n\nhttps://x.test/c/1')
+  assert.equal(text, '성수 산책 (성수)\n\n1. A\n   "창가"\n   https://place.map.kakao.com/123\n2. B\n   https://place.map.kakao.com/123\n\nhttps://x.test/c/1')
 })
 
-test("카테고리와 거리 표시", () => {
-  assert.equal(shortCategory("음식점 > 카페 > 커피전문점"), "커피전문점")
-  assert.equal(shortCategory(""), "")
+test("거리 계산과 표시", () => {
   const seoul = { latitude: 37.5665, longitude: 126.978 }
   const busan = { latitude: 35.1796, longitude: 129.0756 }
   assert.ok(Math.abs(distanceKm(seoul, busan) - 325) < 5)
@@ -75,10 +100,10 @@ test("카테고리와 거리 표시", () => {
   assert.equal(formatKm(1.23), "1.2km")
 })
 
-test("삭제 열쇠는 원본만 통과한다", () => {
-  const token = createDeleteToken()
+test("수정 열쇠는 원본만 통과한다", () => {
+  const token = createEditToken()
   assert.ok(matchesToken(token, hashToken(token)))
-  assert.equal(matchesToken(createDeleteToken(), hashToken(token)), false)
+  assert.equal(matchesToken(createEditToken(), hashToken(token)), false)
   assert.equal(matchesToken(hashToken(token), hashToken(token)), false)
 })
 

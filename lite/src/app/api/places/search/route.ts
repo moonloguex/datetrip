@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server"
 import { isAllowed } from "@/lib/rateLimit"
-import type { StopInput } from "@/lib/course"
 
-export type PlaceResult = Omit<StopInput, "memo">
+// 카카오 정책: 이 응답은 검색 화면에 잠깐 보여주는 용도다. 저장해도 되는 값은 kakaoPlaceId뿐이다.
+export type PlaceResult = {
+  kakaoPlaceId: string
+  name: string
+  category: string
+  address: string
+  latitude: number
+  longitude: number
+}
 
 type KakaoDocument = {
   id: string

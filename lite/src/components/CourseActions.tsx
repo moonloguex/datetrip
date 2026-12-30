@@ -1,16 +1,12 @@
 "use client"
 
-import { useState, useSyncExternalStore } from "react"
-import { useRouter } from "next/navigation"
-import { Copy, Share2, Trash2 } from "lucide-react"
+import Link from "next/link"
+import { Copy, Pencil, Share2 } from "lucide-react"
 import { toast } from "sonner"
-import { deleteCourse } from "@/app/actions"
-import { toShareText } from "@/lib/course"
-import { getDeleteToken, removeDeleteToken } from "@/lib/myCourses"
+import { toShareText, type ShareableCourse } from "@/lib/course"
+import { useEditToken } from "@/lib/myTokens"
 
-type Props = Readonly<{ course: Parameters<typeof toShareText>[0] & { id: string } }>
-
-const subscribeNothing = () => () => {}
+type Props = Readonly<{ course: ShareableCourse & { id: string; hasPassword: boolean } }>
 
 async function copy(text: string, message: string) {
   try {
@@ -23,10 +19,7 @@ async function copy(text: string, message: string) {
 }
 
 export function CourseActions({ course }: Props) {
-  const router = useRouter()
-  const [isDeleting, setIsDeleting] = useState(false)
-  // localStorage는 서버에 없으므로 서버에서는 null로 그리고 브라우저에서 채운다 (hydration 불일치 방지)
-  const token = useSyncExternalStore(subscribeNothing, () => getDeleteToken(course.id), () => null)
+  const token = useEditToken(course.id)
 
   const getUrl = () => `${window.location.origin}/c/${course.id}`
 
@@ -41,20 +34,6 @@ export function CourseActions({ course }: Props) {
     }
   }
 
-  async function handleDelete() {
-    if (!token || !window.confirm("이 코스를 삭제할까요? 되돌릴 수 없어요.")) return
-    setIsDeleting(true)
-    const result = await deleteCourse(course.id, token).catch(() => ({ ok: false }))
-    if (!result.ok) {
-      setIsDeleting(false)
-      toast.error("삭제하지 못했어요. 잠시 후 다시 시도해주세요")
-      return
-    }
-    removeDeleteToken(course.id)
-    toast.success("코스를 삭제했어요")
-    router.replace("/")
-  }
-
   return (
     <div className="mt-4 flex flex-wrap gap-2">
       <button type="button" onClick={shareLink} className="btn btn-primary">
@@ -67,15 +46,11 @@ export function CourseActions({ course }: Props) {
       >
         <Copy className="size-4" aria-hidden /> 내용 복사
       </button>
-      {token && (
-        <button
-          type="button"
-          onClick={handleDelete}
-          disabled={isDeleting}
-          className="btn border-transparent text-destructive hover:bg-muted"
-        >
-          <Trash2 className="size-4" aria-hidden /> 삭제
-        </button>
+      {/* 비밀번호가 있는 코스는 다른 기기의 작성자도 들어올 수 있도록 모두에게 보여준다 */}
+      {(token || course.hasPassword) && (
+        <Link href={`/c/${course.id}/edit`} className="btn border-transparent text-primary hover:bg-muted">
+          <Pencil className="size-4" aria-hidden /> 수정
+        </Link>
       )}
     </div>
   )

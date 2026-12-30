@@ -9,6 +9,8 @@ import { Redis } from "@upstash/redis"
 const RULES = {
   // 회사·통신사처럼 여러 명이 한 IP를 쓰는 경우를 고려해 너무 조이지 않는다
   create: { max: 5, windowSec: 600 },
+  edit: { max: 20, windowSec: 600 },
+  report: { max: 5, windowSec: 600 },
   search: { max: 60, windowSec: 60 },
 } as const
 

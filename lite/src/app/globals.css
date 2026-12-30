@@ -101,6 +101,39 @@
     white-space: nowrap;
     line-height: 1.4;
   }
+  /* 목록 지도의 코스 이름표와, 겹치는 코스를 묶은 숫자 */
+  .map-course,
+  .map-cluster {
+    border: 2px solid var(--card);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  }
+  .map-course {
+    max-width: 140px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--course-color);
+    font-size: 12px;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .map-course.is-active {
+    outline: 3px solid var(--foreground);
+  }
+  .map-cluster {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    font-size: 15px;
+  }
+  .map-course.is-dimmed,
+  .map-cluster.is-dimmed {
+    opacity: 0.45;
+  }
   /* 아직 추가하지 않은 핀. 추가한 장소와 구분한다 */
   .map-pin {
     padding: 6px 10px;

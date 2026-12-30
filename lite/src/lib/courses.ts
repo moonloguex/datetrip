@@ -2,31 +2,38 @@ import { cache } from "react"
 import { getEditorHash } from "@/lib/editorCookie"
 import { prisma } from "@/lib/prisma"
 
-export const PAGE_SIZE = 24
-
-const stops = { orderBy: { order: "asc" } } as const
+// 지도에 한꺼번에 표시할 최대 개수. 넘으면 최근 코스부터 보여주고 나머지는 검색으로 찾는다
+export const MAX_COURSES = 300
 
 // 수정 권한에 관한 값은 조회 단계에서 빼서 브라우저로 새어 나갈 길을 없앤다
 const omit = { editTokenHash: true, passwordHash: true, passwordFails: true, passwordLockedUntil: true } as const
 
-export async function listCourses({ q, area, page }: { q: string; area: string; page: number }) {
+/** 목록과 지도에 필요한 값만 읽는다. 최대 300개를 브라우저로 보내므로 메모 등은 상세 화면에서만 읽는다. */
+export async function listCourses({ q, area }: { q: string; area: string }) {
   const contains = { contains: q, mode: "insensitive" } as const
-  const rows = await prisma.course.findMany({
+  return prisma.course.findMany({
     where: {
       ...(area && { area }),
       ...(q && {
         OR: [{ title: contains }, { area: contains }, { note: contains }, { stops: { some: { name: contains } } }],
       }),
     },
-    omit,
-    include: { stops },
+    select: {
+      id: true,
+      title: true,
+      note: true,
+      area: true,
+      stops: {
+        select: { order: true, name: true, latitude: true, longitude: true },
+        orderBy: { order: "asc" },
+      },
+    },
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-    // 한 개 더 읽어서 다음 페이지가 있는지 COUNT 쿼리 없이 안다
-    skip: (page - 1) * PAGE_SIZE,
-    take: PAGE_SIZE + 1,
+    take: MAX_COURSES,
   })
-  return { courses: rows.slice(0, PAGE_SIZE), hasNext: rows.length > PAGE_SIZE }
 }
+
+export type CourseSummary = Awaited<ReturnType<typeof listCourses>>[number]
 
 export async function listTopAreas(): Promise<string[]> {
   const rows = await prisma.course.groupBy({
@@ -43,12 +50,10 @@ export const getCourse = cache(async (id: string) => {
   const course = await prisma.course.findUnique({
     where: { id },
     omit: { ...omit, passwordHash: false, editTokenHash: false },
-    include: { stops },
+    include: { stops: { orderBy: { order: "asc" } } },
   })
   if (!course) return null
   // 해시 대신 비밀번호가 있는지, 이 브라우저가 등록했는지만 넘긴다
   const { passwordHash, editTokenHash, ...rest } = course
   return { ...rest, hasPassword: passwordHash !== null, isMine: editTokenHash === (await getEditorHash()) }
 })
-
-export type CourseWithStops = Awaited<ReturnType<typeof listCourses>>["courses"][number]

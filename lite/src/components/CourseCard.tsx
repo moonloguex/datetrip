@@ -1,11 +1,11 @@
 import Link from "next/link"
-import type { CourseWithStops } from "@/lib/courses"
+import type { CourseSummary } from "@/lib/courses"
 import { formatKm, totalKm } from "@/lib/distance"
 
 const VISIBLE_STOPS = 4
 
 // 들어가 보지 않아도 판단할 수 있도록 방문 순서와 총 거리를 카드에 바로 보여준다.
-export function CourseCard({ course }: Readonly<{ course: CourseWithStops }>) {
+export function CourseCard({ course }: Readonly<{ course: CourseSummary }>) {
   const hidden = course.stops.length - VISIBLE_STOPS
   return (
     <Link

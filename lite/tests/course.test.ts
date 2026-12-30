@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
+import { clusterCourses } from "../src/lib/cluster"
 import { isPassword, kakaoMapUrl, parseCourse, toShareText } from "../src/lib/course"
 import { lockUntil } from "../src/lib/editAuth"
 import { createEditToken, hashPassword, hashToken, matchesHash, matchesPassword } from "../src/lib/secrets"
@@ -120,4 +121,15 @@ test("메모리 제한은 IP별로 세고 시간이 지나면 풀린다", () => 
   assert.equal(allowInMemory("create", "1.1.1.1", 1000), false)
   assert.ok(allowInMemory("create", "2.2.2.2", 1000))
   assert.ok(allowInMemory("create", "1.1.1.1", 600_000))
+})
+
+test("지도를 축소하면 가까운 코스를 묶고, 확대하면 나눈다", () => {
+  const at = (id: string, latitude: number, longitude: number) => ({ id, stops: [{ latitude, longitude }] })
+  const courses = [at("성수1", 37.5447, 127.0582), at("성수2", 37.546, 127.066), at("부산", 35.1587, 129.1604)]
+  const ids = (level: number) => clusterCourses(courses, level).map((c) => c.courses.map((x) => x.id))
+  assert.deepEqual(ids(8), [["성수1", "성수2"], ["부산"]])
+  assert.deepEqual(ids(3), [["성수1"], ["성수2"], ["부산"]])
+  // 시작 장소가 같아도 최대로 확대하면 모두 보인다
+  assert.equal(clusterCourses([courses[0], courses[0]], 1).length, 2)
+  assert.deepEqual(clusterCourses([{ stops: [] }], 5), [])
 })

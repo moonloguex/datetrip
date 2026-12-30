@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { isTermsRevisionEffective, TERMS_REVISION } from "@/lib/termsRevision"
 
-const PRIVACY_CONTENT = `
+const termsContent = (revised: boolean) => `
 # 데이트립 이용약관
 
-발효일자: 2026년 5월 21일
-
+발효일자: ${revised ? TERMS_REVISION.label : "2026년 5월 21일"}
+${revised ? "" : `\n> ${TERMS_REVISION.label}부터 내용이 바뀝니다. [변경 내용 보기](/notices)\n`}
 ## 제1조 (목적)
 
 이 약관은 데이트립(이하 "서비스")의 이용 조건 및 절차, 이용자와 운영자의 
@@ -70,7 +71,13 @@ const PRIVACY_CONTENT = `
 ## 제9조 (회원 탈퇴 및 자격 상실)
 
 1. 회원은 마이페이지에서 언제든지 탈퇴할 수 있습니다.
-2. 탈퇴 시 회원의 개인정보 및 작성 콘텐츠는 즉시 파기됩니다.
+2. 탈퇴 시 회원의 개인정보 및 작성 콘텐츠는 즉시 파기됩니다.${
+  revised
+    ? ` 단, 회원이 탈퇴할 때 
+   공개 코스를 남기기로 선택한 경우 공개 코스와 그 사진은 작성자를 "탈퇴한 사용자"로 
+   바꾸어 계속 게시되며, 비공개 코스는 파기됩니다.`
+    : ""
+}
 3. 운영자는 다음의 경우 회원 자격을 정지하거나 해지할 수 있습니다.
    - 본 약관 위반이 반복되는 경우
    - 타 이용자에게 심각한 피해를 입힌 경우
@@ -101,7 +108,9 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 prose prose-sm sm:prose-base">
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{PRIVACY_CONTENT}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        {termsContent(isTermsRevisionEffective())}
+      </ReactMarkdown>
     </main>
   )
 }

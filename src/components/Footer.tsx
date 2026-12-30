@@ -8,6 +8,9 @@ export function Footer() {
           <Link href="/about" className="hover:text-foreground">
             데이트립 소개
           </Link>
+          <Link href="/notices" className="hover:text-foreground">
+            공지사항
+          </Link>
           <Link href="/faq" className="hover:text-foreground">
             자주 묻는 질문
           </Link>

@@ -83,6 +83,7 @@ export function TripBuilder(props: Props) {
         latitude: parseFloat(place.y),
         longitude: parseFloat(place.x),
         memo: "",
+        imageUrl: null,
       },
     ])
   }
@@ -137,7 +138,7 @@ export function TripBuilder(props: Props) {
         latitude: p.latitude,
         longitude: p.longitude,
         memo: p.memo,
-        imageUrl: p.imageUrl ?? null,
+        imageUrl: p.imageUrl,
       })),
     }
 

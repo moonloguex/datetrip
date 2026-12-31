@@ -32,6 +32,10 @@ test("오류 문구에 섞인 입력값, IP, 비밀 주소를 지운다", () => 
   const clean = (value: string) =>
     scrubEvent({ type: undefined, exception: { values: [{ value }] } }).exception?.values?.[0].value
   assert.equal(clean('\nInvalid `prisma.course.create()` invocation:\n\n{ title: "내용" }\n\nArgument `area` is missing.'), "Argument `area` is missing.")
+  assert.equal(
+    clean("\nInvalid `prisma.$queryRaw()` invocation:\n\n\nerror: Environment variable not found: LITE_DATABASE_URL.\n  -->  schema.prisma:10\n\nValidation Error Count: 1"),
+    "error: Environment variable not found: LITE_DATABASE_URL.",
+  )
   assert.equal(clean('WRONGPASS, command was: ["evalsha","datetrip-lite:create:9.9.9.9"]'), "WRONGPASS")
   assert.equal(clean("fetch https://hooks.slack.com/services/SECRET 실패"), "fetch https://hooks.slack.com 실패")
   assert.equal(clean("connect 9.9.9.9 실패"), "connect [ip] 실패")

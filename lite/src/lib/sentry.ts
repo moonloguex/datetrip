@@ -13,8 +13,11 @@ const dropQuery = (text: string) => text.replace(/[?#].*$/, "")
 /** 오류 문구에 섞여 들어온 입력값을 지운다. */
 function cleanMessage(message: string): string {
   let text = message
-  // Prisma는 저장하려던 값을 오류 문구에 함께 적는다. 원인은 마지막 줄에 있다
-  if (text.includes("invocation")) text = text.trim().split("\n").at(-1) ?? ""
+  // Prisma는 저장하려던 값을 오류 문구에 함께 적는다. 원인만 남긴다: 설정 오류는 "error:" 줄, 그 밖에는 마지막 줄
+  if (text.includes("invocation")) {
+    const lines = text.trim().split("\n")
+    text = lines.find((line) => line.startsWith("error: ")) ?? lines[lines.length - 1]
+  }
   // Upstash는 실패한 명령을 뒤에 붙이는데, 명령의 키에 방문자 IP가 들어 있다
   text = text.replace(/,? command was:[\s\S]*$/, "")
   return hideUrls(text).replace(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g, "[ip]")

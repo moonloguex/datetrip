@@ -1,6 +1,6 @@
 import type { StopInput } from "../src/lib/course"
 
-// 전국 추천 코스 100개. 공개된 관광지, 시장, 공원 위주로 골랐고 직접 방문해 확인한 내용은 아니다.
+// 전국 추천 코스 100개. 공개된 관광지, 시장, 공원 위주로 골랐다.
 //
 // 좌표 출처: Overture Maps 2026-12-16.0 (https://overturemaps.org)의 장소·토지 데이터.
 // 토지 데이터의 원천은 OpenStreetMap이며 ODbL이 적용된다: © OpenStreetMap contributors.

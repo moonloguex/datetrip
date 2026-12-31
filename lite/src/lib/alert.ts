@@ -1,6 +1,7 @@
 import { after } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { ALERT_SELECT, buildMessage, postToSlack } from "@/lib/slack"
+import { isFirstNotice } from "@/lib/rateLimit"
+import { ALERT_SELECT, buildMessage, postTextToSlack, postToSlack } from "@/lib/slack"
 
 /**
  * 운영자의 Slack 채널로 알린다. 설정하지 않으면 아무 일도 하지 않는다.
@@ -15,6 +16,19 @@ export function alertCourse(id: string, heading: string) {
       if (course) await postToSlack(webhookUrl, buildMessage({ heading, course }))
     } catch (error) {
       console.error("[alertCourse] Slack 알림 실패:", error)
+    }
+  })
+}
+
+/** 사이트 전체 등록 상한에 닿았음을 같은 시간대에 한 번만 알린다. */
+export function alertCreateLimit() {
+  after(async () => {
+    try {
+      if (!(await isFirstNotice("createGlobal"))) return
+      const webhookUrl = process.env.SLACK_WEBHOOK_URL
+      if (webhookUrl) await postTextToSlack(webhookUrl, "🚦 시간당 등록 상한에 닿았어요")
+    } catch (error) {
+      console.error("[alertCreateLimit] Slack 알림 실패:", error)
     }
   })
 }

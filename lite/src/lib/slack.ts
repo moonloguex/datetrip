@@ -95,6 +95,9 @@ export async function postToSlack(url: string, message: object): Promise<void> {
   if (!res.ok) throw new Error(`Slack HTTP ${res.status}: ${await res.text()}`)
 }
 
+/** 코스와 상관없는 운영 알림. 버튼 없이 글만 보낸다. */
+export const postTextToSlack = (url: string, text: string) => postToSlack(url, { text: escape(text) })
+
 const MAX_AGE_SECONDS = 300
 
 /**

@@ -4,12 +4,12 @@ import { randomBytes } from "node:crypto"
 import { headers } from "next/headers"
 import { revalidatePath } from "next/cache"
 import type { Prisma } from "@prisma/client"
-import { alertCourse } from "@/lib/alert"
+import { alertCourse, alertCreateLimit } from "@/lib/alert"
 import { isPassword, parseCourse, REPORT_REASONS, type CourseInput, type ReportReason } from "@/lib/course"
 import { authorize } from "@/lib/editAuth"
 import { ensureEditorHash, getEditorHash } from "@/lib/editorCookie"
 import { prisma } from "@/lib/prisma"
-import { isAllowed } from "@/lib/rateLimit"
+import { GLOBAL_KEY, isAllowed, isAllowedKey } from "@/lib/rateLimit"
 import { hashPassword, hashToken } from "@/lib/secrets"
 
 type Failure = { ok: false; error: string }
@@ -36,6 +36,12 @@ export async function createCourse(input: unknown, password: unknown): Promise<C
   // 입력 실수로 등록 횟수를 쓰지 않도록 검증 뒤에 확인한다
   if (!(await isAllowed("create", await headers()))) {
     return fail("짧은 시간에 너무 많이 등록했어요. 10분 뒤에 다시 시도해주세요")
+  }
+
+  // IP당 검사 뒤에 확인해야 한 사람이 막힌 요청을 반복해 전체 상한까지 써 버리지 못한다
+  if (!(await isAllowedKey("createGlobal", GLOBAL_KEY))) {
+    alertCreateLimit()
+    return fail("지금 등록이 몰려서 잠시 쉬고 있어요. 조금 뒤에 다시 시도해주세요")
   }
 
   // 제목으로 주소를 만들면 충돌 처리가 필요하다. 짧은 무작위 값(8바이트)은 겹칠 일이 사실상 없다

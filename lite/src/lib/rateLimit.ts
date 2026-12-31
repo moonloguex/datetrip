@@ -9,6 +9,8 @@ import { Redis } from "@upstash/redis"
 const RULES = {
   // 회사·통신사처럼 여러 명이 한 IP를 쓰는 경우를 고려해 너무 조이지 않는다
   create: { max: 5, windowSec: 600 },
+  // IP를 바꿔 가며 올리는 도배를 막는 사이트 전체 상한. 키는 GLOBAL_KEY 하나만 쓴다
+  createGlobal: { max: 30, windowSec: 3600 },
   edit: { max: 20, windowSec: 600 },
   report: { max: 5, windowSec: 600 },
   search: { max: 60, windowSec: 60 },
@@ -16,10 +18,23 @@ const RULES = {
 
 type Action = keyof typeof RULES
 
+export const GLOBAL_KEY = "global"
+
 const url = process.env.UPSTASH_REDIS_REST_URL
 const token = process.env.UPSTASH_REDIS_REST_TOKEN
 // 장애 때 기본 재시도(약 4초)를 다 기다리면 검색이 멈춘 것처럼 보이므로 한 번만 재시도한다
 const redis = url && token ? new Redis({ url, token, retry: { retries: 1 } }) : null
+
+let hasCheckedSetup = false
+/** 운영에서 Upstash가 빠지면 제한이 인스턴스마다 따로 세져 크게 느슨해진다. 서비스는 멈추지 않고 기록만 남긴다. */
+function warnIfNotShared() {
+  // 모듈을 읽을 때 확인하면 빌드 중에도 기록되므로 첫 요청 때 한 번만 확인한다
+  if (hasCheckedSetup) return
+  hasCheckedSetup = true
+  if (process.env.VERCEL_ENV === "production" && !redis) {
+    console.error("[rateLimit] 운영 환경에 Upstash가 설정되지 않아 횟수 제한이 서버마다 따로 동작합니다")
+  }
+}
 
 const limiters = new Map<Action, Ratelimit>()
 function getLimiter(action: Action, client: Redis): Ratelimit {
@@ -43,9 +58,21 @@ function getLimiter(action: Action, client: Redis): Ratelimit {
 const MAX_KEYS = 5000
 const hits = new Map<string, number[]>()
 
-export function allowInMemory(action: Action, ip: string, now = Date.now()): boolean {
+/** 시간이 지난 기록을 지운다. 그대로 두면 다시 오지 않는 방문자의 IP가 메모리에 계속 남는다. */
+function dropExpired(now: number) {
+  for (const [key, times] of hits) {
+    const { windowSec } = RULES[key.slice(0, key.indexOf(":")) as Action]
+    if (times.every((t) => now - t >= windowSec * 1000)) hits.delete(key)
+  }
+}
+
+/** 메모리에 기록이 남아 있는 키의 수. 테스트에서 정리 여부를 확인할 때 쓴다. */
+export const countInMemory = () => hits.size
+
+export function allowInMemory(action: Action, id: string, now = Date.now()): boolean {
+  dropExpired(now)
   const { max, windowSec } = RULES[action]
-  const key = `${action}:${ip}`
+  const key = `${action}:${id}`
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowSec * 1000)
   const allowed = recent.length < max
   if (allowed) recent.push(now)
@@ -57,14 +84,40 @@ export function allowInMemory(action: Action, ip: string, now = Date.now()): boo
   return allowed
 }
 
-export async function isAllowed(action: Action, headers: Pick<Headers, "get">): Promise<boolean> {
-  // Vercel은 이 헤더를 실제 접속 IP로 덮어쓰므로 방문자가 위조할 수 없다
-  const ip = headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
-  if (!redis) return allowInMemory(action, ip)
+export async function isAllowedKey(action: Action, key: string): Promise<boolean> {
+  warnIfNotShared()
+  if (!redis) return allowInMemory(action, key)
   try {
-    return (await getLimiter(action, redis).limit(ip)).success
+    return (await getLimiter(action, redis).limit(key)).success
   } catch (error) {
     console.error("[rateLimit] Redis 확인 실패, 메모리 제한으로 대체:", error)
-    return allowInMemory(action, ip)
+    return allowInMemory(action, key)
+  }
+}
+
+export async function isAllowed(action: Action, headers: Pick<Headers, "get">): Promise<boolean> {
+  // Vercel은 이 헤더를 실제 접속 IP로 덮어쓰므로 방문자가 위조할 수 없다
+  return isAllowedKey(action, headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown")
+}
+
+const noticedAt = new Map<Action, number>()
+
+export function isFirstNoticeInMemory(action: Action, now = Date.now()): boolean {
+  const last = noticedAt.get(action)
+  if (last !== undefined && now - last < RULES[action].windowSec * 1000) return false
+  noticedAt.set(action, now)
+  return true
+}
+
+/** 상한에 닿았다는 알림을 보낼 차례인지. 막힌 요청마다 알리면 도배가 Slack 채널로 옮겨 온다. */
+export async function isFirstNotice(action: Action): Promise<boolean> {
+  if (!redis) return isFirstNoticeInMemory(action)
+  try {
+    // NX: 값이 없을 때만 쓴다. 여러 서버가 동시에 물어도 한 곳만 성공한다. EX: 제한 시간이 지나면 스스로 사라진다
+    const saved = await redis.set(`datetrip-lite:notice:${action}`, 1, { nx: true, ex: RULES[action].windowSec })
+    return saved === "OK"
+  } catch (error) {
+    console.error("[rateLimit] Redis 알림 확인 실패, 메모리로 대체:", error)
+    return isFirstNoticeInMemory(action)
   }
 }

@@ -1,6 +1,7 @@
 import { after } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { isFirstNotice } from "@/lib/rateLimit"
+import { reportError, reportProblem } from "@/lib/report"
 import { ALERT_SELECT, buildMessage, postTextToSlack, postToSlack } from "@/lib/slack"
 
 /**
@@ -15,7 +16,7 @@ export function alertCourse(id: string, heading: string) {
       const course = await prisma.course.findUnique({ where: { id }, select: ALERT_SELECT })
       if (course) await postToSlack(webhookUrl, buildMessage({ heading, course }))
     } catch (error) {
-      console.error("[alertCourse] Slack 알림 실패:", error)
+      reportError("alertCourse", "Slack 알림 실패", error, { courseId: id })
     }
   })
 }
@@ -25,10 +26,11 @@ export function alertCreateLimit() {
   after(async () => {
     try {
       if (!(await isFirstNotice("createGlobal"))) return
+      reportProblem("alertCreateLimit", "시간당 등록 상한에 닿았습니다")
       const webhookUrl = process.env.SLACK_WEBHOOK_URL
       if (webhookUrl) await postTextToSlack(webhookUrl, "🚦 시간당 등록 상한에 닿았어요")
     } catch (error) {
-      console.error("[alertCreateLimit] Slack 알림 실패:", error)
+      reportError("alertCreateLimit", "Slack 알림 실패", error)
     }
   })
 }

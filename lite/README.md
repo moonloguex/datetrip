@@ -38,6 +38,22 @@ npm run dev
 - **Upstash는 공개 배포 필수다.** 없으면 서버 인스턴스마다 횟수를 따로 세므로 위 제한이 크게 느슨해진다. 운영 환경에서 빠져 있으면 서버 로그에 오류를 남긴다.
 - 링크, 전화번호, 메신저 유도 문구가 든 글은 등록되지 않는다. 막을 도메인 끝자리와 문구는 `src/lib/course.ts`의 `BLOCKED_TLDS`, `SPAM_KEYWORDS`에서 고친다.
 
+### 오류 알림 (Sentry)
+
+1. https://sentry.io 에서 **Create Project → Next.js**로 lite 전용 프로젝트를 만든다. 기존 데이트립 프로젝트와 섞지 않는다.
+2. **Settings → Projects → (프로젝트) → Client Keys (DSN)**의 DSN을 Vercel 환경변수 `NEXT_PUBLIC_SENTRY_DSN`에 넣고 다시 배포한다.
+3. 같은 프로젝트의 **Security & Privacy**에서 **Prevent Storing of IP Addresses**를 켠다. 브라우저가 Sentry에 직접 접속하므로 이 설정까지 켜야 개인정보처리방침의 내용과 맞는다.
+4. **Alerts → Create Alert**에서 새 오류가 생기면 메일이나 Slack으로 알리도록 정한다.
+5. (선택) 오류 위치를 원래 코드로 보려면 `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`를 모두 넣는다. 하나라도 없으면 업로드를 건너뛰고 빌드는 그대로 된다.
+
+코스 내용, 비밀번호, 쿠키, 검색어, 웹훅 주소는 보내기 직전에 지운다 (`src/lib/sentry.ts`). Sentry 패키지를 올릴 때는 `tests/sentry.test.ts`가 통과하는지 꼭 확인한다.
+
+### 접속 확인
+
+1. 배포한 뒤 `https://{사이트 주소}/api/health`를 열어 `{"ok":true}`가 나오는지 본다. DB에 닿지 못하면 503과 `{"ok":false}`가 나온다.
+2. 접속 확인 서비스에 이 주소를 **10~15분 간격**으로 등록한다. 더 자주 부르면 쉬고 있던 Neon DB가 계속 깨어 있어 사용 시간을 쓴다.
+3. 응답 코드가 200이 아니면 메일이나 Slack으로 알리도록 정한다.
+
 ## 약관과 개인정보처리방침
 
 - 공개하기 전에 `src/lib/legal.ts`에서 `[확인 필요`를 검색해 모두 채우고, `NEXT_PUBLIC_CONTACT_EMAIL`을 설정한다.

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { isAllowed } from "@/lib/rateLimit"
+import { reportError, reportProblem } from "@/lib/report"
 
 // 카카오 정책: 이 응답은 검색 화면에 잠깐 보여주는 용도다. 저장해도 되는 값은 kakaoPlaceId뿐이다.
 export type PlaceResult = {
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
   const failed = NextResponse.json({ error: "장소를 검색하지 못했어요. 잠시 후 다시 시도해주세요" }, { status: 502 })
   const apiKey = process.env.KAKAO_REST_API_KEY
   if (!apiKey) {
-    console.error("[places/search] KAKAO_REST_API_KEY가 설정되지 않았습니다")
+    reportProblem("places/search", "KAKAO_REST_API_KEY가 설정되지 않았습니다", "error")
     return failed
   }
 
@@ -44,7 +45,7 @@ export async function GET(request: Request) {
     )
     // 오류 응답을 빈 결과로 넘기면 "그런 장소가 없다"로 오해하므로 구분한다
     if (!res.ok) {
-      console.error(`[places/search] 카카오 HTTP ${res.status}`)
+      reportProblem("places/search", `카카오 HTTP ${res.status}`)
       return failed
     }
     const { documents } = (await res.json()) as { documents: KakaoDocument[] }
@@ -58,7 +59,7 @@ export async function GET(request: Request) {
     }))
     return NextResponse.json({ places })
   } catch (error) {
-    console.error("[places/search] 카카오 호출 실패:", error)
+    reportError("places/search", "카카오 호출 실패", error)
     return failed
   }
 }

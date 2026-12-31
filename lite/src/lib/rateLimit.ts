@@ -5,6 +5,7 @@
 
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
+import { reportError, reportProblem } from "@/lib/report"
 
 const RULES = {
   // 회사·통신사처럼 여러 명이 한 IP를 쓰는 경우를 고려해 너무 조이지 않는다
@@ -14,6 +15,7 @@ const RULES = {
   edit: { max: 20, windowSec: 600 },
   report: { max: 5, windowSec: 600 },
   search: { max: 60, windowSec: 60 },
+  health: { max: 30, windowSec: 60 },
 } as const
 
 type Action = keyof typeof RULES
@@ -32,7 +34,7 @@ function warnIfNotShared() {
   if (hasCheckedSetup) return
   hasCheckedSetup = true
   if (process.env.VERCEL_ENV === "production" && !redis) {
-    console.error("[rateLimit] 운영 환경에 Upstash가 설정되지 않아 횟수 제한이 서버마다 따로 동작합니다")
+    reportProblem("rateLimit", "운영 환경에 Upstash가 설정되지 않아 횟수 제한이 서버마다 따로 동작합니다")
   }
 }
 
@@ -90,7 +92,7 @@ export async function isAllowedKey(action: Action, key: string): Promise<boolean
   try {
     return (await getLimiter(action, redis).limit(key)).success
   } catch (error) {
-    console.error("[rateLimit] Redis 확인 실패, 메모리 제한으로 대체:", error)
+    reportError("rateLimit", "Redis 확인 실패, 메모리 제한으로 대체", error)
     return allowInMemory(action, key)
   }
 }
@@ -117,7 +119,7 @@ export async function isFirstNotice(action: Action): Promise<boolean> {
     const saved = await redis.set(`datetrip-lite:notice:${action}`, 1, { nx: true, ex: RULES[action].windowSec })
     return saved === "OK"
   } catch (error) {
-    console.error("[rateLimit] Redis 알림 확인 실패, 메모리로 대체:", error)
+    reportError("rateLimit", "Redis 알림 확인 실패, 메모리로 대체", error)
     return isFirstNoticeInMemory(action)
   }
 }

@@ -10,6 +10,7 @@ import { authorize } from "@/lib/editAuth"
 import { ensureEditorHash, getEditorHash } from "@/lib/editorCookie"
 import { prisma } from "@/lib/prisma"
 import { GLOBAL_KEY, isAllowed, isAllowedKey } from "@/lib/rateLimit"
+import { reportError } from "@/lib/report"
 import { hashPassword, hashToken } from "@/lib/secrets"
 
 type Failure = { ok: false; error: string }
@@ -58,7 +59,7 @@ export async function createCourse(input: unknown, password: unknown): Promise<C
       },
     })
   } catch (error) {
-    console.error("[createCourse] 저장 실패:", error)
+    reportError("createCourse", "저장 실패", error, { courseId: id })
     return fail("저장하지 못했어요. 잠시 후 다시 시도해주세요")
   }
 
@@ -86,7 +87,7 @@ async function changeCourse(
     })
     if (error) return fail(error)
   } catch (error) {
-    console.error("[changeCourse] 실패:", error)
+    reportError("changeCourse", "실패", error, { courseId: id })
     return fail("처리하지 못했어요. 잠시 후 다시 시도해주세요")
   }
   // 계속 쓰는 작성자의 쿠키가 만료되지 않도록 수명을 늘린다
@@ -129,7 +130,7 @@ export async function reportCourse(id: unknown, reason: unknown): Promise<Result
     const count = await prisma.report.count({ where: { courseId: id } })
     alertCourse(id, `🚨 신고 ${count}번째: ${REPORT_REASONS[reason as ReportReason]}`)
   } catch (error) {
-    console.error("[reportCourse] 실패:", error)
+    reportError("reportCourse", "실패", error, { courseId: id })
     return fail("신고하지 못했어요. 잠시 후 다시 시도해주세요")
   }
   return { ok: true }
@@ -161,7 +162,7 @@ export async function claimCourses(tokens: unknown): Promise<boolean> {
         ),
     )
   } catch (error) {
-    console.error("[claimCourses] 실패:", error)
+    reportError("claimCourses", "실패", error)
     return false
   }
   return true

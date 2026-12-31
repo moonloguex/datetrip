@@ -1,5 +1,6 @@
 import { after } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { reportError, reportProblem } from "@/lib/report"
 import { ALERT_SELECT, buildMessage, isFromSlack, parseInteraction, postToSlack, type SlackAction } from "@/lib/slack"
 
 const LABELS: Record<SlackAction, string> = { hide: "🙈 숨김", show: "👀 다시 보임", delete: "🗑️ 삭제함" }
@@ -8,7 +9,7 @@ const LABELS: Record<SlackAction, string> = { hide: "🙈 숨김", show: "👀 �
 export async function POST(request: Request) {
   const secret = process.env.SLACK_SIGNING_SECRET
   if (!secret) {
-    console.error("[slack] SLACK_SIGNING_SECRET이 설정되지 않았습니다")
+    reportProblem("slack", "SLACK_SIGNING_SECRET이 설정되지 않았습니다", "error")
     return new Response(null, { status: 503 })
   }
   // 서명은 받은 글자 그대로를 기준으로 하므로 해석하기 전의 본문을 쓴다
@@ -34,7 +35,7 @@ async function handle({ action, id, heading, user, responseUrl }: NonNullable<Re
         : { replace_original: false, text: "이미 삭제된 코스예요." },
     )
   } catch (error) {
-    console.error("[slack] 버튼 처리 실패:", error)
+    reportError("slack", "버튼 처리 실패", error, { courseId: id })
     await postToSlack(responseUrl, {
       replace_original: false,
       text: "처리하지 못했을 수 있어요. 사이트에서 확인한 뒤 다시 눌러주세요.",

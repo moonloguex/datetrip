@@ -5,6 +5,7 @@ import { Flag } from "lucide-react"
 import { toast } from "sonner"
 import { reportCourse } from "@/app/actions"
 import { REPORT_REASONS, type ReportReason } from "@/lib/course"
+import { CONTACT_EMAIL } from "@/lib/legal"
 
 const REASONS = Object.entries(REPORT_REASONS) as [ReportReason, string][]
 
@@ -48,6 +49,16 @@ export function ReportButton({ courseId }: Readonly<{ courseId: string }>) {
         <h2 id="report-title" className="font-semibold">
           어떤 문제가 있나요?
         </h2>
+        {/* 신고에는 연락처나 설명을 적는 칸이 없어, 답변이 필요한 삭제 요청은 메일로 받는다 */}
+        {CONTACT_EMAIL && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            내 권리를 침해한 코스를 지워 달라는 요청은{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2">
+              문의
+            </a>
+            로 보내주세요.
+          </p>
+        )}
         <div className="mt-4 grid gap-2">
           {REASONS.map(([reason, label]) => (
             <button key={reason} type="button" disabled={isSending} onClick={() => handleReport(reason)} className="btn btn-outline">

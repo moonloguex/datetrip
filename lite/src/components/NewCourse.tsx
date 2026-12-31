@@ -41,7 +41,13 @@ export function NewCourse() {
         }
         hint="지금 쓰는 브라우저에서는 비밀번호 없이 수정할 수 있어요. 다른 기기에서도 수정하려면 정해주세요. 다른 곳에서 쓰는 비밀번호는 피해주세요."
       />
-      <p className="text-sm text-muted-foreground">올린 코스는 누구나 볼 수 있으니 실명이나 연락처는 적지 마세요.</p>
+      <p className="text-sm text-muted-foreground">
+        올린 코스는 누구나 볼 수 있어요. 연락처나 다른 사람의 개인정보는 적지 말아 주세요.{" "}
+        {/* 같은 탭에서 열면 쓰던 내용이 사라지므로 새 탭으로 연다 */}
+        <a href="/terms" target="_blank" className="underline underline-offset-2">
+          이용약관 보기
+        </a>
+      </p>
     </CourseForm>
   )
 }

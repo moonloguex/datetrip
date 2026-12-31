@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Toaster } from "sonner"
 import { LegacyTokenMigration } from "@/components/LegacyTokenMigration"
+import { CONTACT_EMAIL } from "@/lib/legal"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -33,8 +34,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10">{children}</main>
-        {/* 추천 코스 좌표에 쓴 OpenStreetMap 데이터의 라이선스(ODbL)가 출처 표시를 요구한다 */}
         <footer className="border-t px-4 py-6 text-center text-xs text-muted-foreground">
+          <nav aria-label="서비스 안내" className="mb-2 flex items-center justify-center gap-2">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-foreground">
+              이용약관
+            </Link>
+            <span aria-hidden>·</span>
+            {/* 개인정보처리방침은 다른 안내보다 알아보기 쉽게 표시해야 해서 굵게 쓴다 */}
+            <Link href="/privacy" className="inline-flex min-h-11 items-center font-semibold hover:text-foreground">
+              개인정보처리방침
+            </Link>
+            {CONTACT_EMAIL && (
+              <>
+                <span aria-hidden>·</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center hover:text-foreground">
+                  문의
+                </a>
+              </>
+            )}
+          </nav>
+          {/* 추천 코스 좌표에 쓴 OpenStreetMap 데이터의 라이선스(ODbL)가 출처 표시를 요구한다 */}
           추천 코스 위치 정보{" "}
           <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2">
             © OpenStreetMap contributors
